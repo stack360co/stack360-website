@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Free downloads (the MTD kit): emailed links, kept out of search. Versioned file names.
+        // Amplify serves /public from its CDN without these headers; robots.txt also disallows it.
+        source: '/downloads/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
         // Brand logos rarely change; rename the file if one ever does.
         source: '/brand-icons/:file*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000' }],

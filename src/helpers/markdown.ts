@@ -58,6 +58,20 @@ const formSummaries: Record<string, (data: Record<string, any>) => FormSummary> 
     bodyContent: notes,
   }),
 
+  // A download, not a request for a call: the label says so in the sales@ subject and Mattermost.
+  kit: ({ name, email, company, mtdClients }) => ({
+    title: '## 📘 Kit download: MTD client-chasing kit',
+    label: 'Kit download',
+    fields: [
+      { label: 'Name', value: name },
+      { label: 'Email', value: email },
+      { label: 'Practice', value: company },
+      { label: 'MTD clients', value: mtdClients },
+    ],
+    bodyContent:
+      'Asked for the free MTD client-chasing kit on /lp/accounting-automation; the site emails them the links (once per address). This is not a review request: they have not asked for a call.',
+  }),
+
   booking: ({ inviteeUri, eventUri }) => ({
     title: '## 📅 New Calendly Booking From The Website',
     label: 'Calendly booking',
