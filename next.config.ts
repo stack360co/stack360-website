@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Free downloads (the MTD kit): emailed links, kept out of search. Versioned file names.
+        // Amplify serves /public from its CDN without these headers; robots.txt also disallows it.
         source: '/downloads/:path*',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
