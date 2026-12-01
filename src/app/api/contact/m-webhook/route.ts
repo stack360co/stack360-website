@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { routes } from '@/constants/routes';
+import { sendKitEmail } from '@/helpers/kit-email';
 import { sendAutoReply } from '@/helpers/lead-autoreply';
 import { describeLead, domainAge, leadContextSchema } from '@/helpers/lead-context';
 import { buildLeadEmail, sendLeadEmail } from '@/helpers/lead-email';
@@ -9,6 +10,7 @@ import { FORM_FALLBACK_MESSAGE, isLikelySpam } from '@/lib/form-guard';
 import { bookingPayloadSchema } from '@/schema/booking';
 import { contactSchema } from '@/schema/contact';
 import { hirePayloadSchema } from '@/schema/hire';
+import { kitSchema } from '@/schema/kit';
 
 const MAX_BODY_BYTES = 20_000;
 
@@ -16,6 +18,7 @@ const payloadSchemas = {
   contact: contactSchema,
   hire: hirePayloadSchema,
   booking: bookingPayloadSchema,
+  kit: kitSchema,
 };
 
 export async function POST(request: NextRequest) {
@@ -91,6 +94,15 @@ export async function POST(request: NextRequest) {
         await sendAutoReply({ to: person.email, form: formType, ip: getClientIp(request) });
       } catch (error) {
         console.error('Lead auto-reply failed', error);
+      }
+    }
+    // The MTD kit request is answered with the kit itself, not the "we got your message" reply.
+    if (formType === 'kit' && person.email) {
+      try {
+        const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+        await sendKitEmail({ to: person.email, ip: getClientIp(request), host });
+      } catch (error) {
+        console.error('Kit email failed', error);
       }
     }
     return NextResponse.json({ success: true });

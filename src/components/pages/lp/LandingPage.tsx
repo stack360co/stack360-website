@@ -1,4 +1,12 @@
-import { ArrowRight, Check, MessageCircle, Quote, ShieldCheck, Star } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  Check,
+  MessageCircle,
+  Quote,
+  ShieldCheck,
+  Star,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CookieSettingsButton } from '@/components/analytics/ConsentBanner';
@@ -18,6 +26,7 @@ import {
   LP_SHORT_QUOTE,
   LP_TRUST,
   type LpJobs,
+  type LpKit,
   type LpPackage,
   type LpPackageId,
   type LpProofId,
@@ -36,6 +45,7 @@ import {
   UK_OFFICE_ADDRESS,
 } from '@/constants/site';
 import LpHero from './LpHero';
+import LpKitForm from './LpKitForm';
 import LpWhatsAppTracker from './LpWhatsAppTracker';
 
 /* The site's own type and component styles (PageHero, CapabilityPage, PageClosingCta). */
@@ -290,8 +300,42 @@ function SectorSection({ id, tinted }: { id: LpSectorId; tinted: boolean }) {
   );
 }
 
+/** The free download and its short form (#kit): ads, emails and videos link here. */
+function KitSection({ kit }: { kit: LpKit }) {
+  return (
+    <section
+      id="kit"
+      aria-labelledby="kit-heading"
+      className="site-section scroll-mt-24 border-b border-neutral-200 bg-neutral-100 py-2xl"
+    >
+      <div className="site-container grid grid-cols-1 gap-xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+        <div>
+          <p className={eyebrow}>{kit.eyebrow}</p>
+          <h2 id="kit-heading" className={`mt-sm ${sectionTitle}`}>
+            {kit.title}
+          </h2>
+          <p className="mt-sm max-w-[36rem] text-pretty text-sm leading-relaxed text-neutral-700 md:text-base">
+            {kit.intro}
+          </p>
+          <ul className="mt-md space-y-sm">
+            {kit.includes.map((item) => (
+              <li key={item} className="flex items-start gap-sm text-sm text-neutral-800">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-lg shadow-sm md:p-xl">
+          <LpKitForm />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** "What we automate" right after the first screen (#what-we-automate). */
-function JobsSection({ jobs }: { jobs: LpJobs }) {
+function JobsSection({ jobs, kit }: { jobs: LpJobs; kit?: LpKit }) {
   return (
     <section
       id="what-we-automate"
@@ -316,6 +360,15 @@ function JobsSection({ jobs }: { jobs: LpJobs }) {
           ))}
         </ul>
         <p className="mt-lg max-w-3xl text-sm font-semibold text-neutral-800">{jobs.note}</p>
+        {kit ? (
+          <p className="mt-sm text-sm text-neutral-700">
+            Chasing by hand for now?{' '}
+            <a href="#kit" className="font-bold text-primary hover:text-primary-dark">
+              Get the free MTD client-chasing kit
+            </a>
+            .
+          </p>
+        ) : null}
       </div>
     </section>
   );
@@ -470,6 +523,15 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
         Book your free 20-minute review
         <ArrowRight size={14} aria-hidden />
       </a>
+      {variant.kit ? (
+        <a
+          href="#kit"
+          className="inline-flex items-center gap-xs text-sm font-bold text-primary hover:text-primary-dark"
+        >
+          {variant.kit.linkLabel}
+          <ArrowDown size={14} aria-hidden />
+        </a>
+      ) : null}
       <ul className="flex flex-wrap gap-x-lg gap-y-xs pt-xs" aria-label="Ratings and track record">
         {LP_TRUST.map((item) => (
           <li
@@ -579,7 +641,9 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
           </div>
         </section>
 
-        {variant.jobs ? <JobsSection jobs={variant.jobs} /> : null}
+        {variant.kit ? <KitSection kit={variant.kit} /> : null}
+
+        {variant.jobs ? <JobsSection jobs={variant.jobs} kit={variant.kit} /> : null}
 
         {/* #proof: ads sitelinks point here. */}
         <section

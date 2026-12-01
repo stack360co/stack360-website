@@ -60,6 +60,21 @@ export interface LpVariant {
    * covers it, so the first screen matches the ad that was clicked.
    */
   topics?: readonly { label: string; href: string }[];
+  /** A free download with its own short form (#kit), right after the first screen. */
+  kit?: LpKit;
+}
+
+/**
+ * A free download gated by a work email, after the first screen (#kit). The form posts as "kit"
+ * and the server emails the files (src/constants/mtd-kit.ts, src/helpers/kit-email.ts).
+ */
+export interface LpKit {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  includes: readonly string[];
+  /** The short link in the first screen and under the jobs block. */
+  linkLabel: string;
 }
 
 export interface LpJobs {
@@ -201,6 +216,20 @@ export const LP_VARIANTS: readonly LpVariant[] = [
       { label: 'AI for accounting firms', href: '#ai' },
     ],
     topic: 'automation for my accountancy firm',
+    // HQ's plan of 1 Dec 2026, approved by Waris ("Yes, do all four"): a low-commitment first step.
+    kit: {
+      eyebrow: 'Free download',
+      title: 'The MTD client-chasing kit',
+      intro:
+        'The emails and timetable we would set up for a practice, ready to use by hand. Chase every client’s records before each quarterly update without starting from a blank page.',
+      includes: [
+        'A records request, two reminders and a “records received” team alert, ready to copy',
+        'A chase timetable for the next six quarterly deadlines, from 7 February 2027',
+        'A records tracker (Excel) that works out each client’s next step',
+        'The GOV.UK dates and thresholds, with the sources',
+      ],
+      linkLabel: 'Free: the MTD client-chasing kit',
+    },
     proof: ['nptaas', 'bookkeeping', 'luxe'],
     proofNote:
       'Projects we have built and run. NPTAAS and the bookkeeping firm are US clients; Luxe Excursions is a UK company.',

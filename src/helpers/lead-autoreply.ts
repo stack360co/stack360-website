@@ -140,19 +140,27 @@ async function underIpLimit(table: string, ip: string, now: number): Promise<boo
   }
 }
 
-/** Records the address; false if it already had a reply. */
+/**
+ * What a fixed email to a visitor is for. Each kind is remembered separately, so someone who had
+ * the "we got your message" reply can still be sent the kit, once.
+ */
+export type FixedEmailKind = 'reply' | 'kit';
+
+/** Records the address for this kind of email; false if it already had one. */
 async function firstReplyForAddress(
   table: string,
   email: string,
-  form: AutoReplyForm,
+  kind: FixedEmailKind,
+  form: string,
   now: number
 ): Promise<boolean> {
+  const prefix = kind === 'kit' ? 'kit' : 'email';
   try {
     await dynamo().send(
       new PutItemCommand({
         TableName: table,
         Item: {
-          pk: { S: `email#${sha256(`stack360-autoreply:${email}`)}` },
+          pk: { S: `${prefix}#${sha256(`stack360-autoreply:${email}`)}` },
           form: { S: form },
           repliedAt: { N: String(now) },
           expiresAt: { N: String(now + ADDRESS_MEMORY_SECONDS) },
@@ -168,6 +176,33 @@ async function firstReplyForAddress(
     }
     throw error;
   }
+}
+
+/**
+ * The limits every fixed email to a visitor goes through: at most MAX_PER_IP_PER_DAY a day from one
+ * IP (shared by all kinds), then one per address for each kind. Also used by the kit email.
+ */
+export async function claimFixedEmail({
+  table,
+  email,
+  ip,
+  kind,
+  form,
+}: {
+  table: string;
+  email: string;
+  ip: string;
+  kind: FixedEmailKind;
+  form: string;
+}): Promise<'ok' | 'already-replied' | 'ip-limit'> {
+  const now = Math.floor(Date.now() / 1000);
+  if (!(await underIpLimit(table, ip, now))) {
+    return 'ip-limit';
+  }
+  if (!(await firstReplyForAddress(table, email, kind, form, now))) {
+    return 'already-replied';
+  }
+  return 'ok';
 }
 
 /**
@@ -190,13 +225,9 @@ export async function sendAutoReply({
     return 'off';
   }
   const email = to.trim().toLowerCase();
-  const now = Math.floor(Date.now() / 1000);
-
-  if (!(await underIpLimit(table, ip, now))) {
-    return 'ip-limit';
-  }
-  if (!(await firstReplyForAddress(table, email, form, now))) {
-    return 'already-replied';
+  const limit = await claimFixedEmail({ table, email, ip, kind: 'reply', form });
+  if (limit !== 'ok') {
+    return limit;
   }
 
   const reply = buildAutoReply(form);

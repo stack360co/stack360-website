@@ -42,3 +42,7 @@ yarn-error.log*
 next-env.d.ts
 
 content-documents/
+
+# MTD kit: the PDF builder's HTML by-product (rebuild with scripts/mtd-kit/build_pdf.py)
+scripts/mtd-kit/kit.html
+scripts/mtd-kit/__pycache__/

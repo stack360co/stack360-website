@@ -17,7 +17,7 @@ import { pageJsonLdFromMeta } from '@/lib/seo/json-ld';
 export const metadata = seo.privacy;
 
 /** Bump when the notice changes. UK GDPR notices should say when they were last updated. */
-const LAST_UPDATED = '18 November 2026';
+const LAST_UPDATED = '1 December 2026';
 
 const linkClass = 'font-bold text-primary underline';
 
@@ -75,6 +75,11 @@ export default function PrivacyPage() {
               include IP address and basic request metadata for security and reliability.
             </p>
             <p className="text-pretty">
+              When you ask for a free resource, such as our MTD client-chasing kit, we receive your
+              name, work email, practice name and, if you choose to tell us, roughly how many MTD
+              clients you have.
+            </p>
+            <p className="text-pretty">
               With each enquiry or call booking we also record how you found us: the first page you
               visited and when, the site that referred you, any campaign tags in the link, your
               approximate location (city and country, from your IP address) and whether you used a
@@ -90,6 +95,12 @@ export default function PrivacyPage() {
                 answer you and, if you ask, to prepare a proposal. Lawful basis: taking steps at
                 your request before a contract, or our legitimate interest in responding to business
                 enquiries.
+              </li>
+              <li className="text-pretty">
+                <strong className="text-neutral-800">Free resources you ask for:</strong> to email
+                you the resource, and to follow up once to ask whether it helped. Lawful basis: our
+                legitimate interest in sending what you asked for. Reply “stop” to any of our
+                emails, or write to us, and we won’t email you again.
               </li>
               <li className="text-pretty">
                 <strong className="text-neutral-800">Delivering projects for clients:</strong> to
@@ -113,7 +124,7 @@ export default function PrivacyPage() {
             </ul>
             <p className="text-pretty">
               We do not sell personal data, and we do not add you to marketing lists from our
-              contact or hire forms.
+              contact, hire or download forms.
             </p>
           </Section>
 
@@ -173,7 +184,10 @@ export default function PrivacyPage() {
 
           <Section id="retention" title="How long we keep data">
             <ul className="list-disc space-y-xs pl-lg">
-              <li>Enquiries that don’t become work: up to 24 months after our last contact.</li>
+              <li>
+                Enquiries and resource requests that don’t become work: up to 24 months after our
+                last contact.
+              </li>
               <li>
                 Client and contract records: for the length of the relationship, then 6 years for
                 legal and tax purposes.
