@@ -4,12 +4,13 @@ import { SITE_EMAIL, SITE_URL, UK_COMPANY_NAME, UK_COMPANY_NUMBER } from '@/cons
 import { claimFixedEmail } from '@/helpers/lead-autoreply';
 
 /**
- * Emails the MTD client-chasing kit to whoever asked for it on /lp/accounting-automation#kit.
+ * Emails the MTD client-chasing kit to whoever asked for it on /lp/accounting-automation#kit or in
+ * the "kit-v1" Facebook/Instagram lead form.
  *
  * The same safety rules as the auto-reply, so the form can't be used to email strangers:
  * - Fixed text. Nothing the visitor typed goes into it, not even their name.
  * - One kit email per address (remembered as a one-way hash for 24 months), and the auto-reply's
- *   daily cap per IP.
+ *   daily cap per IP (not for Meta lead forms, which come from Meta's servers).
  * - Links only ever point at stack360.co or this app's own Amplify previews.
  */
 
@@ -39,14 +40,26 @@ function reviewLink(origin: string): string {
   return `${origin}/lp/accounting-automation?${tags}#book`;
 }
 
-export function buildKitEmail(origin: string): { subject: string; text: string; html: string } {
+/** Where the request was made: the site's form, or a Facebook/Instagram lead form. */
+export type KitRequestPlace = 'site' | 'meta';
+
+const ASKED_WHERE: Record<KitRequestPlace, string> = {
+  site: 'on stack360.co',
+  meta: 'in our Facebook or Instagram form',
+};
+
+export function buildKitEmail(
+  origin: string,
+  place: KitRequestPlace = 'site'
+): { subject: string; text: string; html: string } {
   const files = MTD_KIT_FILES.map((file) => ({ ...file, url: `${origin}${file.path}` }));
+  const intro = `Here is the MTD client-chasing kit you asked for ${ASKED_WHERE[place]}:`;
   const review = reviewLink(origin);
   const footer = `${UK_COMPANY_NAME}, registered in England and Wales, company number ${UK_COMPANY_NUMBER}.`;
 
   const text = [
     'Hi,',
-    'Here is the MTD client-chasing kit you asked for on stack360.co:',
+    intro,
     files.map((file) => `- ${file.label}: ${file.url}`).join('\n'),
     'Start with the chase timetable on page 2 of the PDF. Every email template is in the PDF and on the Templates tab of the tracker, ready to copy.',
     `If you'd like the requests and reminders to send themselves, book a free 20-minute review: ${review}`,
@@ -58,7 +71,7 @@ export function buildKitEmail(origin: string): { subject: string; text: string; 
   const html = [
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#181818;max-width:560px">',
     '<p style="margin:0 0 14px">Hi,</p>',
-    '<p style="margin:0 0 14px">Here is the MTD client-chasing kit you asked for on stack360.co:</p>',
+    `<p style="margin:0 0 14px">${escapeHtml(intro)}</p>`,
     '<ul style="margin:0 0 14px;padding-left:20px">',
     ...files.map(
       (file) =>
@@ -83,10 +96,13 @@ export async function sendKitEmail({
   to,
   ip,
   host,
+  place = 'site',
 }: {
   to: string;
-  ip: string;
+  /** The visitor's IP, or null for a Meta lead form. */
+  ip: string | null;
   host: string | null;
+  place?: KitRequestPlace;
 }): Promise<KitEmailResult> {
   const table = envVars.LEAD_AUTOREPLY_TABLE?.trim();
   const apiKey = envVars.RESEND_API_KEY?.trim();
@@ -100,7 +116,7 @@ export async function sendKitEmail({
     return limit;
   }
 
-  const kit = buildKitEmail(kitOrigin(host));
+  const kit = buildKitEmail(kitOrigin(host), place);
   const response = await fetch(RESEND_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },

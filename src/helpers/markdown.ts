@@ -9,7 +9,12 @@ export type FormSummary = {
   fields: KeyValuePair[];
   bodyHeader?: string;
   bodyContent?: string | null;
+  /** Where it was sent, for the email's first line ("Kit download from …"). Default stack360.co. */
+  source?: string;
 };
+
+/** Set as `via` on Meta lead forms' data, so the shared formats say where the lead came from. */
+export const META_FORM_SOURCE = 'a Facebook or Instagram lead form';
 
 function buildMarkdownMessage({ title, fields, bodyHeader, bodyContent }: FormSummary): string {
   const lines: (string | null)[] = [title, ''];
@@ -59,7 +64,8 @@ const formSummaries: Record<string, (data: Record<string, any>) => FormSummary> 
   }),
 
   // A download, not a request for a call: the label says so in the sales@ subject and Mattermost.
-  kit: ({ name, email, company, mtdClients }) => ({
+  // The same format whether it came from /lp/accounting-automation#kit or a Meta lead form.
+  kit: ({ name, email, company, mtdClients, via }) => ({
     title: '## 📘 Kit download: MTD client-chasing kit',
     label: 'Kit download',
     fields: [
@@ -68,8 +74,40 @@ const formSummaries: Record<string, (data: Record<string, any>) => FormSummary> 
       { label: 'Practice', value: company },
       { label: 'MTD clients', value: mtdClients },
     ],
+    bodyContent: `Asked for the free MTD client-chasing kit ${via ? `in ${via}` : 'on /lp/accounting-automation'}; the site emails them the links (once per address). This is not a review request: they have not asked for a call.`,
+    source: via,
+  }),
+
+  // Meta lead form "founding-v1" (the founding practice offer, Ad C).
+  founding: ({ name, email, company, role, mtdClients, via }) => ({
+    title: '## 🏷️ Founding offer: application',
+    label: 'Founding offer',
+    fields: [
+      { label: 'Name', value: name },
+      { label: 'Email', value: email },
+      { label: 'Practice', value: company },
+      { label: 'Role', value: role },
+      { label: 'MTD clients', value: mtdClients },
+    ],
     bodyContent:
-      'Asked for the free MTD client-chasing kit on /lp/accounting-automation; the site emails them the links (once per address). This is not a review request: they have not asked for a call.',
+      'Applied for the founding practice offer. The form’s thank-you screen promised a reply within one working day.',
+    source: via,
+  }),
+
+  // A Meta lead form with no format of its own yet: every answer is listed as sent.
+  meta: ({ name, email, company, role, mtdClients, via }) => ({
+    title: '## 📣 Meta lead form',
+    label: 'Meta lead form',
+    fields: [
+      { label: 'Name', value: name },
+      { label: 'Email', value: email },
+      { label: 'Company', value: company },
+      { label: 'Role', value: role },
+      { label: 'MTD clients', value: mtdClients },
+    ],
+    bodyContent:
+      'Sent a Facebook or Instagram lead form the site has no format for yet (see Form under Lead context), so no email went to them. Check the answers and reply as usual.',
+    source: via,
   }),
 
   booking: ({ inviteeUri, eventUri }) => ({

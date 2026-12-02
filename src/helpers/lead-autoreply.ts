@@ -17,19 +17,21 @@ import {
 
 /**
  * The instant "we got your message" reply to people who send the contact or hire form (approved
- * by Waris on 16 Nov 2026, wording answered through HQ).
+ * by Waris on 16 Nov 2026, wording answered through HQ), and to founding-offer applications from
+ * Meta lead forms.
  *
  * Safety rules, so the form can't be used to email strangers:
  * - The email is fixed text. Nothing the visitor typed goes into it, not even their name.
  * - One reply per address, ever (remembered as a one-way hash for 24 months, the privacy notice's
  *   retention for enquiries).
- * - At most 3 replies per visitor IP a day.
+ * - At most 3 replies per visitor IP a day. Leads from Meta lead forms skip this one: they arrive
+ *   from Meta's servers, signed and fetched back from Meta, not from a visitor's browser.
  *
  * The limits live in a DynamoDB table (LEAD_AUTOREPLY_TABLE), which the site reaches through the
  * Amplify app's compute role. Without the table setting, or without Resend, nothing is sent.
  */
 
-export type AutoReplyForm = 'contact' | 'hire';
+export type AutoReplyForm = 'contact' | 'hire' | 'founding';
 export type AutoReplyResult = 'sent' | 'off' | 'already-replied' | 'ip-limit';
 
 const MAX_PER_IP_PER_DAY = 3;
@@ -104,12 +106,13 @@ export function buildAutoReply(form: AutoReplyForm): {
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 
 let client: DynamoDBClient | null = null;
-function dynamo(): DynamoDBClient {
+/** The lead table's client, shared with the Meta lead log. */
+export function dynamo(): DynamoDBClient {
   client ??= new DynamoDBClient({ region: process.env.AWS_REGION ?? 'eu-west-1', maxAttempts: 2 });
   return client;
 }
 
-const isConditionFailure = (error: unknown) =>
+export const isConditionFailure = (error: unknown) =>
   error instanceof ConditionalCheckFailedException ||
   (error as { name?: string } | null)?.name === 'ConditionalCheckFailedException';
 
@@ -181,6 +184,7 @@ async function firstReplyForAddress(
 /**
  * The limits every fixed email to a visitor goes through: at most MAX_PER_IP_PER_DAY a day from one
  * IP (shared by all kinds), then one per address for each kind. Also used by the kit email.
+ * `ip` is null for Meta lead forms, which skip the IP cap (see the top of this file).
  */
 export async function claimFixedEmail({
   table,
@@ -191,12 +195,12 @@ export async function claimFixedEmail({
 }: {
   table: string;
   email: string;
-  ip: string;
+  ip: string | null;
   kind: FixedEmailKind;
   form: string;
 }): Promise<'ok' | 'already-replied' | 'ip-limit'> {
   const now = Math.floor(Date.now() / 1000);
-  if (!(await underIpLimit(table, ip, now))) {
+  if (ip !== null && !(await underIpLimit(table, ip, now))) {
     return 'ip-limit';
   }
   if (!(await firstReplyForAddress(table, email, kind, form, now))) {
@@ -216,7 +220,8 @@ export async function sendAutoReply({
 }: {
   to: string;
   form: AutoReplyForm;
-  ip: string;
+  /** The visitor's IP, or null for a Meta lead form. */
+  ip: string | null;
 }): Promise<AutoReplyResult> {
   const table = envVars.LEAD_AUTOREPLY_TABLE?.trim();
   const apiKey = envVars.RESEND_API_KEY?.trim();

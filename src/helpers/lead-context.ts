@@ -128,7 +128,8 @@ export function location(headers: Headers): string | undefined {
   return headers.get('x-country') ?? undefined;
 }
 
-function emailType(email: string): string | undefined {
+/** "Work (domain)" or "Personal (domain)", as in the Lead context's Email line. */
+export function emailType(email: string): string | undefined {
   const domain = email.split('@')[1]?.toLowerCase();
   if (!domain) {
     return undefined;

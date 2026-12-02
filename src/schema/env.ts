@@ -18,6 +18,15 @@ export const serverSchema = z.object({
   // Optional: the DynamoDB table that limits the instant auto-reply to people who send the contact
   // or hire form (one per address, three per IP a day). Unset turns the auto-reply off.
   LEAD_AUTOREPLY_TABLE: z.string().optional(),
+  // Optional: Facebook and Instagram lead forms (/api/leads/meta). Waris sets these on the Amplify
+  // app; never in the repo or a chat. Without the app secret the route turns every lead away.
+  // META_APP_SECRET checks Meta's signature; META_SYSTEM_USER_TOKEN fetches each lead;
+  // META_WEBHOOK_VERIFY_TOKEN answers Meta's subscribe check; META_PAGE_ID (if set) ignores
+  // leads from any other Page.
+  META_APP_SECRET: z.string().optional(),
+  META_SYSTEM_USER_TOKEN: z.string().optional(),
+  META_WEBHOOK_VERIFY_TOKEN: z.string().optional(),
+  META_PAGE_ID: z.string().optional(),
 });
 
 export const clientSchema = z.object({
