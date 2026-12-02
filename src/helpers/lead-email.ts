@@ -41,7 +41,7 @@ export function buildLeadEmail(
     pairs.filter(({ value }) => value).map(({ label, value }) => `${label}: ${value}`);
 
   const sections = [
-    `${summary.label} from stack360.co`,
+    `${summary.label} from ${summary.source ?? 'stack360.co'}`,
     lines(summary.fields).join('\n'),
     summary.bodyContent && summary.bodyHeader
       ? `${summary.bodyHeader}:\n${summary.bodyContent}`

@@ -17,7 +17,7 @@ import { pageJsonLdFromMeta } from '@/lib/seo/json-ld';
 export const metadata = seo.privacy;
 
 /** Bump when the notice changes. UK GDPR notices should say when they were last updated. */
-const LAST_UPDATED = '1 December 2026';
+const LAST_UPDATED = '2 December 2026';
 
 const linkClass = 'font-bold text-primary underline';
 
@@ -85,6 +85,24 @@ export default function PrivacyPage() {
               approximate location (city and country, from your IP address) and whether you used a
               phone or a computer. If you arrived from one of our Google ads and allowed advertising
               cookies, we also record Google’s ad click ID.
+            </p>
+          </Section>
+
+          <Section id="facebook-instagram-forms" title="Forms on Facebook and Instagram">
+            <p className="text-pretty">
+              If you send us a form in one of our Facebook or Instagram ads, Meta passes us your
+              answers (such as your name, work email and practice name) and which ad and form you
+              used. We use them to send what you asked for, such as the MTD client-chasing kit, and
+              to reply to you. Meta handles this under its own{' '}
+              <a
+                className={linkClass}
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              .
             </p>
           </Section>
 
@@ -163,6 +181,14 @@ export default function PrivacyPage() {
               <li>scheduling (Calendly);</li>
               <li>analytics (Google Analytics, Microsoft Clarity);</li>
               <li>advertising measurement (Google Ads), as described under cookies;</li>
+              <li>
+                advertising on Facebook and Instagram, and lead forms there (Meta Platforms Ireland
+                Ltd), as described under{' '}
+                <a className={linkClass} href="#facebook-instagram-forms">
+                  forms on Facebook and Instagram
+                </a>
+                ;
+              </li>
               <li>AI tools that help our team draft emails and handle replies (Anthropic);</li>
               <li>our own customer records and team chat systems.</li>
             </ul>

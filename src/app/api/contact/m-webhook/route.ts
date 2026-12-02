@@ -1,10 +1,9 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { routes } from '@/constants/routes';
+import { deliverLead } from '@/helpers/deliver-lead';
 import { sendKitEmail } from '@/helpers/kit-email';
 import { sendAutoReply } from '@/helpers/lead-autoreply';
 import { describeLead, domainAge, leadContextSchema } from '@/helpers/lead-context';
-import { buildLeadEmail, sendLeadEmail } from '@/helpers/lead-email';
-import { generateFormText, summarizeForm } from '@/helpers/markdown';
+import { summarizeForm } from '@/helpers/markdown';
 import { getClientIp } from '@/lib/client-ip';
 import { FORM_FALLBACK_MESSAGE, isLikelySpam } from '@/lib/form-guard';
 import { bookingPayloadSchema } from '@/schema/booking';
@@ -73,20 +72,10 @@ export async function POST(request: NextRequest) {
   });
 
   const summary = summarizeForm(formType as string, parsed.data);
-  const [chat, email] = await Promise.allSettled([
-    postToMattermost(generateFormText(summary, leadContext)),
-    sendLeadEmail(buildLeadEmail(summary, leadContext, person), person.email),
-  ]);
-  if (chat.status === 'rejected') {
-    console.error('Mattermost webhook failed', chat.reason);
-  }
-  if (email.status === 'rejected') {
-    console.error('Lead email failed', email.reason);
-  }
 
   // The lead goes to Mattermost and to sales@. One copy landing is enough; if neither did, the
   // visitor is given the sales email instead of the raw error.
-  if (chat.status === 'fulfilled' || (email.status === 'fulfilled' && email.value === 'sent')) {
+  if (await deliverLead(summary, leadContext, person)) {
     // Confirm receipt to the sender: fixed text, once per address. A failure here is only logged,
     // because the enquiry itself already reached us.
     if ((formType === 'contact' || formType === 'hire') && person.email) {
@@ -108,25 +97,4 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true });
   }
   return NextResponse.json({ success: false, error: FORM_FALLBACK_MESSAGE }, { status: 502 });
-}
-
-/** Posts the message, retrying once so a brief Mattermost hiccup doesn't lose a lead. */
-async function postToMattermost(text: string) {
-  try {
-    await sendToMattermost(text);
-  } catch {
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    await sendToMattermost(text);
-  }
-}
-
-async function sendToMattermost(text: string) {
-  const response = await fetch(routes.webhook.mattermost, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
-  if (!response.ok) {
-    throw new Error(`Mattermost returned ${response.status}: ${await response.text()}`);
-  }
 }
