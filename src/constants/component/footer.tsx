@@ -65,6 +65,7 @@ export const SERVICE_LINKS: FooterLink[] = [
   { label: 'ERP Development', href: '/what-we-build/erp' },
   { label: 'CRM Development', href: '/what-we-build/crm' },
   { label: 'Automation', href: '/what-we-build/automation' },
+  { label: 'Automation for Accounting Firms', href: '/who-we-help/accounting-firms' },
   { label: 'All services', href: '/what-we-build' },
 ];
 

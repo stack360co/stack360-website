@@ -63,7 +63,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
       {
         heading: 'When plain rules are the better tool',
-        body: 'Compliance checks are rules written by someone else, which makes them ideal for plain automation. Alertia cross-checks guard shifts against license expiry dates and sends renewal alerts, so nobody works a shift with an expired license. NPTAAS schedules auditors, logs compliance points and generates its audit reports with no manual calculation. If a regulator or a contract already defines the rule, code the rule. A model adds cost and risk without adding value.\n\nAlerts and follow-ups work the same way. On Luxe Excursions, a tour company in Tenerife, staff now get an email the moment a booking is paid, with the guest set as reply-to. Each alert goes out once per booking, so a payment retry never sends a duplicate. Every guest gets one Google review request the morning after their trip, never twice.\n\nThe biggest win there wasn’t AI either. The booking planner was refusing 75% of three-activity itineraries, because the schedule data was wrong. Once the data was corrected, refusals went to 0%. [Read the full Luxe Excursions story](/blog/luxe-excursions-booking-planner), or see how we approach [business process automation](/what-we-build/automation).',
+        body: 'Compliance checks are rules written by someone else, which makes them ideal for plain automation. Alertia cross-checks guard shifts against license expiry dates and sends renewal alerts, so nobody works a shift with an expired license. NPTAAS schedules auditors, logs compliance points and generates its audit reports with no manual calculation. If a regulator or a contract already defines the rule, code the rule. A model adds cost and risk without adding value. Deadline-driven admin, such as chasing clients for records before each filing date, works the same way; our page on [automation for accountancy practices](/who-we-help/accounting-firms) shows what that looks like for UK accountancy and bookkeeping firms.\n\nAlerts and follow-ups work the same way. On Luxe Excursions, a tour company in Tenerife, staff now get an email the moment a booking is paid, with the guest set as reply-to. Each alert goes out once per booking, so a payment retry never sends a duplicate. Every guest gets one Google review request the morning after their trip, never twice.\n\nThe biggest win there wasn’t AI either. The booking planner was refusing 75% of three-activity itineraries, because the schedule data was wrong. Once the data was corrected, refusals went to 0%. [Read the full Luxe Excursions story](/blog/luxe-excursions-booking-planner), or see how we approach [business process automation](/what-we-build/automation).',
       },
       {
         heading: 'When AI earns its place',
@@ -105,6 +105,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         href: '/blog/stop-ai-chatbot-hallucinations',
       },
       { label: 'Luxe Excursions case study', href: '/blog/luxe-excursions-booking-planner' },
+      { label: 'Automation for accountancy practices', href: '/who-we-help/accounting-firms' },
     ],
   },
   {
@@ -735,6 +736,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         label: 'AI or rules? How to choose what to automate',
         href: '/blog/ai-or-rules-business-automation',
       },
+      { label: 'Automation for accounting firms', href: '/who-we-help/accounting-firms' },
     ],
   },
   {

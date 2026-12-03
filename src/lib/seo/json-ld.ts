@@ -195,6 +195,7 @@ const PAGE_LABELS: Readonly<Record<string, string>> = {
   '/what-we-build': 'What We Build',
   '/who-we-help': 'Who We Help',
   '/who-we-help/industries': 'Industries',
+  '/who-we-help/accounting-firms': 'Accounting Firms',
   '/who-we-help/startups': 'Startups',
   '/who-we-help/smes': 'SMEs',
   '/who-we-help/enterprises': 'Enterprises',

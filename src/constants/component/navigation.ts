@@ -134,6 +134,11 @@ export const NAVIGATION_DATA: NavSection[] = [
             href: '/who-we-help/industries',
           },
           {
+            title: 'Accounting Firms',
+            desc: 'Automation for UK accountancy and bookkeeping practices.',
+            href: '/who-we-help/accounting-firms',
+          },
+          {
             title: 'Startups',
             desc: 'Agile MVP structures and lightning-fast product path discoveries.',
             href: '/who-we-help/startups',
