@@ -14,7 +14,13 @@ type Field = 'name' | 'email' | 'company';
 type Values = Record<Field | 'mtdClients', string>;
 
 const EMPTY: Values = { name: '', email: '', company: '', mtdClients: '' };
-const FIELDS: readonly Field[] = ['name', 'email', 'company'];
+const FIELDS: Record<KitFormMode, readonly Field[]> = {
+  full: ['name', 'email', 'company'],
+  email: ['email'],
+};
+
+/** "full": the #kit section's form. "email": the first screen's one-field version. */
+export type KitFormMode = 'full' | 'email';
 
 const inputClass = (invalid: boolean) =>
   `min-h-11 w-full rounded-md border bg-neutral-50 px-md py-sm text-base text-neutral-900 outline-none transition-colors placeholder:text-neutral-500 focus-visible:ring-2 disabled:opacity-60 sm:text-sm ${
@@ -42,9 +48,12 @@ function check(field: Field, raw: string): string | null {
  * The free MTD client-chasing kit, gated by a work email (HQ's plan, 1 Dec 2026). It posts through
  * the lead pipeline as "kit", so sales@ and Mattermost get it labelled "Kit download" with the
  * lead context, and the server emails the kit links. Its own analytics event, so downloads are
- * never counted as review requests.
+ * never counted as review requests. The first screen's version asks for the email only (marketing's
+ * CRO review, 3 Dec 2026); the name and practice are then simply left out of the lead.
  */
-export default function LpKitForm() {
+export default function LpKitForm({ mode = 'full' }: { mode?: KitFormMode }) {
+  const fields = FIELDS[mode];
+  const prefix = mode === 'email' ? 'kit-quick' : 'kit';
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -79,7 +88,7 @@ export default function LpKitForm() {
     setErrorMessage(null);
 
     const found: Partial<Record<Field, string>> = {};
-    for (const field of FIELDS) {
+    for (const field of fields) {
       const problem = check(field, values[field]);
       if (problem) {
         found[field] = problem;
@@ -87,9 +96,9 @@ export default function LpKitForm() {
     }
     if (Object.keys(found).length > 0) {
       setErrors(found);
-      const first = FIELDS.find((f) => found[f]);
+      const first = fields.find((f) => found[f]);
       if (first) {
-        document.getElementById(`kit-${first}`)?.focus();
+        document.getElementById(`${prefix}-${first}`)?.focus();
       }
       return;
     }
@@ -101,10 +110,14 @@ export default function LpKitForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           formType: 'kit',
-          name: values.name.trim(),
+          ...(mode === 'full'
+            ? {
+                name: values.name.trim(),
+                company: values.company.trim(),
+                mtdClients: values.mtdClients,
+              }
+            : {}),
           email: values.email.trim(),
-          company: values.company.trim(),
-          mtdClients: values.mtdClients,
           ...formGuardFields(honeypotRef.current?.value ?? '', startedAt.current),
           context: leadContext(),
         }),
@@ -115,7 +128,9 @@ export default function LpKitForm() {
       }
       setSentTo(values.email.trim());
       setStatus('sent');
-      pushEvent('kit_download', { form_name: 'mtd_kit' });
+      pushEvent('kit_download', {
+        form_name: mode === 'email' ? 'mtd_kit_first_screen' : 'mtd_kit',
+      });
       setValues(EMPTY);
       setErrors({});
     } catch (error) {
@@ -125,7 +140,9 @@ export default function LpKitForm() {
           : FORM_FALLBACK_MESSAGE
       );
       setStatus('error');
-      pushEvent('form_error', { form_name: 'mtd_kit' });
+      pushEvent('form_error', {
+        form_name: mode === 'email' ? 'mtd_kit_first_screen' : 'mtd_kit',
+      });
     }
   };
 
@@ -159,13 +176,19 @@ export default function LpKitForm() {
   }
 
   const sending = status === 'sending';
-  const field = (id: Field, label: string, type: string, autoComplete: string) => (
+  const field = (
+    id: Field,
+    label: string,
+    type: string,
+    autoComplete: string,
+    placeholder?: string
+  ) => (
     <div>
-      <label htmlFor={`kit-${id}`} className={labelClass}>
+      <label htmlFor={`${prefix}-${id}`} className={labelClass}>
         {label}
       </label>
       <input
-        id={`kit-${id}`}
+        id={`${prefix}-${id}`}
         name={id}
         type={type}
         value={values[id]}
@@ -174,12 +197,13 @@ export default function LpKitForm() {
         disabled={sending}
         required
         autoComplete={autoComplete}
+        placeholder={placeholder}
         aria-invalid={!!errors[id]}
-        aria-describedby={errors[id] ? `kit-${id}-error` : undefined}
+        aria-describedby={errors[id] ? `${prefix}-${id}-error` : undefined}
         className={inputClass(!!errors[id])}
       />
       {errors[id] ? (
-        <p id={`kit-${id}-error`} className="mt-xs text-xs font-medium text-danger">
+        <p id={`${prefix}-${id}-error`} className="mt-xs text-xs font-medium text-danger">
           {errors[id]}
         </p>
       ) : null}
@@ -189,39 +213,56 @@ export default function LpKitForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="relative">
       <FormHoneypot inputRef={honeypotRef} />
-      <div className="grid grid-cols-1 gap-md sm:grid-cols-2">
-        {field('name', 'Name', 'text', 'name')}
-        {field('email', 'Work email', 'email', 'email')}
-        {field('company', 'Practice name', 'text', 'organization')}
-        <div>
-          <label htmlFor="kit-mtdClients" className={labelClass}>
-            MTD clients (optional)
-          </label>
-          <select
-            id="kit-mtdClients"
-            name="mtdClients"
-            value={values.mtdClients}
-            onChange={onChange}
+      {mode === 'email' ? (
+        <div className="flex flex-col gap-sm sm:flex-row sm:items-end">
+          <div className="flex-1">
+            {field('email', 'Email', 'email', 'email', 'name@yourpractice.co.uk')}
+          </div>
+          <button
+            type="submit"
             disabled={sending}
-            className={inputClass(false)}
+            className="min-h-11 shrink-0 rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:mb-0"
           >
-            <option value="">Choose a range</option>
-            {MTD_CLIENT_RANGES.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
+            {sending ? 'Sending…' : 'Send me the kit'}
+          </button>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-md sm:grid-cols-2">
+            {field('name', 'Name', 'text', 'name')}
+            {field('email', 'Work email', 'email', 'email')}
+            {field('company', 'Practice name', 'text', 'organization')}
+            <div>
+              <label htmlFor="kit-mtdClients" className={labelClass}>
+                MTD clients (optional)
+              </label>
+              <select
+                id="kit-mtdClients"
+                name="mtdClients"
+                value={values.mtdClients}
+                onChange={onChange}
+                disabled={sending}
+                className={inputClass(false)}
+              >
+                <option value="">Choose a range</option>
+                {MTD_CLIENT_RANGES.map((range) => (
+                  <option key={range} value={range}>
+                    {range}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="mt-lg min-h-12 w-full rounded-sm bg-primary px-xl py-md text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {sending ? 'Sending…' : 'Email me the free kit'}
-      </button>
+          <button
+            type="submit"
+            disabled={sending}
+            className="mt-lg min-h-12 w-full rounded-sm bg-primary px-xl py-md text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {sending ? 'Sending…' : 'Email me the free kit'}
+          </button>
+        </>
+      )}
 
       <p className="mt-sm text-xs leading-relaxed text-neutral-600">
         We’ll email you the kit and may follow up once to ask whether it helped. You can opt out at

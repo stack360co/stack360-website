@@ -17,7 +17,7 @@ import { pageJsonLdFromMeta } from '@/lib/seo/json-ld';
 export const metadata = seo.privacy;
 
 /** Bump when the notice changes. UK GDPR notices should say when they were last updated. */
-const LAST_UPDATED = '2 December 2026';
+const LAST_UPDATED = '4 December 2026';
 
 const linkClass = 'font-bold text-primary underline';
 
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
             </p>
             <p className="text-pretty">
               When you ask for a free resource, such as our MTD client-chasing kit, we receive your
-              name, work email, practice name and, if you choose to tell us, roughly how many MTD
-              clients you have.
+              email address and, if you choose to give them, your name, practice name and roughly
+              how many MTD clients you have.
             </p>
             <p className="text-pretty">
               With each enquiry or call booking we also record how you found us: the first page you

@@ -62,6 +62,17 @@ export interface LpVariant {
   topics?: readonly { label: string; href: string }[];
   /** A free download with its own short form (#kit), right after the first screen. */
   kit?: LpKit;
+  /**
+   * Replaces the first screen's proof card with a picture of the work and the person on the call
+   * (marketing's CRO review, 3 Dec 2026). The client quote then appears once, in #proof.
+   */
+  heroWork?: LpHeroWork;
+}
+
+/** A screenshot of what we build, from the made-up demo practice, labelled as such. */
+export interface LpHeroWork {
+  image: { src: string; width: number; height: number; alt: string };
+  caption: string;
 }
 
 /**
@@ -73,8 +84,10 @@ export interface LpKit {
   title: string;
   intro: string;
   includes: readonly string[];
-  /** The short link in the first screen and under the jobs block. */
+  /** The short link under the jobs block. */
   linkLabel: string;
+  /** The email-only card in the first screen, for visitors not ready for a call. */
+  firstScreen: { title: string; text: string };
 }
 
 export interface LpJobs {
@@ -83,6 +96,73 @@ export interface LpJobs {
   items: readonly { title: string; text: string }[];
   note: string;
 }
+
+/* The accounting pages share everything below the first screen. */
+
+// HQ's plan of 1 Dec 2026, approved by Waris ("Yes, do all four"): a low-commitment first step.
+// In the first screen as an email-only card since 3 Dec (marketing's CRO review; Waris: "Yes,
+// brief it").
+const ACCOUNTING_KIT: LpKit = {
+  eyebrow: 'Free download',
+  title: 'The MTD client-chasing kit',
+  intro:
+    'The emails and timetable we would set up for a practice, ready to use by hand. Chase every client’s records before each quarterly update without starting from a blank page.',
+  includes: [
+    'A records request, two reminders and a “records received” team alert, ready to copy',
+    'A chase timetable for the next six quarterly deadlines, from 7 February 2027',
+    'A records tracker (Excel) that works out each client’s next step',
+    'The GOV.UK dates and thresholds, with the sources',
+  ],
+  linkLabel: 'Free: the MTD client-chasing kit',
+  firstScreen: {
+    title: 'Not ready for a call?',
+    text: 'Get the free MTD client-chasing kit: the request and reminder emails, a chase timetable from 7 February 2027 and an Excel tracker.',
+  },
+};
+
+// The demo practice from our YouTube tests: every name and number is made up.
+const ACCOUNTING_HERO_WORK: LpHeroWork = {
+  image: {
+    src: '/assets/lp/demo-practice-still-missing.webp',
+    width: 1058,
+    height: 628,
+    alt: 'A “Still missing records” list from a made-up demo practice: four clients, when their records were requested, how many reminders went out and who prepares each one.',
+  },
+  caption:
+    'Demo practice, made-up clients: the team’s “still missing” list after the automated chase.',
+};
+
+const ACCOUNTING_JOBS: LpJobs = {
+  eyebrow: 'What we automate',
+  title: 'The admin that eats your firm’s week',
+  items: [
+    {
+      title: 'Document requests, automated',
+      text: 'Requests go out to clients on their own before each deadline, so nobody has to remember to send them.',
+    },
+    {
+      title: 'Reminders until clients upload',
+      text: 'Reminders that send themselves until the client uploads what you asked for, and a list of who is still missing what.',
+    },
+    {
+      title: 'Staff alerted when files land',
+      text: 'The right person hears the moment a client’s files arrive, instead of checking an inbox.',
+    },
+    {
+      title: 'Client onboarding, automated',
+      text: 'Onboarding questionnaires, and secure uploads for the ID and AML documents your checks need. You run the checks; the details land in your practice tools once.',
+    },
+    {
+      title: 'A client portal for your firm',
+      text: 'One secure place where clients answer questionnaires, upload documents and message your team, like the portal we build for NPTAAS. A portal is quoted after the review.',
+    },
+    {
+      title: 'Syncs so nobody retypes data',
+      text: 'Data moves between the systems you already use, so the same figures aren’t keyed in twice.',
+    },
+  ],
+  note: 'Every run is logged, a failure alerts a person instead of failing silently, and a person can override each automation.',
+};
 
 export const LP_VARIANTS: readonly LpVariant[] = [
   {
@@ -216,57 +296,45 @@ export const LP_VARIANTS: readonly LpVariant[] = [
       { label: 'AI for accounting firms', href: '#ai' },
     ],
     topic: 'automation for my accountancy firm',
-    // HQ's plan of 1 Dec 2026, approved by Waris ("Yes, do all four"): a low-commitment first step.
-    kit: {
-      eyebrow: 'Free download',
-      title: 'The MTD client-chasing kit',
-      intro:
-        'The emails and timetable we would set up for a practice, ready to use by hand. Chase every client’s records before each quarterly update without starting from a blank page.',
-      includes: [
-        'A records request, two reminders and a “records received” team alert, ready to copy',
-        'A chase timetable for the next six quarterly deadlines, from 7 February 2027',
-        'A records tracker (Excel) that works out each client’s next step',
-        'The GOV.UK dates and thresholds, with the sources',
-      ],
-      linkLabel: 'Free: the MTD client-chasing kit',
-    },
+    kit: ACCOUNTING_KIT,
+    heroWork: ACCOUNTING_HERO_WORK,
     proof: ['nptaas', 'bookkeeping', 'luxe'],
     proofNote:
       'Projects we have built and run. NPTAAS and the bookkeeping firm are US clients; Luxe Excursions is a UK company.',
     sectors: ['mtd', 'ai'],
-    heroReview: 'ernest',
     proofReview: 'ernest',
-    jobs: {
-      eyebrow: 'What we automate',
-      title: 'The admin that eats your firm’s week',
-      items: [
-        {
-          title: 'Document requests, automated',
-          text: 'Requests go out to clients on their own before each deadline, so nobody has to remember to send them.',
-        },
-        {
-          title: 'Reminders until clients upload',
-          text: 'Reminders that send themselves until the client uploads what you asked for, and a list of who is still missing what.',
-        },
-        {
-          title: 'Staff alerted when files land',
-          text: 'The right person hears the moment a client’s files arrive, instead of checking an inbox.',
-        },
-        {
-          title: 'Client onboarding, automated',
-          text: 'Onboarding questionnaires, and secure uploads for the ID and AML documents your checks need. You run the checks; the details land in your practice tools once.',
-        },
-        {
-          title: 'A client portal for your firm',
-          text: 'One secure place where clients answer questionnaires, upload documents and message your team, like the portal we build for NPTAAS. A portal is quoted after the review.',
-        },
-        {
-          title: 'Syncs so nobody retypes data',
-          text: 'Data moves between the systems you already use, so the same figures aren’t keyed in twice.',
-        },
-      ],
-      note: 'Every run is logged, a failure alerts a person instead of failing silently, and a person can override each automation.',
-    },
+    jobs: ACCOUNTING_JOBS,
+  },
+  {
+    // The "AI for accountants" ad group's own first screen (marketing's CRO review, 3 Dec 2026;
+    // Waris: "Yes, brief it"): the same page as /lp/accounting-automation below the first screen,
+    // with the AI section before MTD. AI claims only as on the accounting page: AI reads invoices,
+    // forms and scans (Natif.ai); NPTAAS's AI audit modules are only ever "in testing".
+    slug: 'ai-for-accountants',
+    theme: 'accounting',
+    packages: ['single', 'pack', 'monitoring', 'care'],
+    title: 'AI for Accountants: AI and Automation for UK Accountancy Firms',
+    description:
+      'Where does AI actually help a practice? AI reads invoices, forms and scans; deadlines, reminders and onboarding run as plain, logged automation. Free 20-minute review.',
+    eyebrow: 'AI for UK accountancy firms',
+    h1: 'AI for accountants: AI and automation for UK accountancy and bookkeeping firms',
+    headline: 'Where does AI actually help a practice?',
+    subhead:
+      'AI reads the messy part, such as invoices, forms and scans, so your staff stop keying them in. Deadlines, reminders and onboarding run better as plain, logged automation. In a free 20-minute review we’ll tell you which of your jobs need AI and which don’t.',
+    topics: [
+      { label: 'AI for accounting firms', href: '#ai' },
+      { label: 'Document chasing', href: '#mtd' },
+      { label: 'Client onboarding', href: '#what-we-automate' },
+    ],
+    topic: 'AI for my accountancy firm',
+    kit: ACCOUNTING_KIT,
+    heroWork: ACCOUNTING_HERO_WORK,
+    proof: ['nptaas', 'natif', 'bookkeeping'],
+    proofNote:
+      'Projects we have built and run. NPTAAS and the bookkeeping firm are US clients; Natif.ai is a document-processing company.',
+    sectors: ['ai', 'mtd'],
+    proofReview: 'ernest',
+    jobs: ACCOUNTING_JOBS,
   },
 ];
 
@@ -806,6 +874,69 @@ export const LP_GUARANTEE = {
     'Scope changes are quoted in writing first.',
     'Doesn’t cover third-party outages or changes to a tool’s API.',
   ],
+} as const;
+
+/* ------------------------------------------------------------------------------------------------
+ * The person on the call
+ * --------------------------------------------------------------------------------------------- */
+
+export interface LpCallHost {
+  /** First name, as the visitor will meet them, e.g. "Azmat". */
+  name: string;
+  /** After the name, e.g. "one of Stack360’s directors". */
+  role: string;
+  /** A square photo in /public/assets/team/, at least 160 px. */
+  photo?: string;
+  linkedin?: string;
+}
+
+/**
+ * Who the visitor will speak to, named in the first screen of the accounting pages (marketing's
+ * CRO review, 3 Dec 2026). Stack360 Ltd's directors are Awais, Azmat and Ali. PLACEHOLDER: Waris
+ * chooses who is named and supplies the photo (HQ is asking him). Until then this stays null and
+ * the page says "one of Stack360’s directors", with no name or photo. Say nothing about where they
+ * are based.
+ */
+export const LP_CALL_HOST: LpCallHost | null = null;
+
+/* ------------------------------------------------------------------------------------------------
+ * Founding practice offer
+ * --------------------------------------------------------------------------------------------- */
+
+/**
+ * The founding practice offer on the accounting /lp pages (terms: HQ's note "2026-12-01 HQ -
+ * founding practice offer (approved)"; on /lp since Waris's "Yes, add it to /lp", 3 Dec 2026).
+ *
+ * The limit is real: the first 3 UK practices to sign. HQ counts the places (board row 41, Twenty
+ * deals named "Founding: …"). The day the third practice signs, set this to false and deploy: the
+ * offer then disappears from every page that shows it (ASA: a scarcity claim must be true). Never
+ * show a "places left" count. /lp pages only; prices never go on the main site.
+ */
+export const FOUNDING_OFFER_OPEN = true;
+
+export const LP_FOUNDING_OFFER = {
+  eyebrow: 'Founding practice offer · First 3 UK practices',
+  /** HQ's approved wording, word for word. */
+  title:
+    'Founding practice offer: £595 + VAT for the first 3 UK practices (usually £1,195 + VAT), in return for a case study.',
+  intro:
+    'MTD client chasing, automated and built on the tools your practice already uses. Live in about 2 weeks after kick-off.',
+  covers: [
+    'Records requests that go out before each quarterly deadline',
+    'Reminders until the client uploads',
+    'A team alert when records arrive',
+    'A weekly “still missing” list for your team',
+  ],
+  payment:
+    '50% at the start and 50% at go-live: you pay the second half only once it works as agreed.',
+  monitoring: `The first 30 days of Monitoring are free. After that it’s optional: Monitoring ${formatPrice(LP_PACKAGES.monitoring.price)} a month or Care ${formatPrice(LP_PACKAGES.care.price)} a month, + VAT.`,
+  inReturn:
+    'In return: a named case study, a short written testimonial and a 20-minute recorded call after go-live, which we may use on our website, on YouTube and in sales.',
+  limit:
+    'Open to the first 3 UK accountancy or bookkeeping practices to sign. We take the offer down as soon as they have.',
+  cta: 'Book a free review to claim a place',
+  /** The line on the Single automation card. */
+  cardLine: 'Founding practice offer: £595 + VAT for the first 3 UK practices.',
 } as const;
 
 export type LpReviewId = 'mitchell' | 'bilel' | 'corcoran' | 'ernest';

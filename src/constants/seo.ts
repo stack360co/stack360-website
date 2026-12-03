@@ -528,9 +528,9 @@ export const seo = {
   }),
 
   whoWeAre: pageMeta({
-    absoluteTitle: 'About Stack360 | Software House Since 2019',
+    absoluteTitle: 'About Stack360 | Automation and Software Since 2019',
     description:
-      'Stack360 is a software house that has built software and placed dedicated developers for US and UK companies since 2019. Meet the team.',
+      'Stack360 builds automation and software for UK businesses, including accountancy and bookkeeping practices. 200+ projects since 2019. Meet the team.',
     path: '/who-we-are',
   }),
 

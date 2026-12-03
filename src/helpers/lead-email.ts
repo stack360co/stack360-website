@@ -28,7 +28,11 @@ export function buildLeadEmail(
     ({ label, value }) => label === 'Domain' && value?.startsWith('⚠️')
   );
   const name = person.name ? oneLine(person.name, 60) : '';
-  const who = name && person.company ? `${name} (${oneLine(person.company, 60)})` : name;
+  // A first-screen kit request has only an email address, so the subject names that instead.
+  const who =
+    name && person.company
+      ? `${name} (${oneLine(person.company, 60)})`
+      : name || (person.email ? oneLine(person.email, 80) : '');
   const subject = [
     LEAD_SUBJECT_PREFIX,
     newDomain ? '⚠️ New domain ·' : '',
