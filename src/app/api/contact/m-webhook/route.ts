@@ -42,7 +42,7 @@ async function syncToCrm(
     if (!person?.email) {
       if (formType === 'booking') {
         console.info(
-          'GoHighLevel sync skipped for a booking: no invitee email (CALENDLY_API_TOKEN unset?)'
+          'GoHighLevel sync skipped for a booking: no invitee email (no Calendly token, or the lookup failed)'
         );
       }
       return;

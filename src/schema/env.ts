@@ -35,6 +35,8 @@ export const serverSchema = z.object({
   GHL_API_TOKEN: z.string().optional(),
   GHL_LOCATION_ID: z.string().optional(),
   CALENDLY_API_TOKEN: z.string().optional(),
+  // The name the Calendly token was saved under on Amplify (3 Dec 2026); read as an alias.
+  CALENDLY_API_KEY: z.string().optional(),
 });
 
 export const clientSchema = z.object({
