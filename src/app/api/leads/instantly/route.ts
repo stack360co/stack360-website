@@ -78,5 +78,12 @@ export async function POST(request: NextRequest) {
             utmCampaign: lead.campaign,
           },
         });
-  return NextResponse.json({ received: true, action: decision.action, ghl: result.status });
+  // GHL's error text (never the token) goes back to the only caller that can get here, Instantly,
+  // so a failure shows in Instantly's webhook log as well as ours.
+  return NextResponse.json({
+    received: true,
+    action: decision.action,
+    ghl: result.status,
+    ...(result.status === 'failed' ? { detail: result.detail } : {}),
+  });
 }
