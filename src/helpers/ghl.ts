@@ -353,8 +353,9 @@ export async function markDoNotContact(person: {
           ...(person.company ? { companyName: person.company } : {}),
           ...(person.website ? { website: person.website } : {}),
           source: 'Instantly cold email',
+          // The live API wants "Email" (capitalised): "email" is refused with a 422 (3 Dec 2026).
           dndSettings: {
-            email: { status: 'active', message: person.reason.slice(0, 200), code: 'OPTED_OUT' },
+            Email: { status: 'active', message: person.reason.slice(0, 200), code: 'OPTED_OUT' },
           },
         },
       }
