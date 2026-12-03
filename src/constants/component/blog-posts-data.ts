@@ -75,7 +75,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     category: 'Making Tax Digital',
     readTime: '6 min',
     intro:
-      'Making Tax Digital for Income Tax gives every client it covers four quarterly updates a year, and each update starts with getting records out of the client. This guide covers what HMRC’s guidance on GOV.UK says about who joins and when, the deadlines and the penalty rules, and then which parts of that admin a practice can automate. It summarises the guidance as we checked it on 3 December 2026. It isn’t tax advice: check what applies to each client with HMRC.',
+      'Making Tax Digital for Income Tax (MTD for Income Tax, often called MTD ITSA) gives every client it covers four quarterly updates a year, and each update starts with getting records out of the client. This guide covers what HMRC’s guidance on GOV.UK says about who joins and when, the deadlines and the penalty rules, and then which parts of that admin a practice can automate. It summarises the guidance as we checked it on 3 December 2026. It isn’t tax advice: check what applies to each client with HMRC.',
     video: {
       id: 'F3fcTNK_0z4',
       title: 'MTD for Income Tax: The Admin It Adds to Your Practice',
@@ -88,7 +88,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     sections: [
       {
         heading: 'Who has to use MTD for Income Tax, and when',
-        body: 'MTD for Income Tax applies to sole traders and landlords, by their qualifying income from self-employment and property. It comes in three waves:\n\n1. Qualifying income over £50,000 in the 2024 to 2025 tax year: from 6 April 2026.\n\n2. Over £30,000 in the 2025 to 2026 tax year: from 6 April 2027.\n\n3. Over £20,000 in the 2026 to 2027 tax year: from 6 April 2028.\n\nHMRC reviews each Self Assessment return, checks qualifying income each tax year and writes to people above the threshold. A client who didn’t get a letter is still responsible for checking whether and when they need to use it ([GOV.UK: find out if and when you need to use MTD for Income Tax](https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax)). In practice, that check often lands on their accountant. The April 2027 group has [its own article](/blog/mtd-income-tax-april-2027).',
+        body: 'MTD for Income Tax applies to sole traders and landlords, by their qualifying income from self-employment and property. It comes in three waves:\n\n1. Qualifying income over £50,000 in the 2024 to 2025 tax year: from 6 April 2026.\n\n2. Over £30,000 in the 2025 to 2026 tax year: from 6 April 2027.\n\n3. Over £20,000 in the 2026 to 2027 tax year: from 6 April 2028.\n\nHMRC reviews each Self Assessment return, checks qualifying income each tax year and writes to people above the threshold. A client who didn’t get a letter is still responsible for checking whether and when they need to use it ([GOV.UK: find out if and when you need to use MTD for Income Tax](https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax)). In practice, that check often lands on their accountant. The £30,000 threshold for April 2027 has [its own article](/blog/mtd-threshold-april-2027).',
       },
       {
         heading: 'Four quarterly updates a year, for every client',
@@ -96,7 +96,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
       {
         heading: 'The penalty rules',
-        body: 'There is a soft start. HMRC will not apply penalty points for late quarterly updates during the 2026 to 2027 tax year. Late tax returns still get points.\n\nAfter that, each missed quarterly deadline earns a penalty point, and a client who reaches 4 points gets a £200 penalty. Clients who join in April 2027 get their own first tax year without points for late quarterly updates ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)). [How MTD penalty points work](/blog/mtd-penalty-points-late-quarterly-updates) has the detail.',
+        body: 'There is a soft start. HMRC will not apply penalty points for late quarterly updates during the 2026 to 2027 tax year. Late tax returns still get points.\n\nAfter that, each missed quarterly deadline earns a penalty point, and a client who reaches 4 points gets a £200 penalty. Clients who join in April 2027 get their own first tax year without points for late quarterly updates ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)). [How MTD penalties work](/blog/mtd-penalties-late-quarterly-updates) has the detail.',
       },
       {
         heading: 'How many have already started',
@@ -125,26 +125,26 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     related: [
       { label: 'Automation for accountancy practices', href: '/who-we-help/accounting-firms' },
       {
-        label: 'MTD from April 2027: clients over £30,000',
-        href: '/blog/mtd-income-tax-april-2027',
+        label: 'MTD threshold: clients over £30,000 from April 2027',
+        href: '/blog/mtd-threshold-april-2027',
       },
       {
-        label: 'MTD penalty points for late quarterly updates',
-        href: '/blog/mtd-penalty-points-late-quarterly-updates',
+        label: 'MTD penalties for late quarterly updates',
+        href: '/blog/mtd-penalties-late-quarterly-updates',
       },
     ],
   },
   {
-    slug: 'mtd-income-tax-april-2027',
-    title: 'MTD for Income Tax From April 2027: Clients With Income Over £30,000',
-    seoTitle: 'MTD From April 2027: Clients Over £30,000',
+    slug: 'mtd-threshold-april-2027',
+    title: 'MTD Threshold: Clients Over £30,000 Join in April 2027',
+    seoTitle: 'MTD Threshold: Clients Over £30,000 From April 2027',
     excerpt:
-      'Sole traders and landlords with qualifying income over £30,000 in 2025 to 2026 must use MTD for Income Tax from 6 April 2027. What HMRC’s guidance says, and how a practice can get the chasing ready.',
+      'The MTD for Income Tax threshold drops to £30,000 in April 2027: sole traders and landlords with qualifying income over £30,000 in 2025 to 2026 must use it from 6 April 2027. What HMRC’s guidance says, and how a practice can get the chasing ready.',
     date: '2026-12-04',
     category: 'Making Tax Digital',
     readTime: '4 min',
     intro:
-      'The next group to join Making Tax Digital for Income Tax is sole traders and landlords with qualifying income over £30,000 in the 2025 to 2026 tax year. They must use it from 6 April 2027. For a practice, each of those clients brings four quarterly updates a year, and each update starts with chasing records. This is what HMRC’s guidance on GOV.UK says, as we checked it on 3 December 2026. It isn’t tax advice: check what applies to each client with HMRC.',
+      'The next MTD threshold is £30,000. The next group to join Making Tax Digital for Income Tax is sole traders and landlords with qualifying income over £30,000 in the 2025 to 2026 tax year. They must use it from 6 April 2027. For a practice, each of those clients brings four quarterly updates a year, and each update starts with chasing records. This is what HMRC’s guidance on GOV.UK says, as we checked it on 3 December 2026. It isn’t tax advice: check what applies to each client with HMRC.',
     video: {
       id: 'Zgjatg3YCKM',
       title: 'Over £30,000? Your Clients Join MTD in April 2027',
@@ -157,8 +157,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     },
     sections: [
       {
-        heading: 'Who joins in April 2027',
-        body: 'GOV.UK’s rule: if a sole trader’s or landlord’s qualifying income from self-employment and property is over £30,000 for the 2025 to 2026 tax year, they will need to use MTD for Income Tax from 6 April 2027 ([GOV.UK: find out if and when you need to use MTD for Income Tax](https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax)).\n\nIt is the second of three waves. Those over £50,000 in 2024 to 2025 started on 6 April 2026, and those over £20,000 in 2026 to 2027 start on 6 April 2028.',
+        heading: 'The MTD threshold from April 2027: £30,000',
+        body: 'GOV.UK’s rule: if a sole trader’s or landlord’s qualifying income from self-employment and property is over £30,000 for the 2025 to 2026 tax year, they will need to use MTD for Income Tax from 6 April 2027 ([GOV.UK: find out if and when you need to use MTD for Income Tax](https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax)).\n\nIt is the second of three thresholds. Those over £50,000 in 2024 to 2025 started on 6 April 2026, and those over £20,000 in 2026 to 2027 start on 6 April 2028.',
       },
       {
         heading: 'How your clients will find out',
@@ -166,7 +166,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
       {
         heading: 'No penalty points for late updates in their first year',
-        body: 'Clients who must use MTD for Income Tax from 6 April 2026 or 6 April 2027 get no penalty points for late quarterly updates in their first tax year. Penalties still apply for late tax returns, and for paying the tax bill after the due date ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)).\n\nAfter their first year, late updates earn points. [How MTD penalty points work](/blog/mtd-penalty-points-late-quarterly-updates) covers the rules.',
+        body: 'Clients who must use MTD for Income Tax from 6 April 2026 or 6 April 2027 get no penalty points for late quarterly updates in their first tax year. Penalties still apply for late tax returns, and for paying the tax bill after the due date ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)).\n\nAfter their first year, late updates earn points. [How MTD penalties work](/blog/mtd-penalties-late-quarterly-updates) covers the rules.',
       },
       {
         heading: 'What each new client adds to your practice',
@@ -181,7 +181,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     conclusion: {
       heading: 'Common questions',
       paragraphs: [
-        'When does the £30,000 group start MTD for Income Tax? From 6 April 2027, for sole traders and landlords whose qualifying income was over £30,000 in the 2025 to 2026 tax year.',
+        'What is the MTD threshold for April 2027? £30,000 of qualifying income from self-employment and property. Sole traders and landlords over it in the 2025 to 2026 tax year must use MTD for Income Tax from 6 April 2027.',
+        'What are the other MTD thresholds? Over £50,000 in the 2024 to 2025 tax year meant using it from 6 April 2026. Over £20,000 in the 2026 to 2027 tax year means using it from 6 April 2028.',
         'Will HMRC write to my clients? HMRC writes to people above the threshold after reviewing their Self Assessment return. A client who didn’t get a letter still has to check.',
         'Are late quarterly updates penalised in the first year? Not with penalty points: joiners from 6 April 2026 or 6 April 2027 get none for late quarterly updates in their first tax year. Late tax returns and late payment still get penalties.',
         'Is this tax advice? No. It summarises HMRC’s guidance on GOV.UK as we checked it on 3 December 2026. Check what applies to each client with HMRC.',
@@ -194,22 +195,22 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         href: '/blog/mtd-for-income-tax-accounting-practice',
       },
       {
-        label: 'MTD penalty points for late quarterly updates',
-        href: '/blog/mtd-penalty-points-late-quarterly-updates',
+        label: 'MTD penalties for late quarterly updates',
+        href: '/blog/mtd-penalties-late-quarterly-updates',
       },
     ],
   },
   {
-    slug: 'mtd-penalty-points-late-quarterly-updates',
-    title: 'MTD Penalty Points: No Points for Late Quarterly Updates in 2026 to 2027',
-    seoTitle: 'MTD Penalty Points for Late Quarterly Updates',
+    slug: 'mtd-penalties-late-quarterly-updates',
+    title: 'MTD Penalties: No Points This Tax Year, and What Changes in April 2027',
+    seoTitle: 'MTD Penalties: Points for Late Quarterly Updates',
     excerpt:
-      'HMRC won’t give penalty points for late MTD for Income Tax quarterly updates in the 2026 to 2027 tax year. What changes after that, and which clients get their own first year without points.',
+      'MTD penalties for late quarterly updates: HMRC won’t give penalty points in the 2026 to 2027 tax year. How the points work after that, and which clients get their own first year without points.',
     date: '2026-12-04',
     category: 'Making Tax Digital',
     readTime: '4 min',
     intro:
-      'If a client is late with an MTD for Income Tax quarterly update this tax year, they won’t get a penalty point for it. From April 2027, clients already on MTD will. This is what HMRC’s guidance on GOV.UK says about penalty points, as we checked it on 3 December 2026, and what it means for a practice’s chasing. It isn’t tax advice: check what applies to each client with HMRC.',
+      'If a client is late with an MTD for Income Tax quarterly update this tax year, they won’t get a penalty point for it. From April 2027, clients already on MTD will. This is what HMRC’s guidance on GOV.UK says about MTD penalties and penalty points, as we checked it on 3 December 2026, and what it means for a practice’s chasing. It isn’t tax advice: check what applies to each client with HMRC.',
     video: {
       id: 'VAYjs2vxdrY',
       title: 'Late MTD Update? No Penalty Point This Tax Year',
@@ -222,16 +223,16 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     },
     sections: [
       {
-        heading: 'The rule for the 2026 to 2027 tax year',
+        heading: 'MTD penalties in the 2026 to 2027 tax year',
         body: 'HMRC’s guidance says it will not apply penalty points for late quarterly updates during the 2026 to 2027 tax year ([GOV.UK: send quarterly updates](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates)). Late tax returns still get points this tax year.\n\nThe quarterly deadlines are the same as in any year: 7 August, 7 November, 7 February and 7 May. Missing one this year doesn’t earn a point.',
       },
       {
-        heading: 'After that: a point for each missed deadline',
+        heading: 'After 2026 to 2027: a point for each missed deadline, £200 at 4 points',
         body: 'After the 2026 to 2027 tax year, each quarterly update not sent by its deadline earns a late submission penalty point. A client who reaches 4 points gets a £200 penalty. Late tax returns also earn points.\n\nThose thresholds are for clients who are required to use MTD for Income Tax. The same GOV.UK page sets different thresholds for people who volunteer, so check it for those clients.',
       },
       {
         heading: 'Clients who join in April 2027 get their own first year',
-        body: 'Clients who must use MTD for Income Tax from 6 April 2027 get no penalty points for late quarterly updates in their first tax year, as the April 2026 group has this year. Penalties still apply for late tax returns and late payment ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)). [MTD from April 2027](/blog/mtd-income-tax-april-2027) covers that group.',
+        body: 'Clients who must use MTD for Income Tax from 6 April 2027 get no penalty points for late quarterly updates in their first tax year, as the April 2026 group has this year. Penalties still apply for late tax returns and late payment ([GOV.UK: sign up for MTD for Income Tax](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax)). [The MTD threshold from April 2027](/blog/mtd-threshold-april-2027) covers that group.',
       },
       {
         heading: 'Why this is the year to set up the chasing',
@@ -242,7 +243,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     conclusion: {
       heading: 'Common questions',
       paragraphs: [
-        'Do late MTD quarterly updates get penalty points in 2026 to 2027? No. HMRC will not apply penalty points for late quarterly updates in the 2026 to 2027 tax year. Late tax returns still get points.',
+        'Are there MTD penalties for late quarterly updates in 2026 to 2027? No. HMRC will not apply penalty points for late quarterly updates in the 2026 to 2027 tax year. Late tax returns still get points.',
         'How many points lead to a penalty? For clients required to use MTD for Income Tax, 4 points mean a £200 penalty.',
         'Do clients joining in April 2027 get points straight away? No. Joiners from 6 April 2027 get no penalty points for late quarterly updates in their first tax year.',
         'Is this tax advice? No. It summarises HMRC’s guidance on GOV.UK as we checked it on 3 December 2026. Check what applies to each client with HMRC.',
@@ -255,8 +256,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         href: '/blog/mtd-for-income-tax-accounting-practice',
       },
       {
-        label: 'MTD from April 2027: clients over £30,000',
-        href: '/blog/mtd-income-tax-april-2027',
+        label: 'MTD threshold: clients over £30,000 from April 2027',
+        href: '/blog/mtd-threshold-april-2027',
       },
     ],
   },
