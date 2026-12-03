@@ -162,13 +162,24 @@ function splitName(name?: string) {
 
 type Opportunity = {
   id: string;
+  contactId?: string;
+  pipelineId?: string;
+  status?: string;
   pipelineStageId?: string;
-  customFields?: { id: string; fieldValue?: unknown; field_value?: unknown; value?: unknown }[];
+  /** GHL returns values as fieldValueString, fieldValueArray and so on, by field type. */
+  customFields?: ({ id: string } & Record<string, unknown>)[];
 };
+
+const filled = (value: unknown) =>
+  Array.isArray(value) ? value.length > 0 : value !== undefined && value !== null && value !== '';
 
 const hasValue = (opportunity: Opportunity, fieldId: string) =>
   opportunity.customFields?.some(
-    (field) => field.id === fieldId && (field.fieldValue ?? field.field_value ?? field.value)
+    (field) =>
+      field.id === fieldId &&
+      Object.entries(field).some(
+        ([key, value]) => /^(fieldValue|field_value$|value$)/.test(key) && filled(value)
+      )
   ) ?? false;
 
 /**
@@ -227,7 +238,13 @@ export async function syncLeadToGhl(lead: GhlLead): Promise<GhlResult> {
       'find opportunity',
       `/opportunities/search?${query}`
     );
-    const open = found.opportunities?.[0];
+    // Checked here as well as in the query, so another contact's opportunity is never touched.
+    const open = found.opportunities?.find(
+      (opportunity) =>
+        opportunity.contactId === contactId &&
+        opportunity.pipelineId === GHL_PIPELINE.id &&
+        opportunity.status === 'open'
+    );
 
     const wanted: [string, string | undefined][] = [
       [GHL_OPPORTUNITY_FIELDS.leadSource, leadSource(lead.kind, lead.context)],
