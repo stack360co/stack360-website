@@ -6,7 +6,7 @@ import PageClosingCta from '@/components/shared/PageClosingCta';
 import { getBlogPost, getBlogSlugs } from '@/constants/component/blog-posts-data';
 import { OUR_WORK_CTA } from '@/constants/component/our-work-data';
 import { pageMeta } from '@/constants/seo';
-import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/seo/json-ld';
+import { blogPostingJsonLd, breadcrumbJsonLd, videoObjectJsonLd } from '@/lib/seo/json-ld';
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -46,6 +46,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <JsonLd
         data={[
           blogPostingJsonLd(post),
+          ...(post.video ? [videoObjectJsonLd(post.slug, post.video)] : []),
           breadcrumbJsonLd([
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },

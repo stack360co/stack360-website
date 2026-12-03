@@ -148,6 +148,7 @@ export function blogPostingJsonLd(post: {
   updated?: string;
   category: string;
   author?: { name: string; role: string; url?: string };
+  video?: { poster: string };
 }): JsonLd {
   const url = `${SITE_URL}/blog/${post.slug}`;
   return {
@@ -160,7 +161,8 @@ export function blogPostingJsonLd(post: {
     articleSection: post.category,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: `${SITE_URL}/opengraph-image`,
+    image: post.video ? `${SITE_URL}${post.video.poster}` : `${SITE_URL}/opengraph-image`,
+    ...(post.video ? { video: { '@id': `${url}#video` } } : {}),
     author: post.author
       ? {
           '@type': 'Person',
@@ -181,6 +183,40 @@ export function blogPostingJsonLd(post: {
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/stack360-icon.png` },
     },
+  };
+}
+
+/**
+ * A YouTube video embedded in a blog post. The thumbnail is our own poster plus YouTube's; the
+ * player is the youtube.com embed, which is what Google indexes for YouTube videos.
+ */
+export function videoObjectJsonLd(
+  slug: string,
+  video: {
+    id: string;
+    title: string;
+    description: string;
+    uploadDate: string;
+    duration: string;
+    poster: string;
+  }
+): JsonLd {
+  const url = `${SITE_URL}/blog/${slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': `${url}#video`,
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [
+      `${SITE_URL}${video.poster}`,
+      `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+    ],
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+    inLanguage: 'en-GB',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 

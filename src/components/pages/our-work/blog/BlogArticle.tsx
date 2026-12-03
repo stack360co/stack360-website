@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Clock, ListOrdered } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Clock, ListOrdered } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -11,6 +11,8 @@ import {
   staggerContainer,
 } from '@/components/shared/motion/variants';
 import type { BlogPost } from '@/constants/component/blog-posts-data';
+import { MTD_KIT_OFFER } from '@/constants/mtd-kit';
+import BlogVideo from './BlogVideo';
 
 interface BlogArticleProps {
   post: BlogPost;
@@ -62,6 +64,44 @@ function RichText({ text }: { text: string }) {
     parts.push(text.slice(last));
   }
   return <>{parts}</>;
+}
+
+/** The free MTD client-chasing kit, offered on the MTD articles. The form is on the ads page. */
+function KitOffer() {
+  return (
+    <aside
+      aria-labelledby="kit-offer-title"
+      className="rounded-xl border border-primary/30 bg-primary/5 p-lg md:p-xl"
+    >
+      <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">
+        {MTD_KIT_OFFER.eyebrow}
+      </p>
+      <h2
+        id="kit-offer-title"
+        className="mt-sm text-balance text-xl font-bold tracking-tight text-neutral-900"
+      >
+        {MTD_KIT_OFFER.title}
+      </h2>
+      <p className="mt-sm max-w-[70ch] text-pretty text-base leading-relaxed text-neutral-600">
+        {MTD_KIT_OFFER.intro}
+      </p>
+      <ul className="mt-md space-y-xs">
+        {MTD_KIT_OFFER.includes.map((item) => (
+          <li key={item} className="flex gap-sm text-sm leading-relaxed text-neutral-700">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={MTD_KIT_OFFER.href}
+        className="mt-lg inline-flex min-h-11 items-center justify-center gap-xs rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        {MTD_KIT_OFFER.label}
+        <ArrowRight className="h-4 w-4" aria-hidden />
+      </Link>
+    </aside>
+  );
 }
 
 export default function BlogArticle({ post }: BlogArticleProps) {
@@ -140,6 +180,8 @@ export default function BlogArticle({ post }: BlogArticleProps) {
               <RichText text={post.intro} />
             </p>
 
+            {post.video ? <BlogVideo video={post.video} /> : null}
+
             <ol className="space-y-xl">
               {post.sections.map((section, index) => (
                 <li key={section.heading} className="space-y-sm">
@@ -160,6 +202,8 @@ export default function BlogArticle({ post }: BlogArticleProps) {
                 </li>
               ))}
             </ol>
+
+            {post.kitOffer ? <KitOffer /> : null}
 
             <footer className="space-y-md border-t border-neutral-200 pt-xl">
               <h2 className="text-xl font-bold tracking-tight text-neutral-900">
