@@ -122,23 +122,15 @@ function storedAdClick(): AdClick | null {
 }
 
 /**
- * Runs on each full page load, so an enquiry sent days later still shows how they arrived. The
- * first visit is kept once; an ad click replaces any earlier one, because Google credits the last
+ * Runs on each full page load and notes, in memory, how the visitor arrived, so a form sent from
+ * this tab has it at once. An ad click replaces any earlier one, because Google credits the last
  * click.
  */
 export function rememberFirstVisit() {
   const click = adClickFromUrl();
   if (click) {
     sessionAdClick = click;
-    if (adAllowed(adConsent())) {
-      try {
-        window.localStorage.setItem(AD_CLICK_KEY, JSON.stringify(click));
-      } catch {
-        // Blocked storage still leaves this tab's click in memory.
-      }
-    }
   }
-
   if (sessionFirstVisit) {
     return;
   }
@@ -148,7 +140,23 @@ export function rememberFirstVisit() {
     firstSeenAt: new Date().toISOString(),
     ...utmFromUrl(),
   };
-  if (!mayStore() || readStored(FIRST_VISIT_KEY)) {
+}
+
+/**
+ * Saves this page load's ad click and the first visit, where consent allows, so an enquiry sent
+ * days later still shows how they arrived. The first visit is kept once. The consent check reads
+ * the time zone, which is slow the first time on a phone, so LeadAttribution calls this once the
+ * page has loaded.
+ */
+export function storeFirstVisit() {
+  if (sessionAdClick && adAllowed(adConsent())) {
+    try {
+      window.localStorage.setItem(AD_CLICK_KEY, JSON.stringify(sessionAdClick));
+    } catch {
+      // Blocked storage still leaves this tab's click in memory.
+    }
+  }
+  if (!sessionFirstVisit || !mayStore() || readStored(FIRST_VISIT_KEY)) {
     return;
   }
   try {

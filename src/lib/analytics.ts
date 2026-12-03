@@ -138,12 +138,21 @@ export function saveConsent(choice: ConsentChoice) {
   pushEvent('consent_update', { consent_choice: choice });
 }
 
+let consentRegion: boolean | undefined;
+
 /**
  * The banner only shows where opt-in is required. The time zone stands in for the visitor's
  * country on the client and errs towards asking: any European zone counts, plus the Atlantic
- * islands of Spain and Portugal.
+ * islands of Spain and Portugal. Reading it (Intl.DateTimeFormat) takes about 200 ms on a
+ * throttled phone the first time, so the answer is kept for the page view, and callers that run
+ * on load wait for afterPageLoad (lib/when-engaged).
  */
 export function needsConsentBanner(): boolean {
+  consentRegion ??= readConsentRegion();
+  return consentRegion;
+}
+
+function readConsentRegion(): boolean {
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
     return (

@@ -123,6 +123,13 @@ export const WHO_WE_HELP_HUB: SectionHubProps = {
       cta: 'Explore industries',
     },
     {
+      title: 'Accounting firms',
+      blurb:
+        'Document requests, reminders and onboarding for UK accountancy and bookkeeping firms.',
+      href: '/who-we-help/accounting-firms',
+      cta: 'Automation for accountancy practices',
+    },
+    {
       title: 'Startups',
       blurb: 'Agile MVP structures and fast product-path discovery.',
       href: '/who-we-help/startups',

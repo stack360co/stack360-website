@@ -71,6 +71,16 @@ export default function ServicesSection() {
             We combine product strategy, engineering, cloud, automation, and AI to build technology
             that drives measurable business growth.
           </p>
+          <p className="max-w-prose text-pretty text-sm leading-relaxed text-neutral-600 md:text-base">
+            Run a UK accountancy or bookkeeping firm? See our{' '}
+            <Link
+              href="/who-we-help/accounting-firms"
+              className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline"
+            >
+              automation for accountancy practices
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="space-y-2xl">
