@@ -27,6 +27,14 @@ export const serverSchema = z.object({
   META_SYSTEM_USER_TOKEN: z.string().optional(),
   META_WEBHOOK_VERIFY_TOKEN: z.string().optional(),
   META_PAGE_ID: z.string().optional(),
+  // Optional: GoHighLevel, the CRM (since 3 Dec 2026). GHL_API_TOKEN is a Private Integration
+  // token (contacts and opportunities, read and write) that Waris sets on the Amplify app, never in
+  // the repo or a chat; without it leads skip GHL quietly. GHL_LOCATION_ID defaults to the
+  // Stack360 sub-account. CALENDLY_API_TOKEN (a Calendly personal access token) lets a booking's
+  // invitee be looked up, so bookings reach GHL too.
+  GHL_API_TOKEN: z.string().optional(),
+  GHL_LOCATION_ID: z.string().optional(),
+  CALENDLY_API_TOKEN: z.string().optional(),
 });
 
 export const clientSchema = z.object({
