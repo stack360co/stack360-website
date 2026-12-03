@@ -62,3 +62,11 @@ export function whenIdle(run: () => void, timeoutMs = 2000): () => void {
   const id = window.setTimeout(run, 1);
   return () => window.clearTimeout(id);
 }
+
+/**
+ * For work that can wait until the page has loaded: on the ads landing pages (/lp), the same moment
+ * as Tag Manager (whenEngagedOrIdle); elsewhere, once the browser is idle after hydration.
+ */
+export function afterPageLoad(run: () => void): () => void {
+  return window.location.pathname.startsWith('/lp/') ? whenEngagedOrIdle(run) : whenIdle(run);
+}

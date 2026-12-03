@@ -9,7 +9,7 @@ import {
   readConsent,
   saveConsent,
 } from '@/lib/analytics';
-import { whenEngagedOrIdle, whenIdle } from '@/lib/when-engaged';
+import { afterPageLoad } from '@/lib/when-engaged';
 
 /** Withdrawing consent has to be as easy as giving it, so this lives in the footer. */
 export function CookieSettingsButton({ className }: { className?: string }) {
@@ -31,21 +31,18 @@ export default function ConsentBanner() {
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_REOPEN_EVENT, reopen);
     // The stored choice and the time zone are only known in the browser. Reading the time zone
-    // (Intl.DateTimeFormat) is slow the first time: about 230 ms of a phone's hydration in a
+    // (Intl.DateTimeFormat) is slow the first time: about 200 ms of a phone's hydration in a
     // throttled trace of /lp/accounting-automation. So it waits until the page has loaded: on the
     // ads landing pages, for the same moment as Tag Manager (nothing that needs consent runs
     // before then); elsewhere, until the browser is idle.
     let cancel: (() => void) | undefined;
     if (readConsent() === null) {
       // Read the choice again: the visitor may have opened Cookie settings and answered already.
-      const check = () => {
+      cancel = afterPageLoad(() => {
         if (readConsent() === null && needsConsentBanner()) {
           setOpen(true);
         }
-      };
-      cancel = window.location.pathname.startsWith('/lp/')
-        ? whenEngagedOrIdle(check)
-        : whenIdle(check);
+      });
     }
     return () => {
       cancel?.();
