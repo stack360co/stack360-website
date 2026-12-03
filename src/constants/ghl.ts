@@ -57,3 +57,9 @@ export const GHL_CONTACT_FIELDS = {
 
 /** Kit leads get this tag: follow-ups stay about the kit only (PECR). */
 export const GHL_KIT_TAG = 'kit download';
+
+/** Replies to our cold emails (Instantly). HQ's GHL workflow adds the reply task. */
+export const GHL_COLD_REPLY_TAG = 'cold email reply';
+
+/** Opted out: never email them again (PECR). Set with email DND. */
+export const GHL_DO_NOT_CONTACT_TAG = 'do not contact';
