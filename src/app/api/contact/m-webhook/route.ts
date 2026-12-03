@@ -1,8 +1,15 @@
 import { type NextRequest, NextResponse } from 'next/server';
+import { calendlyInvitee } from '@/helpers/calendly-invitee';
 import { deliverLead } from '@/helpers/deliver-lead';
+import { type GhlLeadKind, syncLeadToGhl } from '@/helpers/ghl';
 import { sendKitEmail } from '@/helpers/kit-email';
 import { sendAutoReply } from '@/helpers/lead-autoreply';
-import { describeLead, domainAge, leadContextSchema } from '@/helpers/lead-context';
+import {
+  describeLead,
+  domainAge,
+  type LeadContextData,
+  leadContextSchema,
+} from '@/helpers/lead-context';
 import { summarizeForm } from '@/helpers/markdown';
 import { getClientIp } from '@/lib/client-ip';
 import { FORM_FALLBACK_MESSAGE, isLikelySpam } from '@/lib/form-guard';
@@ -12,6 +19,45 @@ import { hirePayloadSchema } from '@/schema/hire';
 import { kitSchema } from '@/schema/kit';
 
 const MAX_BODY_BYTES = 20_000;
+
+/**
+ * The lead into GoHighLevel, beside the Mattermost post and the sales@ email (HQ, 3 Dec 2026).
+ * Never throws: GHL being down or unset must not cost us the lead. A booking needs the invitee's
+ * email from Calendly first.
+ */
+async function syncToCrm(
+  formType: GhlLeadKind,
+  data: Record<string, unknown>,
+  context: LeadContextData
+): Promise<void> {
+  try {
+    const text = (key: string) =>
+      typeof data[key] === 'string' && (data[key] as string).trim()
+        ? (data[key] as string)
+        : undefined;
+    const person =
+      formType === 'booking'
+        ? await calendlyInvitee(String(data.inviteeUri ?? ''))
+        : { name: text('name'), email: text('email') ?? '' };
+    if (!person?.email) {
+      if (formType === 'booking') {
+        console.info(
+          'GoHighLevel sync skipped for a booking: no invitee email (no Calendly token, or the lookup failed)'
+        );
+      }
+      return;
+    }
+    await syncLeadToGhl({
+      kind: formType,
+      name: person.name,
+      email: person.email,
+      company: text('company'),
+      context,
+    });
+  } catch (error) {
+    console.error('GoHighLevel sync failed', error instanceof Error ? error.name : error);
+  }
+}
 
 const payloadSchemas = {
   contact: contactSchema,
@@ -64,8 +110,9 @@ export async function POST(request: NextRequest) {
   // Calendly bookings arrive without a name or email; those are in Calendly itself.
   const person: { name?: string; email?: string; company?: string } =
     'email' in parsed.data ? parsed.data : {};
+  const context = leadContextSchema.parse(body.context ?? {});
   const leadContext = describeLead({
-    context: leadContextSchema.parse(body.context ?? {}),
+    context,
     domain: person.email ? await domainAge(person.email) : undefined,
     email: person.email,
     headers: request.headers,
@@ -73,9 +120,14 @@ export async function POST(request: NextRequest) {
 
   const summary = summarizeForm(formType as string, parsed.data);
 
-  // The lead goes to Mattermost and to sales@. One copy landing is enough; if neither did, the
-  // visitor is given the sales email instead of the raw error.
-  if (await deliverLead(summary, leadContext, person)) {
+  // The lead goes to Mattermost and to sales@, and into GoHighLevel at the same time. One of the
+  // first two landing is enough; if neither did, the visitor is given the sales email instead of
+  // the raw error. GoHighLevel's result never changes the reply.
+  const [delivered] = await Promise.all([
+    deliverLead(summary, leadContext, person),
+    syncToCrm(formType as GhlLeadKind, parsed.data as Record<string, unknown>, context),
+  ]);
+  if (delivered) {
     // Confirm receipt to the sender: fixed text, once per address. A failure here is only logged,
     // because the enquiry itself already reached us.
     if ((formType === 'contact' || formType === 'hire') && person.email) {

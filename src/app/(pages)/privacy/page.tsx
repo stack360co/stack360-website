@@ -190,6 +190,9 @@ export default function PrivacyPage() {
                 ;
               </li>
               <li>AI tools that help our team draft emails and handle replies (Anthropic);</li>
+              <li>
+                our customer relationship management system (GoHighLevel, from HighLevel, Inc.);
+              </li>
               <li>our own customer records and team chat systems.</li>
             </ul>
             <p className="text-pretty">
