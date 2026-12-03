@@ -161,7 +161,7 @@ export const WHO_WE_ARE_HUB: SectionHubProps = {
   title: 'A software team',
   highlight: 'building for US and UK companies.',
   description:
-    'Stack360 is a software development agency founded in 2019 by Azmat Rana. Here is our history, our culture and how we ship.',
+    'Stack360 is a software development agency founded in 2019 by Azmat Rana. We build automation for UK accountancy and bookkeeping practices, alongside software and developer teams for UK and US companies. Here is our history, our culture and how we ship.',
   exploreBlurb: 'Learn how Stack360 is built — history, culture, and delivery rituals.',
   facts: {
     title: 'Stack360 at a glance',

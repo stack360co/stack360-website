@@ -59,19 +59,38 @@ export default function ConsentBanner() {
     setOpen(false);
   };
 
+  // Phones (marketing's CRO review, 3 Dec 2026): the full banner covered 42% of a 375 px screen
+  // and the page's main button. Under `sm` it is one short sentence that still names the tools and
+  // what they're for, with the three choices in one row at the same size, so Reject is as easy as
+  // Accept all. The choices and what they do are the same at every size.
+  const button =
+    'inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-sm px-xs text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-none sm:px-md sm:text-sm';
+  const plain = `${button} border border-neutral-300 bg-neutral-50 text-neutral-800 hover:border-neutral-500 hover:text-neutral-900`;
+
   return (
     <div
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
-      className="fixed inset-x-0 bottom-0 z-70 p-sm sm:p-md"
+      className="fixed inset-x-0 bottom-0 z-70 p-xs sm:p-md"
     >
-      <div className="site-container flex flex-col gap-md rounded-md border border-neutral-200 bg-neutral-50 p-lg shadow-lg sm:flex-row sm:items-center sm:justify-between sm:gap-xl">
-        <div className="space-y-xs">
-          <p id="cookie-banner-title" className="text-sm font-bold text-neutral-900">
+      <div className="site-container flex flex-col gap-sm rounded-md border border-neutral-200 bg-neutral-50 p-sm shadow-lg sm:flex-row sm:items-center sm:justify-between sm:gap-xl sm:p-lg">
+        <div className="sm:space-y-xs">
+          <p
+            id="cookie-banner-title"
+            className="hidden text-sm font-bold text-neutral-900 sm:block"
+          >
             Cookies on stack360.co
           </p>
-          <p className="text-pretty text-sm leading-relaxed text-neutral-600">
+          <p className="text-pretty text-xs leading-snug text-neutral-600 sm:hidden">
+            <span className="font-bold text-neutral-900">Cookies:</span> may we use Google
+            Analytics, Microsoft Clarity and Google ad cookies to see how the site is used and
+            measure our ads? Change it any time in Cookie settings.{' '}
+            <Link href="/privacy#cookies" className="font-bold text-primary underline">
+              Privacy policy
+            </Link>
+          </p>
+          <p className="hidden text-pretty text-sm leading-relaxed text-neutral-600 sm:block">
             We&apos;d like to use Google Analytics and Microsoft Clarity cookies to understand how
             people find and use this site, and Google advertising cookies to measure and show our
             ads. You can change your choice any time from Cookie settings in the footer.{' '}
@@ -80,25 +99,17 @@ export default function ConsentBanner() {
             </Link>
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-sm">
-          <button
-            type="button"
-            onClick={() => choose('denied')}
-            className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-sm border border-neutral-300 bg-neutral-50 px-md text-sm font-bold text-neutral-800 transition-colors hover:border-neutral-500 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-none"
-          >
+        <div className="flex shrink-0 gap-xs sm:gap-sm">
+          <button type="button" onClick={() => choose('denied')} className={plain}>
             Reject
           </button>
-          <button
-            type="button"
-            onClick={() => choose('analytics')}
-            className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-sm border border-neutral-300 bg-neutral-50 px-md text-sm font-bold text-neutral-800 transition-colors hover:border-neutral-500 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-none"
-          >
+          <button type="button" onClick={() => choose('analytics')} className={plain}>
             Analytics only
           </button>
           <button
             type="button"
             onClick={() => choose('all')}
-            className="inline-flex min-h-11 basis-full items-center justify-center whitespace-nowrap rounded-sm bg-primary px-md text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:basis-auto"
+            className={`${button} bg-primary text-neutral-50 shadow-md hover:bg-primary-dark`}
           >
             Accept all
           </button>

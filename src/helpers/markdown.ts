@@ -74,7 +74,7 @@ const formSummaries: Record<string, (data: Record<string, any>) => FormSummary> 
       { label: 'Practice', value: company },
       { label: 'MTD clients', value: mtdClients },
     ],
-    bodyContent: `Asked for the free MTD client-chasing kit ${via ? `in ${via}` : 'on /lp/accounting-automation'}; the site emails them the links (once per address). This is not a review request: they have not asked for a call.`,
+    bodyContent: `Asked for the free MTD client-chasing kit ${via ? `in ${via}` : 'on stack360.co (see "Sent from" under Lead context)'}; the site emails them the links (once per address). This is not a review request: they have not asked for a call.`,
     source: via,
   }),
 
