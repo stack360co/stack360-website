@@ -12,10 +12,10 @@ import { sameSecret } from '@/helpers/meta-leads';
  *   opportunity, and any open one marked lost.
  * - Everything else (opens, sends, bounces, out-of-office): answered and ignored.
  *
- * Instantly is only trusted with INSTANTLY_WEBHOOK_SECRET: sent as the X-Webhook-Secret header
- * (Instantly webhooks can carry custom headers), or as ?key= in the URL. Waris sets the value on
- * Amplify and in the webhook himself, so it never passes through a chat. Without it, every request
- * is turned away. The secret is never logged.
+ * Instantly is only trusted with INSTANTLY_WEBHOOK_SECRET, sent as the X-Webhook-Secret header
+ * (Instantly webhooks carry custom headers). Not in the URL: query strings land in access logs.
+ * Waris sets the value on Amplify and in the webhook himself, so it never passes through a chat.
+ * Without it, every request is turned away. The secret is never logged.
  *
  * GHL failures are logged and answered 200 anyway, as with website leads: a retry storm would not
  * help, and Instantly keeps the reply in its own inbox.
@@ -23,9 +23,9 @@ import { sameSecret } from '@/helpers/meta-leads';
 
 const MAX_BODY_BYTES = 300_000;
 
+/** Header only: a secret in the URL would end up in access logs and Instantly's webhook history. */
 function authorised(request: NextRequest, secret: string): boolean {
-  const given =
-    request.headers.get('x-webhook-secret') ?? request.nextUrl.searchParams.get('key') ?? '';
+  const given = request.headers.get('x-webhook-secret') ?? '';
   return given.length > 0 && sameSecret(given, secret);
 }
 

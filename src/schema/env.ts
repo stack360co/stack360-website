@@ -37,7 +37,7 @@ export const serverSchema = z.object({
   CALENDLY_API_TOKEN: z.string().optional(),
   // The name the Calendly token was saved under on Amplify (3 Dec 2026); read as an alias.
   CALENDLY_API_KEY: z.string().optional(),
-  // Optional: the shared secret Instantly's webhook sends (X-Webhook-Secret header or ?key=) to
+  // Optional: the shared secret Instantly's webhook sends (X-Webhook-Secret header) to
   // /api/leads/instantly. Waris sets it on Amplify and in the webhook himself. Unset: every
   // request is turned away.
   INSTANTLY_WEBHOOK_SECRET: z.string().optional(),
