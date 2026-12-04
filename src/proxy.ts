@@ -1,6 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import {
-  INSTANTLY_LEADS_PATH,
   META_LEADS_PATH,
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_META_MAX_REQUESTS,
@@ -14,11 +13,8 @@ export async function proxy(req: NextRequest) {
 
   const result = rateLimit(req, {
     windowMs: RATE_LIMIT_WINDOW,
-    // Webhooks come from Meta's and Instantly's servers, several a minute at busy times.
     maxRequests:
-      pathname === META_LEADS_PATH || pathname === INSTANTLY_LEADS_PATH
-        ? RATE_LIMIT_META_MAX_REQUESTS
-        : RATE_LIMIT_MAX_REQUESTS,
+      pathname === META_LEADS_PATH ? RATE_LIMIT_META_MAX_REQUESTS : RATE_LIMIT_MAX_REQUESTS,
   });
 
   if (!result.success) {
