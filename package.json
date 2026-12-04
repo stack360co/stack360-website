@@ -9,6 +9,7 @@
     "lint": "biome check src",
     "format": "biome format --write src",
     "check": "biome check --write src",
+    "test": "node --test 'src/**/*.test.ts'",
     "lint-staged": "lint-staged",
     "prepare": "husky"
   },

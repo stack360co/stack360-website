@@ -5,11 +5,13 @@ import { type GhlLeadKind, syncLeadToGhl } from '@/helpers/ghl';
 import { sendKitEmail } from '@/helpers/kit-email';
 import { sendAutoReply } from '@/helpers/lead-autoreply';
 import {
+  describeDomain,
   describeLead,
-  domainAge,
+  domainRegistration,
   type LeadContextData,
   leadContextSchema,
 } from '@/helpers/lead-context';
+import { checkLeadQuality, type LeadQuality } from '@/helpers/lead-quality';
 import { summarizeForm } from '@/helpers/markdown';
 import { getClientIp } from '@/lib/client-ip';
 import { FORM_FALLBACK_MESSAGE, isLikelySpam } from '@/lib/form-guard';
@@ -111,21 +113,39 @@ export async function POST(request: NextRequest) {
   const person: { name?: string; email?: string; company?: string } =
     'email' in parsed.data ? parsed.data : {};
   const context = leadContextSchema.parse(body.context ?? {});
+  const domain = person.email ? await domainRegistration(person.email) : undefined;
   const leadContext = describeLead({
     context,
-    domain: person.email ? await domainAge(person.email) : undefined,
+    domain: domain && describeDomain(domain),
     email: person.email,
     headers: request.headers,
   });
 
-  const summary = summarizeForm(formType as string, parsed.data);
+  // Spam, scams and vendor pitches still reach Mattermost and sales@, marked, but stay out of
+  // GoHighLevel (HQ for Waris, 4 Dec 2026). A booking has no text to judge, so it always goes in.
+  const { message, notes } = parsed.data as { message?: string; notes?: string };
+  const quality: LeadQuality =
+    formType === 'booking'
+      ? { filtered: false, reasons: [] }
+      : checkLeadQuality({ ...person, message: message ?? notes, domainDays: domain?.days });
+  if (quality.filtered) {
+    console.info(`Lead kept out of GoHighLevel (${formType}): ${quality.reasons.join('; ')}`);
+  }
+
+  const summary = {
+    ...summarizeForm(formType as string, parsed.data),
+    filtered: quality.filtered ? quality.reasons : undefined,
+  };
 
   // The lead goes to Mattermost and to sales@, and into GoHighLevel at the same time. One of the
   // first two landing is enough; if neither did, the visitor is given the sales email instead of
-  // the raw error. GoHighLevel's result never changes the reply.
+  // the raw error. GoHighLevel's result never changes the reply, and neither does the gate: a
+  // filtered sender gets the same answer and emails as anyone else.
   const [delivered] = await Promise.all([
     deliverLead(summary, leadContext, person),
-    syncToCrm(formType as GhlLeadKind, parsed.data as Record<string, unknown>, context),
+    quality.filtered
+      ? undefined
+      : syncToCrm(formType as GhlLeadKind, parsed.data as Record<string, unknown>, context),
   ]);
   if (delivered) {
     // Confirm receipt to the sender: fixed text, once per address. A failure here is only logged,

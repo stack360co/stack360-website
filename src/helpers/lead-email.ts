@@ -1,6 +1,11 @@
 import { envVars } from '@/config/env';
 import { SITE_EMAIL } from '@/constants/site';
-import type { FormSummary, KeyValuePair } from '@/helpers/markdown';
+import {
+  FILTERED_TAG,
+  type FormSummary,
+  filteredNote,
+  type KeyValuePair,
+} from '@/helpers/markdown';
 
 const RESEND_URL = 'https://api.resend.com/emails';
 
@@ -33,8 +38,10 @@ export function buildLeadEmail(
     name && person.company
       ? `${name} (${oneLine(person.company, 60)})`
       : name || (person.email ? oneLine(person.email, 80) : '');
+  const filtered = summary.filtered?.length ? summary.filtered : undefined;
   const subject = [
     LEAD_SUBJECT_PREFIX,
+    filtered ? FILTERED_TAG : '',
     newDomain ? '⚠️ New domain ·' : '',
     who ? `${summary.label}: ${who}` : summary.label,
   ]
@@ -45,6 +52,7 @@ export function buildLeadEmail(
     pairs.filter(({ value }) => value).map(({ label, value }) => `${label}: ${value}`);
 
   const sections = [
+    filtered ? `${FILTERED_TAG}\n${filteredNote(filtered)}` : '',
     `${summary.label} from ${summary.source ?? 'stack360.co'}`,
     lines(summary.fields).join('\n'),
     summary.bodyContent && summary.bodyHeader

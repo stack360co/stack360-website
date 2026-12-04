@@ -11,13 +11,31 @@ export type FormSummary = {
   bodyContent?: string | null;
   /** Where it was sent, for the email's first line ("Kit download from …"). Default stack360.co. */
   source?: string;
+  /** Set when the lead quality gate kept this lead out of GoHighLevel: the reasons. */
+  filtered?: string[];
 };
+
+/** Marks a lead the quality gate kept out of GoHighLevel, in the email subject and Mattermost. */
+export const FILTERED_TAG = '[Filtered – not sent to CRM]';
+
+/** What a filtered lead says under its heading, in Mattermost and in the email. */
+export function filteredNote(reasons: string[]): string {
+  return `Why: ${reasons.join('; ')}. It still came here so you can check it. If it's a real enquiry, add it to GoHighLevel by hand.`;
+}
 
 /** Set as `via` on Meta lead forms' data, so the shared formats say where the lead came from. */
 export const META_FORM_SOURCE = 'a Facebook or Instagram lead form';
 
-function buildMarkdownMessage({ title, fields, bodyHeader, bodyContent }: FormSummary): string {
-  const lines: (string | null)[] = [title, ''];
+function buildMarkdownMessage({
+  title,
+  fields,
+  bodyHeader,
+  bodyContent,
+  filtered,
+}: FormSummary): string {
+  const lines: (string | null)[] = filtered?.length
+    ? [`${title} ${FILTERED_TAG}`, '', `**${filteredNote(filtered)}**`, '']
+    : [title, ''];
 
   fields.forEach(({ label, value }) => {
     if (value) {
