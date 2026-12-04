@@ -912,7 +912,8 @@ export const LP_CALL_HOST: LpCallHost | null = null;
  * offer then disappears from every page that shows it (ASA: a scarcity claim must be true). Never
  * show a "places left" count. /lp pages only; prices never go on the main site.
  */
-export const FOUNDING_OFFER_OPEN = true;
+// Off for everyone since 4 Dec 2026 (Waris: "Remove this altogether no need for founding offer").
+export const FOUNDING_OFFER_OPEN = false;
 
 /**
  * Visits from Meta (Facebook and Instagram) don't see the founding offer: it's approved for cold
