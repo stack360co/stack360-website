@@ -82,6 +82,12 @@ export const seo = {
       address: false,
       telephone: false,
     },
+    // Meta (Facebook) domain verification for stack360.co, Business portfolio 289130842742653.
+    verification: {
+      other: {
+        'facebook-domain-verification': 'xfxhcfxh7gfsmkrw6qkhg6joahsq9c',
+      },
+    },
     robots: {
       index: true,
       follow: true,
