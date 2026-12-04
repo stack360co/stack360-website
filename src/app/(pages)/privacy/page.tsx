@@ -287,6 +287,20 @@ export default function PrivacyPage() {
               change your choice at any time from &ldquo;Cookie settings&rdquo; at the bottom of
               every page.
             </p>
+            <p className="text-pretty">
+              Some blog articles include one of our YouTube videos. Nothing loads from YouTube until
+              you press play. The video then plays from <code>youtube-nocookie.com</code>, and
+              Google may set cookies or store data in your browser to play it, under the{' '}
+              <a
+                className={linkClass}
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Privacy Policy
+              </a>
+              .
+            </p>
           </Section>
 
           <Section id="your-rights" title="Your rights">
