@@ -340,9 +340,3 @@ html:not(.js) .faq-panel {
     animation: none;
   }
 }
-
-/* The founding offer on the accounting /lp pages, hidden on visits from Facebook and Instagram
-   (FoundingOfferVisibility sets data-visit; Waris, 4 Dec 2026: "Hide it for social visits"). */
-html[data-visit='social'] [data-founding-offer] {
-  display: none;
-}

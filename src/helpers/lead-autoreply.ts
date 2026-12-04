@@ -17,8 +17,7 @@ import {
 
 /**
  * The instant "we got your message" reply to people who send the contact or hire form (approved
- * by Waris on 16 Nov 2026, wording answered through HQ), and to founding-offer applications from
- * Meta lead forms.
+ * by Waris on 16 Nov 2026, wording answered through HQ).
  *
  * Safety rules, so the form can't be used to email strangers:
  * - The email is fixed text. Nothing the visitor typed goes into it, not even their name.
@@ -31,7 +30,7 @@ import {
  * Amplify app's compute role. Without the table setting, or without Resend, nothing is sent.
  */
 
-export type AutoReplyForm = 'contact' | 'hire' | 'founding';
+export type AutoReplyForm = 'contact' | 'hire';
 export type AutoReplyResult = 'sent' | 'off' | 'already-replied' | 'ip-limit';
 
 const MAX_PER_IP_PER_DAY = 3;

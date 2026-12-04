@@ -899,55 +899,6 @@ export interface LpCallHost {
  */
 export const LP_CALL_HOST: LpCallHost | null = null;
 
-/* ------------------------------------------------------------------------------------------------
- * Founding practice offer
- * --------------------------------------------------------------------------------------------- */
-
-/**
- * The founding practice offer on the accounting /lp pages (terms: HQ's note "2026-12-01 HQ -
- * founding practice offer (approved)"; on /lp since Waris's "Yes, add it to /lp", 3 Dec 2026).
- *
- * The limit is real: the first 3 UK practices to sign. HQ counts the places (board row 41, in
- * GoHighLevel). The day the third practice signs, set this to false and deploy: the
- * offer then disappears from every page that shows it (ASA: a scarcity claim must be true). Never
- * show a "places left" count. /lp pages only; prices never go on the main site.
- */
-// Off for everyone since 4 Dec 2026 (Waris: "Remove this altogether no need for founding offer").
-export const FOUNDING_OFFER_OPEN = false;
-
-/**
- * Visits from Meta (Facebook and Instagram) don't see the founding offer: it's approved for cold
- * email and /lp, not yet for Meta (Waris, 4 Dec 2026: "Hide it for social visits"). Matched against
- * utm_source, case-insensitive; "fb" and "ig" are the values Meta's {{site_source_name}} gives.
- * The kit form stays for them.
- */
-export const LP_SOCIAL_SOURCES = ['facebook', 'instagram', 'fb', 'ig'] as const;
-
-export const LP_FOUNDING_OFFER = {
-  eyebrow: 'Founding practice offer · First 3 UK practices',
-  /** HQ's approved wording, word for word. */
-  title:
-    'Founding practice offer: £595 + VAT for the first 3 UK practices (usually £1,195 + VAT), in return for a case study.',
-  intro:
-    'MTD client chasing, automated and built on the tools your practice already uses. Live in about 2 weeks after kick-off.',
-  covers: [
-    'Records requests that go out before each quarterly deadline',
-    'Reminders until the client uploads',
-    'A team alert when records arrive',
-    'A weekly “still missing” list for your team',
-  ],
-  payment:
-    '50% at the start and 50% at go-live: you pay the second half only once it works as agreed.',
-  monitoring: `The first 30 days of Monitoring are free. After that it’s optional: Monitoring ${formatPrice(LP_PACKAGES.monitoring.price)} a month or Care ${formatPrice(LP_PACKAGES.care.price)} a month, + VAT.`,
-  inReturn:
-    'In return: a named case study, a short written testimonial and a 20-minute recorded call after go-live, which we may use on our website, on YouTube and in sales.',
-  limit:
-    'Open to the first 3 UK accountancy or bookkeeping practices to sign. We take the offer down as soon as they have.',
-  cta: 'Book a free review to claim a place',
-  /** The line on the Single automation card. */
-  cardLine: 'Founding practice offer: £595 + VAT for the first 3 UK practices.',
-} as const;
-
 export type LpReviewId = 'mitchell' | 'bilel' | 'corcoran' | 'ernest';
 
 export interface LpReview {

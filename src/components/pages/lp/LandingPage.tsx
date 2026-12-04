@@ -8,16 +8,13 @@ import {
   UserRound,
 } from 'lucide-react';
 import Image from 'next/image';
-import type { ReactNode } from 'react';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
-  FOUNDING_OFFER_OPEN,
   formatPrice,
   getLpPageContent,
   isLpPlan,
   LP_ACCOUNTANTS,
   LP_CALL_HOST,
-  LP_FOUNDING_OFFER,
   LP_GUARANTEE,
   LP_LUXE_CASE,
   LP_PACKAGE_TERMS,
@@ -40,7 +37,6 @@ import {
   VAT_LABEL,
 } from '@/constants/component/lp-data';
 import { SITE_NAME } from '@/constants/site';
-import FoundingOfferVisibility, { FOUNDING_OFFER_ATTR } from './FoundingOfferVisibility';
 import LpFooter from './LpFooter';
 import LpHero from './LpHero';
 import LpKitForm from './LpKitForm';
@@ -377,63 +373,6 @@ function KitCard({ kit }: { kit: LpKit }) {
   );
 }
 
-/**
- * The founding practice offer (#founding), on the accounting pages while FOUNDING_OFFER_OPEN is
- * true. The guarantee's conditions are one click away (#guarantee-terms), as UK advertising rules
- * want them next to the promise.
- */
-function FoundingOffer() {
-  const offer = LP_FOUNDING_OFFER;
-  return (
-    <section
-      {...FOUNDING_OFFER_ATTR}
-      id="founding"
-      aria-labelledby="founding-heading"
-      className="site-section scroll-mt-24 border-b border-neutral-200 bg-linear-to-b from-primary/5 to-neutral-50 py-2xl"
-    >
-      <div className="site-container">
-        <p className={eyebrow}>{offer.eyebrow}</p>
-        <h2 id="founding-heading" className={`mt-sm max-w-4xl ${sectionTitle}`}>
-          {offer.title}
-        </h2>
-        <p className={sectionIntro}>{offer.intro}</p>
-        <div className="mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
-          <ul className="space-y-sm">
-            {offer.covers.map((item) => (
-              <li key={item} className="flex items-start gap-sm text-sm text-neutral-800">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <ul className="space-y-sm text-sm leading-relaxed text-neutral-700">
-            <li>{offer.payment}</li>
-            <li>
-              {LP_GUARANTEE.line}{' '}
-              <a
-                href="#guarantee-terms"
-                className="font-semibold text-neutral-800 underline underline-offset-2 hover:text-primary"
-              >
-                See the terms
-              </a>
-              .
-            </li>
-            <li>{offer.monitoring}</li>
-            <li>{offer.inReturn}</li>
-          </ul>
-        </div>
-        <div className="mt-lg flex flex-col gap-sm sm:flex-row sm:items-center sm:gap-lg">
-          <a href="#book" className={primaryButton}>
-            {offer.cta}
-            <ArrowRight size={14} aria-hidden />
-          </a>
-          <p className="text-xs font-semibold text-neutral-600">{offer.limit}</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** The free download and its short form (#kit): ads, emails and videos link here. */
 function KitSection({ kit }: { kit: LpKit }) {
   return (
@@ -534,17 +473,11 @@ function PackageCard({
   summary,
   className = '',
   id,
-  note,
-  noteIsFoundingOffer = false,
 }: {
   pkg: LpPackage;
   summary?: string;
   className?: string;
   id?: string;
-  /** A highlighted line under the payment terms, e.g. the founding practice offer. */
-  note?: ReactNode;
-  /** The note is the founding offer, so social visits don't see it (FoundingOfferVisibility). */
-  noteIsFoundingOffer?: boolean;
 }) {
   return (
     <div
@@ -569,14 +502,6 @@ function PackageCard({
       <p className="mt-xs font-mono text-[10px] font-bold uppercase tracking-widest text-primary">
         Fixed price · {pkg.payment}
       </p>
-      {note ? (
-        <p
-          {...(noteIsFoundingOffer ? FOUNDING_OFFER_ATTR : {})}
-          className="mt-sm rounded-md border border-primary/30 bg-primary/5 px-sm py-xs text-xs font-semibold text-neutral-800"
-        >
-          {note}
-        </p>
-      ) : null}
       <ul className="mt-md flex-1 space-y-sm">
         {pkg.includes.map((item) => (
           <li key={item} className="flex items-start gap-sm text-sm text-neutral-700">
@@ -787,13 +712,6 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
           </div>
         </section>
 
-        {FOUNDING_OFFER_OPEN && variant.theme === 'accounting' ? (
-          <>
-            <FoundingOfferVisibility />
-            <FoundingOffer />
-          </>
-        ) : null}
-
         {variant.kit ? <KitSection kit={variant.kit} /> : null}
 
         {variant.jobs ? <JobsSection jobs={variant.jobs} kit={variant.kit} /> : null}
@@ -947,17 +865,6 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
                     key={id}
                     pkg={LP_PACKAGES[id]}
                     summary={variant.packageSummaries?.[id]}
-                    note={
-                      id === 'single' && FOUNDING_OFFER_OPEN && variant.theme === 'accounting' ? (
-                        <a
-                          href="#founding"
-                          className="underline underline-offset-2 hover:text-primary"
-                        >
-                          {LP_FOUNDING_OFFER.cardLine}
-                        </a>
-                      ) : undefined
-                    }
-                    noteIsFoundingOffer={id === 'single'}
                     className={packageSpan(variant.packages, id)}
                     // #care: the first monthly plan, so the sitelink shows both plans.
                     id={id === variant.packages.find(isLpPlan) ? 'care' : undefined}

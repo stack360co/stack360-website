@@ -5,7 +5,7 @@ import { envVars } from '@/config/env';
 import { MTD_CLIENT_RANGES } from '@/constants/mtd-kit';
 import { alertTeam, deliverLead } from '@/helpers/deliver-lead';
 import { sendKitEmail } from '@/helpers/kit-email';
-import { dynamo, isConditionFailure, sendAutoReply } from '@/helpers/lead-autoreply';
+import { dynamo, isConditionFailure } from '@/helpers/lead-autoreply';
 import { domainAge, emailType } from '@/helpers/lead-context';
 import { type KeyValuePair, META_FORM_SOURCE, summarizeForm } from '@/helpers/markdown';
 
@@ -15,8 +15,8 @@ import { type KeyValuePair, META_FORM_SOURCE, summarizeForm } from '@/helpers/ma
  * For each form sent, Meta posts a `leadgen` webhook to /api/leads/meta. It carries only IDs, so
  * the route checks Meta's signature, fetches the answers from the Graph API with the system user's
  * token, and sends the lead down the website forms' path: Mattermost and the sales@ email, with a
- * "Lead context" block. Form "kit-v1" is answered with the kit email, form "founding-v1" with the
- * usual "we got your message" reply; any other form is passed on with no email to the sender.
+ * "Lead context" block. Form "kit-v1" is answered with the kit email; any other form is passed on
+ * with no email to the sender.
  *
  * Meta resends a webhook that didn't get a 200 (for up to about 36 hours), so each lead ID is logged
  * in the lead table (LEAD_AUTOREPLY_TABLE) and handled once.
@@ -179,7 +179,7 @@ async function fetchLead(leadId: string): Promise<GraphLead> {
   return parsed.data;
 }
 
-/** Form names ("kit-v1", "founding-v1"), kept while the server instance lives. */
+/** Form names (e.g. "kit-v1"), kept while the server instance lives. */
 const formNames = new Map<string, string>();
 
 async function formName(formId: string): Promise<string | undefined> {
@@ -202,14 +202,11 @@ async function formName(formId: string): Promise<string | undefined> {
 // ---------------------------------------------------------------------------------------------
 // Reading the answers
 
-export type MetaFormKind = 'kit' | 'founding' | 'other';
+export type MetaFormKind = 'kit' | 'other';
 
 /** Which format a lead gets, from the form's name, or the ad's name if the form's is unknown. */
 export function formKind(form?: string, ad?: string): MetaFormKind {
   const name = (form ?? ad ?? '').toLowerCase();
-  if (/\bfounding\b/.test(name)) {
-    return 'founding';
-  }
   if (/\bkit\b/.test(name)) {
     return 'kit';
   }
@@ -446,9 +443,6 @@ async function answerSender(kind: MetaFormKind, leadId: string, to: string, host
     if (kind === 'kit') {
       const result = await sendKitEmail({ to, ip: null, host, place: 'meta' });
       console.info(`Meta lead ${leadId}: kit email ${result}`);
-    } else if (kind === 'founding') {
-      const result = await sendAutoReply({ to, form: 'founding', ip: null });
-      console.info(`Meta lead ${leadId}: auto-reply ${result}`);
     }
   } catch (error) {
     console.error(`Meta lead ${leadId}: email to the sender failed`, error);
