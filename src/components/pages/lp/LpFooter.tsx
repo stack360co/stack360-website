@@ -1,0 +1,49 @@
+import Link from 'next/link';
+import { CookieSettingsButton } from '@/components/analytics/ConsentBanner';
+import {
+  SITE_EMAIL,
+  SITE_EMAIL_HREF,
+  SITE_NAME,
+  UK_COMPANY_NAME,
+  UK_COMPANY_NUMBER,
+  UK_OFFICE_ADDRESS,
+} from '@/constants/site';
+
+/**
+ * The footer of the pages in the (lp) shell: the ads landing pages and /kit. The company details
+ * UK law asks for, and the legal links, with no site navigation.
+ */
+export default function LpFooter() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="site-section relative z-10 border-t-2 border-primary bg-neutral-50">
+      <div className="site-container flex flex-col gap-md py-xl pb-24 sm:flex-row sm:items-end sm:justify-between sm:pb-xl">
+        <div className="space-y-xs text-center sm:text-left">
+          <p className="text-sm text-neutral-600">
+            © {year} {SITE_NAME} ·{' '}
+            <a href={SITE_EMAIL_HREF} className="text-neutral-700 hover:text-primary">
+              {SITE_EMAIL}
+            </a>
+          </p>
+          {/* UK law asks a company's website to show these details. */}
+          <p className="text-xs text-neutral-600">
+            {UK_COMPANY_NAME} is registered in England and Wales, company number {UK_COMPANY_NUMBER}
+            . Registered office: {UK_OFFICE_ADDRESS}.
+          </p>
+        </div>
+        <nav
+          aria-label="Legal"
+          className="flex shrink-0 items-center justify-center gap-lg whitespace-nowrap text-sm text-neutral-600"
+        >
+          <Link href="/privacy" className="transition-colors hover:text-primary">
+            Privacy
+          </Link>
+          <Link href="/terms" className="transition-colors hover:text-primary">
+            Terms
+          </Link>
+          <CookieSettingsButton className="cursor-pointer transition-colors hover:text-primary" />
+        </nav>
+      </div>
+    </footer>
+  );
+}
