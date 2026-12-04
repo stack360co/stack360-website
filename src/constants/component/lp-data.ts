@@ -914,6 +914,14 @@ export const LP_CALL_HOST: LpCallHost | null = null;
  */
 export const FOUNDING_OFFER_OPEN = true;
 
+/**
+ * Visits from Meta (Facebook and Instagram) don't see the founding offer: it's approved for cold
+ * email and /lp, not yet for Meta (Waris, 4 Dec 2026: "Hide it for social visits"). Matched against
+ * utm_source, case-insensitive; "fb" and "ig" are the values Meta's {{site_source_name}} gives.
+ * The kit form stays for them.
+ */
+export const LP_SOCIAL_SOURCES = ['facebook', 'instagram', 'fb', 'ig'] as const;
+
 export const LP_FOUNDING_OFFER = {
   eyebrow: 'Founding practice offer · First 3 UK practices',
   /** HQ's approved wording, word for word. */
