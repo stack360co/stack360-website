@@ -140,11 +140,14 @@ export function emailType(email: string): string | undefined {
 /** Company domains younger than this are flagged: fake firms usually register one for the scam. */
 const NEW_DOMAIN_DAYS = 180;
 
+/** When a company domain was registered: `days` ago, and `label` as "Jan 8, 1997". */
+export type DomainRegistration = { domain: string; days: number; label: string };
+
 /**
  * When the sender's company domain was registered, from the public RDAP registry. Personal
- * addresses are skipped, and a slow or failed lookup just leaves the line out.
+ * addresses are skipped, and a slow or failed lookup gives undefined.
  */
-export async function domainAge(email: string): Promise<string | undefined> {
+export async function domainRegistration(email: string): Promise<DomainRegistration | undefined> {
   const domain = email.split('@')[1]?.toLowerCase();
   if (!domain || PERSONAL_EMAIL_DOMAINS.has(domain)) {
     return undefined;
@@ -166,19 +169,35 @@ export async function domainAge(email: string): Promise<string | undefined> {
       return undefined;
     }
     const date = new Date(registered);
-    const days = Math.floor((Date.now() - date.getTime()) / 86_400_000);
-    const label = date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      timeZone: 'UTC',
-    });
-    return days < NEW_DOMAIN_DAYS
-      ? `⚠️ ${domain} registered ${label}, only ${days} days ago. Check the company is real before replying.`
-      : `${domain} registered ${label}`;
+    if (Number.isNaN(date.getTime())) {
+      return undefined;
+    }
+    return {
+      domain,
+      days: Math.floor((Date.now() - date.getTime()) / 86_400_000),
+      label: date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }),
+    };
   } catch {
     return undefined;
   }
+}
+
+/** The Lead context's Domain line, with a warning when the domain is new. */
+export function describeDomain({ domain, days, label }: DomainRegistration): string {
+  return days < NEW_DOMAIN_DAYS
+    ? `⚠️ ${domain} registered ${label}, only ${days} days ago. Check the company is real before replying.`
+    : `${domain} registered ${label}`;
+}
+
+/** The Domain line for an email address, or undefined when it can't be looked up. */
+export async function domainAge(email: string): Promise<string | undefined> {
+  const registration = await domainRegistration(email);
+  return registration && describeDomain(registration);
 }
 
 const CONSENT_LABELS = {
