@@ -8,7 +8,8 @@
  * mistake costs a minute in GoHighLevel; a buyer kept out has to be added by hand.
  *
  * Plain TypeScript with no imports, so `node --test` runs its tests without the Next build.
- * The patterns come from real website enquiries logged as Lost (Scam) in Twenty, Nov–Dec 2026.
+ * The patterns come from real website enquiries logged as Lost (Scam), Nov–Dec 2026, in Twenty,
+ * the CRM before GoHighLevel (retired 4 Dec 2026).
  */
 
 export type LeadQualityInput = {

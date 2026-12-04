@@ -907,8 +907,8 @@ export const LP_CALL_HOST: LpCallHost | null = null;
  * The founding practice offer on the accounting /lp pages (terms: HQ's note "2026-12-01 HQ -
  * founding practice offer (approved)"; on /lp since Waris's "Yes, add it to /lp", 3 Dec 2026).
  *
- * The limit is real: the first 3 UK practices to sign. HQ counts the places (board row 41, Twenty
- * deals named "Founding: …"). The day the third practice signs, set this to false and deploy: the
+ * The limit is real: the first 3 UK practices to sign. HQ counts the places (board row 41, in
+ * GoHighLevel). The day the third practice signs, set this to false and deploy: the
  * offer then disappears from every page that shows it (ASA: a scarcity claim must be true). Never
  * show a "places left" count. /lp pages only; prices never go on the main site.
  */

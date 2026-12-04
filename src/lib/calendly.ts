@@ -79,9 +79,9 @@ export function calendlyBookingUrl(extra: Record<string, string> = {}): string {
 
 /**
  * Listens for a completed Calendly booking on this page. It is sent to GA4 as a lead, and to
- * Mattermost and sales@ with how the visitor found us, so Claude can add it to the CRM with its
- * source. Returns the function that stops listening. Use one listener per page, or a booking is
- * counted twice.
+ * Mattermost, sales@ and GoHighLevel with how the visitor found us (the server looks the invitee up
+ * in Calendly). Returns the function that stops listening. Use one listener per page, or a booking
+ * is counted twice.
  */
 export function listenForCalendlyBookings(): () => void {
   const onMessage = (event: MessageEvent) => {
