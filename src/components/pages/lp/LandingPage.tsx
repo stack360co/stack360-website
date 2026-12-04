@@ -8,9 +8,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { CookieSettingsButton } from '@/components/analytics/ConsentBanner';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
   FOUNDING_OFFER_OPEN,
@@ -41,14 +39,8 @@ import {
   lpWhatsAppLink,
   VAT_LABEL,
 } from '@/constants/component/lp-data';
-import {
-  SITE_EMAIL,
-  SITE_EMAIL_HREF,
-  SITE_NAME,
-  UK_COMPANY_NAME,
-  UK_COMPANY_NUMBER,
-  UK_OFFICE_ADDRESS,
-} from '@/constants/site';
+import { SITE_NAME } from '@/constants/site';
+import LpFooter from './LpFooter';
 import LpHero from './LpHero';
 import LpKitForm from './LpKitForm';
 import LpWhatsAppTracker from './LpWhatsAppTracker';
@@ -634,7 +626,6 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
   const whatsapp = lpWhatsAppLink(variant);
   const lead = LP_PROOF[variant.proof[0]];
   const heroReview = variant.heroReview ? LP_REVIEWS[variant.heroReview] : REVIEW;
-  const year = new Date().getFullYear();
 
   // Phones: the topic chips and ratings move below the kit card, so the card's email field is in
   // the first screen. Wide screens keep the chips under the intro.
@@ -1060,35 +1051,7 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
         </section>
       </main>
 
-      <footer className="site-section relative z-10 border-t-2 border-primary bg-neutral-50">
-        <div className="site-container flex flex-col gap-md py-xl pb-24 sm:flex-row sm:items-end sm:justify-between sm:pb-xl">
-          <div className="space-y-xs text-center sm:text-left">
-            <p className="text-sm text-neutral-600">
-              © {year} {SITE_NAME} ·{' '}
-              <a href={SITE_EMAIL_HREF} className="text-neutral-700 hover:text-primary">
-                {SITE_EMAIL}
-              </a>
-            </p>
-            {/* UK law asks a company's website to show these details. */}
-            <p className="text-xs text-neutral-600">
-              {UK_COMPANY_NAME} is registered in England and Wales, company number{' '}
-              {UK_COMPANY_NUMBER}. Registered office: {UK_OFFICE_ADDRESS}.
-            </p>
-          </div>
-          <nav
-            aria-label="Legal"
-            className="flex shrink-0 items-center justify-center gap-lg whitespace-nowrap text-sm text-neutral-600"
-          >
-            <Link href="/privacy" className="transition-colors hover:text-primary">
-              Privacy
-            </Link>
-            <Link href="/terms" className="transition-colors hover:text-primary">
-              Terms
-            </Link>
-            <CookieSettingsButton className="cursor-pointer transition-colors hover:text-primary" />
-          </nav>
-        </div>
-      </footer>
+      <LpFooter />
 
       {/* Phones: WhatsApp stays one tap away while scrolling. */}
       <a
