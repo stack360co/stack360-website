@@ -96,22 +96,6 @@ const formSummaries: Record<string, (data: Record<string, any>) => FormSummary> 
     source: via,
   }),
 
-  // Meta lead form "founding-v1" (the founding practice offer, Ad C).
-  founding: ({ name, email, company, role, mtdClients, via }) => ({
-    title: '## 🏷️ Founding offer: application',
-    label: 'Founding offer',
-    fields: [
-      { label: 'Name', value: name },
-      { label: 'Email', value: email },
-      { label: 'Practice', value: company },
-      { label: 'Role', value: role },
-      { label: 'MTD clients', value: mtdClients },
-    ],
-    bodyContent:
-      'Applied for the founding practice offer. The form’s thank-you screen promised a reply within one working day.',
-    source: via,
-  }),
-
   // A Meta lead form with no format of its own yet: every answer is listed as sent.
   meta: ({ name, email, company, role, mtdClients, via }) => ({
     title: '## 📣 Meta lead form',
