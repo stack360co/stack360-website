@@ -40,6 +40,7 @@ import {
   VAT_LABEL,
 } from '@/constants/component/lp-data';
 import { SITE_NAME } from '@/constants/site';
+import FoundingOfferVisibility, { FOUNDING_OFFER_ATTR } from './FoundingOfferVisibility';
 import LpFooter from './LpFooter';
 import LpHero from './LpHero';
 import LpKitForm from './LpKitForm';
@@ -385,6 +386,7 @@ function FoundingOffer() {
   const offer = LP_FOUNDING_OFFER;
   return (
     <section
+      {...FOUNDING_OFFER_ATTR}
       id="founding"
       aria-labelledby="founding-heading"
       className="site-section scroll-mt-24 border-b border-neutral-200 bg-linear-to-b from-primary/5 to-neutral-50 py-2xl"
@@ -533,6 +535,7 @@ function PackageCard({
   className = '',
   id,
   note,
+  noteIsFoundingOffer = false,
 }: {
   pkg: LpPackage;
   summary?: string;
@@ -540,6 +543,8 @@ function PackageCard({
   id?: string;
   /** A highlighted line under the payment terms, e.g. the founding practice offer. */
   note?: ReactNode;
+  /** The note is the founding offer, so social visits don't see it (FoundingOfferVisibility). */
+  noteIsFoundingOffer?: boolean;
 }) {
   return (
     <div
@@ -565,7 +570,10 @@ function PackageCard({
         Fixed price · {pkg.payment}
       </p>
       {note ? (
-        <p className="mt-sm rounded-md border border-primary/30 bg-primary/5 px-sm py-xs text-xs font-semibold text-neutral-800">
+        <p
+          {...(noteIsFoundingOffer ? FOUNDING_OFFER_ATTR : {})}
+          className="mt-sm rounded-md border border-primary/30 bg-primary/5 px-sm py-xs text-xs font-semibold text-neutral-800"
+        >
           {note}
         </p>
       ) : null}
@@ -779,7 +787,12 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
           </div>
         </section>
 
-        {FOUNDING_OFFER_OPEN && variant.theme === 'accounting' ? <FoundingOffer /> : null}
+        {FOUNDING_OFFER_OPEN && variant.theme === 'accounting' ? (
+          <>
+            <FoundingOfferVisibility />
+            <FoundingOffer />
+          </>
+        ) : null}
 
         {variant.kit ? <KitSection kit={variant.kit} /> : null}
 
@@ -944,6 +957,7 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
                         </a>
                       ) : undefined
                     }
+                    noteIsFoundingOffer={id === 'single'}
                     className={packageSpan(variant.packages, id)}
                     // #care: the first monthly plan, so the sitelink shows both plans.
                     id={id === variant.packages.find(isLpPlan) ? 'care' : undefined}
