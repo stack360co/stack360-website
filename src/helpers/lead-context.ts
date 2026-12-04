@@ -223,8 +223,8 @@ function adClick(context: LeadContextData): { id?: string; at?: string } {
 }
 
 /**
- * The "Lead context" lines added under each enquiry in Mattermost and the sales@ email. Each line
- * is "Label: value", so Claude's routines can copy them into the CRM.
+ * The "Lead context" lines added under each enquiry in Mattermost and the sales@ email, one
+ * "Label: value" per line. GoHighLevel gets the same facts as contact fields (helpers/ghl.ts).
  */
 export function describeLead({
   context,

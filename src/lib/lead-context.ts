@@ -4,7 +4,7 @@ export type AdConsent = 'granted' | 'denied' | 'not_required' | 'unknown';
 
 /**
  * Where an enquiry came from, sent with the contact and hire forms and with website Calendly
- * bookings, so Mattermost, the sales@ email and the CRM show how the person found us. Referrers
+ * bookings, so Mattermost, the sales@ email and GoHighLevel show how the person found us. Referrers
  * are reduced to their host: a full URL can carry search terms or another site's query string.
  */
 export type LeadContext = {
