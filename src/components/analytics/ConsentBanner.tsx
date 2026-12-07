@@ -84,16 +84,17 @@ export default function ConsentBanner() {
           </p>
           <p className="text-pretty text-xs leading-snug text-neutral-600 sm:hidden">
             <span className="font-bold text-neutral-900">Cookies:</span> may we use Google
-            Analytics, Microsoft Clarity and Google ad cookies to see how the site is used and
-            measure our ads? Change it any time in Cookie settings.{' '}
+            Analytics, Microsoft Clarity, and Google and Meta ad cookies to see how the site is used
+            and measure our ads? Change it any time in Cookie settings.{' '}
             <Link href="/privacy#cookies" className="font-bold text-primary underline">
               Privacy policy
             </Link>
           </p>
           <p className="hidden text-pretty text-sm leading-relaxed text-neutral-600 sm:block">
             We&apos;d like to use Google Analytics and Microsoft Clarity cookies to understand how
-            people find and use this site, and Google advertising cookies to measure and show our
-            ads. You can change your choice any time from Cookie settings in the footer.{' '}
+            people find and use this site, and Google and Meta (Facebook and Instagram) advertising
+            cookies to measure and show our ads. You can change your choice any time from Cookie
+            settings in the footer.{' '}
             <Link href="/privacy#cookies" className="font-bold text-primary underline">
               Privacy policy
             </Link>

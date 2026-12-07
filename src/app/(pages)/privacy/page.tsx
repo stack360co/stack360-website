@@ -17,7 +17,7 @@ import { pageJsonLdFromMeta } from '@/lib/seo/json-ld';
 export const metadata = seo.privacy;
 
 /** Bump when the notice changes. UK GDPR notices should say when they were last updated. */
-const LAST_UPDATED = '4 December 2026';
+const LAST_UPDATED = '7 December 2026';
 
 const linkClass = 'font-bold text-primary underline';
 
@@ -180,7 +180,9 @@ export default function PrivacyPage() {
               <li>our business contact data provider (Apollo.io);</li>
               <li>scheduling (Calendly);</li>
               <li>analytics (Google Analytics, Microsoft Clarity);</li>
-              <li>advertising measurement (Google Ads), as described under cookies;</li>
+              <li>
+                advertising measurement (Google Ads, the Meta pixel), as described under cookies;
+              </li>
               <li>
                 advertising on Facebook and Instagram, and lead forms there (Meta Platforms Ireland
                 Ltd), as described under{' '}
@@ -265,9 +267,30 @@ export default function PrivacyPage() {
               .
             </p>
             <p className="text-pretty">
-              We also use Microsoft Clarity, loaded the same way, to see how people use our pages:
-              clicks, scrolling and session recordings. Clarity masks form fields and other
-              sensitive text by default. It sets its own cookies (named <code>_clck</code> and{' '}
+              For Facebook and Instagram we use the Meta pixel, from Meta Platforms Ireland Ltd, to
+              measure whether our ads there lead to enquiries and to show our ads to people who have
+              visited this site. It records the pages you view and when you send a form, ask for the
+              MTD kit, book a call or tap our WhatsApp link, and sets cookies such as{' '}
+              <code>_fbp</code> that last up to 90 days. If you&apos;re logged in to Facebook or
+              Instagram in the same browser, Meta may link these visits to your account, and it may
+              receive a hashed copy of an email address you type into one of our forms so it can
+              match the visit. We only load it if you allowed advertising cookies, or if you&apos;re
+              outside the European Economic Area, the UK and Switzerland. Meta handles this data
+              under its{' '}
+              <a
+                className={linkClass}
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                privacy policy
+              </a>
+              .
+            </p>
+            <p className="text-pretty">
+              We also use Microsoft Clarity, loaded through Google Tag Manager, to see how people
+              use our pages: clicks, scrolling and session recordings. Clarity masks form fields and
+              other sensitive text by default. It sets its own cookies (named <code>_clck</code> and{' '}
               <code>_clsk</code>), and Microsoft may set cookies such as <code>MUID</code>.
               Microsoft handles this data under the{' '}
               <a
