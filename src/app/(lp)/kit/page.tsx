@@ -27,6 +27,9 @@ const ICONS = [FileText, FileSpreadsheet] as const;
 const downloadButton =
   'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
 
+const bookButton =
+  'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm bg-neutral-900 px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-neutral-800 hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
+
 export default function KitPage() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -80,16 +83,22 @@ export default function KitPage() {
                 })}
               </ul>
 
-              <p className="mt-xl max-w-[40rem] text-pretty text-sm leading-relaxed text-neutral-700">
-                Rather have the chasing done for you?{' '}
-                <UtmLink
-                  href="/lp/accounting-automation#book"
-                  className="inline-flex items-center gap-xs font-bold text-primary hover:text-primary-dark"
-                >
-                  Book a free 20-minute review
-                  <ArrowRight size={14} aria-hidden />
+              {/* The Meta form's thank-you screen can only link here, so this is where a kit lead
+                  is offered the call (HQ, 7 Dec 2026). */}
+              <div className="mt-xl max-w-[40rem] rounded-xl border border-primary/30 bg-primary/5 p-md sm:p-lg">
+                <p className="text-lg font-bold text-neutral-900">
+                  Rather have the chasing done for you?
+                </p>
+                <p className="mt-xs text-pretty text-sm leading-relaxed text-neutral-700">
+                  We automate the requests and reminders, so they go out on their own until each
+                  client's records arrive, and your team hears as soon as files land. On a free
+                  20-minute review we'll tell you what we'd automate first.
+                </p>
+                <UtmLink href="/lp/accounting-automation#book" className={`mt-md ${bookButton}`}>
+                  Book your free review
+                  <ArrowRight size={16} aria-hidden />
                 </UtmLink>
-              </p>
+              </div>
             </div>
           </div>
         </section>

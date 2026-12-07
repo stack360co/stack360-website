@@ -2,12 +2,15 @@
  * Google Tag Manager with Consent Mode v2.
  *
  * GTM-KSZS2L2N holds the GA4 tag (G-5BZT5BBET2) and the lead events, so tags change in Tag
- * Manager, not here. Visitors in the EEA, the UK and Switzerland must opt in before analytics or
+ * Manager, not here. The Meta pixel is loaded from code (lib/meta-pixel) under the same advertising
+ * consent. Visitors in the EEA, the UK and Switzerland must opt in before analytics or
  * advertising cookies are set, so their consent starts denied (Google resolves the region from the
  * IP) and the banner lets them allow analytics only, or analytics and advertising. Everyone else
  * starts granted, ad signals included for Google Ads measurement and remarketing, and can opt out
  * from "Cookie settings" in the footer.
  */
+
+import { setMetaPixelConsent, trackMetaEvent } from '@/lib/meta-pixel';
 
 declare global {
   interface Window {
@@ -18,7 +21,7 @@ declare global {
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-KSZS2L2N';
 
-/** `analytics` allows Google Analytics and Clarity; `all` adds Google advertising cookies. */
+/** `analytics` allows Google Analytics and Clarity; `all` adds Google and Meta advertising cookies. */
 export type ConsentChoice = 'all' | 'analytics' | 'denied';
 
 /**
@@ -133,9 +136,20 @@ export function saveConsent(choice: ConsentChoice) {
     ad_user_data: ads,
     ad_personalization: ads,
   });
+  setMetaPixelConsent(choice === 'all');
   // GA4 picks the update up by itself, but Tag Manager only re-checks consent-gated tags such as
   // Clarity on a new event. Without this, Clarity waits for the next full page load.
   pushEvent('consent_update', { consent_choice: choice });
+}
+
+/**
+ * Whether advertising cookies (Google ad signals, the Meta pixel) may be used: the stored choice
+ * where there is one, otherwise on outside the consent regions and off inside them until the
+ * visitor accepts. Matches the Consent Mode defaults in GTM_HEAD_SNIPPET.
+ */
+export function adCookiesAllowed(): boolean {
+  const choice = readConsent();
+  return choice ? choice === 'all' : !needsConsentBanner();
 }
 
 let consentRegion: boolean | undefined;
@@ -171,8 +185,30 @@ function readConsentRegion(): boolean {
   }
 }
 
-/** Pushes an event for GTM; the container decides what, if anything, it becomes. */
+/**
+ * Pushes an event for GTM; the container decides what, if anything, it becomes. The lead events
+ * also go to the Meta pixel as its standard events, when ad cookies are allowed.
+ */
 export function pushEvent(event: string, params: Record<string, string> = {}) {
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({ event, ...params });
+  const metaEvent = metaEventFor(event, params);
+  if (metaEvent && adCookiesAllowed()) {
+    setMetaPixelConsent(true);
+    trackMetaEvent(metaEvent, { content_name: params.form_name ?? event });
+  }
+}
+
+/** A booked call is Schedule, any form or kit request is Lead, a WhatsApp tap is Contact. */
+function metaEventFor(event: string, params: Record<string, string>): string | null {
+  if (event === 'generate_lead') {
+    return params.form_name === 'calendly' ? 'Schedule' : 'Lead';
+  }
+  if (event === 'kit_download') {
+    return 'Lead';
+  }
+  if (event === 'whatsapp_click') {
+    return 'Contact';
+  }
+  return null;
 }
