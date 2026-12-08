@@ -130,6 +130,19 @@ export const WHO_WE_HELP_HUB: SectionHubProps = {
       cta: 'Automation for accountancy practices',
     },
     {
+      title: 'Letting agents',
+      blurb:
+        'Certificate reminders, rental register updates and enquiry alerts for UK letting agents.',
+      href: '/who-we-help/letting-agents',
+      cta: 'Automation for letting agents',
+    },
+    {
+      title: 'Benefits brokers',
+      blurb: 'Census files, carrier quotes and renewals for US employee benefits agencies.',
+      href: '/who-we-help/benefits-brokers',
+      cta: 'Automation for benefits brokers',
+    },
+    {
       title: 'Startups',
       blurb: 'Agile MVP structures and fast product-path discovery.',
       href: '/who-we-help/startups',
