@@ -469,10 +469,10 @@ export const seo = {
   whoWeHelpBenefitsBrokers: pageMeta({
     title: 'Automation for Employee Benefits Brokers',
     description:
-      'Automation for US benefits brokers: census files cleaned up, carrier quotes compared, renewals tracked and enrollment changes moved without retyping.',
+      'Automation for US benefits brokers: group quotes from a confirmed census, plans compared side by side, renewals tracked and voluntary benefits followed up.',
     path: '/who-we-help/benefits-brokers',
     keywords:
-      'benefits broker automation, employee benefits agency automation, insurance broker automation, census automation, quote comparison automation, renewal automation',
+      'benefits broker automation, employee benefits agency automation, group benefits quoting automation, census automation, plan comparison automation, renewal automation, voluntary benefits enrollment',
   }),
 
   whoWeHelpStartups: pageMeta({

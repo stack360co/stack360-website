@@ -21,23 +21,31 @@ export const BENEFITS_BROKERS_PAGE: NichePageData = {
     title: 'Automation for employee',
     highlight: 'benefits brokers.',
     description:
-      'Census files cleaned up, carrier quotes laid side by side, renewals tracked to their dates and enrollment changes moved without retyping. For US employee benefits agencies.',
+      'Group quotes built from a confirmed census, your standard plans from each carrier side by side, renewals tracked to their dates and voluntary benefits followed up all year. For US employee benefits agencies.',
     cta: { label: 'Book a free 20-minute call', href: '/contact' },
   },
+  // Ordered by what brokers asked for in their replies to our emails (Jul–Oct 2026, cold email
+  // chat, 8 Dec): quoting, the census check, plan comparisons, renewals, cross-group reports,
+  // voluntary benefits. Nobody asked about claims analytics or benchmarking, so neither is here.
   jobs: {
     title: 'What we automate for benefits brokers',
     intro:
-      'The renewal and enrollment admin that piles up every season. Every run is logged, a failure alerts a person instead of failing silently, and a person checks anything that goes to a client.',
+      'The quoting and renewal work that piles up every season, for new groups and renewals alike. Every run is logged, a failure alerts a person instead of failing silently, and a person checks anything that goes to a client.',
     items: [
       {
-        title: 'Census files cleaned up',
+        title: 'Group quotes without the rebuild',
         description:
-          'Employer census files arrive in any layout. They’re turned into the format each carrier asks for, with missing dates of birth, ZIP codes and coverage tiers flagged before anything is sent.',
+          'For a renewal or a new group, the request for each carrier in your market is built from one confirmed census, and the quotes that come back land in one place instead of a dozen inboxes.',
       },
       {
-        title: 'Carrier quotes side by side',
+        title: 'Census confirmed before you quote',
         description:
-          'AI reads the plan details and rates from each carrier’s quote, so your team starts from one comparison instead of retyping PDFs. A person checks it before a client sees it.',
+          'The current census goes to the employer to confirm adds and terms. The confirmed file is turned into each carrier’s format, with missing dates of birth, ZIP codes and coverage tiers flagged.',
+      },
+      {
+        title: 'Your standard plans side by side',
+        description:
+          'AI reads the benefits and premiums from each carrier’s quote into a comparison of your standard plans. Your team still reviews the full proposal, and a person checks the comparison before a client sees it.',
       },
       {
         title: 'Renewals tracked to their dates',
@@ -45,19 +53,14 @@ export const BENEFITS_BROKERS_PAGE: NichePageData = {
           'Each group’s renewal date sets its tasks: census requests, carrier follow-ups and client meetings, with the account manager alerted when one is due.',
       },
       {
-        title: 'Enrollment changes moved, not retyped',
+        title: 'Reports across all your groups',
         description:
-          'Elections and changes move from your enrollment platform’s exports to the carrier files they feed, with any mismatch flagged for a person.',
+          'Exports from your benefits administration platform feed one report across every group, and the carrier files they need, with any mismatch flagged for a person.',
       },
       {
-        title: 'HR and employee questions routed',
+        title: 'Voluntary benefits followed up',
         description:
-          'Questions from employers’ HR teams and their employees are logged and sent to the right account manager, so none sit in a shared inbox.',
-      },
-      {
-        title: 'A portal for your employer clients',
-        description:
-          'One secure place where HR uploads census files and documents and messages your team, like the portal we build for NPTAAS.',
+          'Employees who didn’t enroll in voluntary accident, critical illness, cancer or life cover get follow-ups through the year, on the schedule you agree with each employer.',
       },
     ],
   },
@@ -138,15 +141,15 @@ export const BENEFITS_BROKERS_PAGE: NichePageData = {
     items: [
       {
         id: 'brokers-replace',
-        question: 'Do you replace our agency management or enrollment platform?',
+        question: 'Do you replace our agency management or benefits administration platform?',
         answer:
-          'No. We connect the tools you already use and automate the work between them: census files, quote comparisons, renewal tasks and data handoffs.',
+          'No. We connect the tools you already use and automate the work between them: census checks, group quotes, plan comparisons, renewal tasks and reports across your groups.',
       },
       {
         id: 'brokers-tools',
         question: 'Which tools can you connect?',
         answer:
-          'Tools with an API or a regular export, such as agency management systems, enrollment platforms, CRMs, email, calendars, forms, e-signature and document storage. We check your tools in the free call, and if one has neither, we say so. We build in n8n, Make or Zapier, or as code, and n8n can run on your own servers.',
+          'Tools with an API or a regular export, such as agency management systems, benefits administration platforms, CRMs, email, calendars, forms, e-signature and document storage. We check your tools in the free call, and if one has neither, we say so. We build in n8n, Make or Zapier, or as code, and n8n can run on your own servers.',
       },
       {
         id: 'brokers-data',
@@ -194,11 +197,11 @@ export const BENEFITS_BROKERS_PAGE: NichePageData = {
   },
   related: {
     title: 'Services benefits brokers ask us for',
-    intro: 'Usually it starts with the census files and quotes that come round every renewal.',
+    intro: 'Usually it starts with the census and the quotes that come round every renewal.',
     services: ['automation', 'ai-solutions', 'custom-software', 'crm'],
   },
   cta: {
-    title: 'Ready to stop retyping census files and quotes?',
+    title: 'Ready to stop rebuilding every group quote by hand?',
     description:
       'Book a free 20-minute call. Tell us one job your team repeats every renewal, and we’ll show you what to automate first.',
     primary: { label: 'Book a free 20-minute call', href: '/contact' },
