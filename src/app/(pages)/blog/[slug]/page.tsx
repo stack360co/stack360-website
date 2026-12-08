@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return pageMeta({
     title: post.seoTitle ?? post.title,
-    description: post.excerpt,
+    description: post.seoDescription ?? post.excerpt,
     path: `/blog/${post.slug}`,
     keywords: [post.category, 'Stack360 blog', ...post.sections.map((s) => s.heading)],
   });

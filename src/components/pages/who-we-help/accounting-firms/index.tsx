@@ -1,4 +1,5 @@
 import { Check, Quote } from 'lucide-react';
+import Link from 'next/link';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import MotionCard from '@/components/shared/motion/MotionCard';
 import MotionSection from '@/components/shared/motion/MotionSection';
@@ -74,6 +75,27 @@ export default function AccountingFirmsPage() {
             <MotionStaggerItem>
               <p className="mt-sm text-sm leading-relaxed text-neutral-600">
                 {ACCOUNTING_MTD.intro}
+              </p>
+            </MotionStaggerItem>
+            <MotionStaggerItem>
+              <p className="mt-sm text-sm leading-relaxed text-neutral-600">
+                {ACCOUNTING_MTD.guidesTitle}{' '}
+                {ACCOUNTING_MTD.guides.map((guide, index) => (
+                  <span key={guide.href}>
+                    {index > 0
+                      ? index === ACCOUNTING_MTD.guides.length - 1
+                        ? ' and '
+                        : ', '
+                      : null}
+                    <Link
+                      href={guide.href}
+                      className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+                    >
+                      {guide.label}
+                    </Link>
+                  </span>
+                ))}
+                .
               </p>
             </MotionStaggerItem>
           </MotionStagger>
