@@ -457,6 +457,24 @@ export const seo = {
       'accounting automation, automation for accountants, accounting practice automation, bookkeeping automation, MTD client chasing, accountancy firm automation UK',
   }),
 
+  whoWeHelpLettingAgents: pageMeta({
+    title: 'Automation for UK Letting Agents',
+    description:
+      'Automation for UK letting agents: certificate expiry reminders, rental register updates queued within 28 days, landlord nudges and instant enquiry alerts.',
+    path: '/who-we-help/letting-agents',
+    keywords:
+      'letting agent automation, lettings automation, property management automation UK, rental register letting agents, landlord registration, gas safety certificate reminders',
+  }),
+
+  whoWeHelpBenefitsBrokers: pageMeta({
+    title: 'Automation for Employee Benefits Brokers',
+    description:
+      'Automation for US benefits brokers: census files cleaned up, carrier quotes compared, renewals tracked and enrollment changes moved without retyping.',
+    path: '/who-we-help/benefits-brokers',
+    keywords:
+      'benefits broker automation, employee benefits agency automation, insurance broker automation, census automation, quote comparison automation, renewal automation',
+  }),
+
   whoWeHelpStartups: pageMeta({
     title: 'Startup MVP Development',
     description:

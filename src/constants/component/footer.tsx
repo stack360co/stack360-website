@@ -66,6 +66,8 @@ export const SERVICE_LINKS: FooterLink[] = [
   { label: 'CRM Development', href: '/what-we-build/crm' },
   { label: 'Automation', href: '/what-we-build/automation' },
   { label: 'Automation for Accounting Firms', href: '/who-we-help/accounting-firms' },
+  { label: 'Automation for Letting Agents', href: '/who-we-help/letting-agents' },
+  { label: 'Automation for Benefits Brokers', href: '/who-we-help/benefits-brokers' },
   { label: 'All services', href: '/what-we-build' },
 ];
 

@@ -139,6 +139,16 @@ export const NAVIGATION_DATA: NavSection[] = [
             href: '/who-we-help/accounting-firms',
           },
           {
+            title: 'Letting Agents',
+            desc: 'Automation for UK letting and property management agents.',
+            href: '/who-we-help/letting-agents',
+          },
+          {
+            title: 'Benefits Brokers',
+            desc: 'Automation for US employee benefits agencies.',
+            href: '/who-we-help/benefits-brokers',
+          },
+          {
             title: 'Startups',
             desc: 'Agile MVP structures and lightning-fast product path discoveries.',
             href: '/who-we-help/startups',

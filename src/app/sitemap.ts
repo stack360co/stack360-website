@@ -30,6 +30,8 @@ const ROUTES = [
   '/who-we-help',
   '/who-we-help/industries',
   '/who-we-help/accounting-firms',
+  '/who-we-help/letting-agents',
+  '/who-we-help/benefits-brokers',
   '/who-we-help/startups',
   '/who-we-help/smes',
   '/who-we-help/enterprises',
