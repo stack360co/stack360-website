@@ -190,3 +190,28 @@ export function leadContext(): LeadContext {
     adConsent: consent,
   };
 }
+
+/**
+ * A short name for where this visitor came from, for the WhatsApp message: the first-touch
+ * utm_source, else "google" for a Google Ads click, else "facebook" for a Meta click (fbclid in
+ * the address). Undefined when none of those is known.
+ */
+export function visitSource(): string | undefined {
+  const context = leadContext();
+  const params = new URLSearchParams(window.location.search);
+  const googleClick =
+    context.gclid ||
+    context.gbraid ||
+    context.wbraid ||
+    params.has('gclid') ||
+    params.has('gbraid');
+  const raw =
+    context.utmSource ??
+    (googleClick ? 'google' : undefined) ??
+    (params.has('fbclid') ? 'facebook' : undefined);
+  const clean = raw
+    ?.toLowerCase()
+    .replace(/[^a-z0-9._-]/g, '')
+    .slice(0, 30);
+  return clean || undefined;
+}

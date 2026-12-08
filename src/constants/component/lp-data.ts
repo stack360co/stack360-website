@@ -347,11 +347,20 @@ export const getLpVariant = (slug: string) => LP_VARIANTS.find((variant) => vari
 /** WhatsApp messages only (+44 7460 333169, the site footer's WhatsApp number): no calls from the ads. */
 const WHATSAPP_NUMBER = SITE_PHONE_E164.replace(/[^0-9]/g, '');
 
-/** Click-to-chat link with the page in the message, so the CRM can tell where the chat came from. */
+/**
+ * Click-to-chat link with a message that ends "(from /page)", so the CRM can tell where the chat
+ * came from. WhatsAppTracker adds the visitor's source inside the brackets when they tap it.
+ */
+export const whatsAppLink = (text: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
 export const lpWhatsAppLink = (variant: LpVariant) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi Stack360, I'm interested in ${variant.topic} (from /lp/${variant.slug})`
-  )}`;
+  whatsAppLink(`Hi Stack360, I'm interested in ${variant.topic} (from /lp/${variant.slug})`);
+
+/** /kit, where the Meta lead form's thank-you button sends people who asked for the MTD kit. */
+export const KIT_WHATSAPP_LINK = whatsAppLink(
+  "Hi Stack360, I downloaded the MTD kit and I'd like to talk about automating client chasing (from /kit)"
+);
 
 /* ------------------------------------------------------------------------------------------------
  * Packages and prices
