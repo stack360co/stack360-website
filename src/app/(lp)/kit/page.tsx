@@ -1,8 +1,9 @@
-import { ArrowRight, FileSpreadsheet, FileText } from 'lucide-react';
+import { ArrowRight, FileSpreadsheet, FileText, MessageCircle } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import LpFooter from '@/components/pages/lp/LpFooter';
 import UtmLink from '@/components/pages/lp/UtmLink';
+import { KIT_WHATSAPP_LINK } from '@/constants/component/lp-data';
 import { MTD_KIT_FILES } from '@/constants/mtd-kit';
 import { pageMeta } from '@/constants/seo';
 import { SITE_NAME } from '@/constants/site';
@@ -29,6 +30,10 @@ const downloadButton =
 
 const bookButton =
   'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm bg-neutral-900 px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-neutral-800 hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
+
+/** The same secondary WhatsApp button as the /lp hero. */
+const whatsAppButton =
+  'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm border border-neutral-300 bg-neutral-50 px-lg py-sm text-sm font-bold text-neutral-800 transition-colors hover:border-[#25D366] hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
 
 export default function KitPage() {
   return (
@@ -94,10 +99,21 @@ export default function KitPage() {
                   client's records arrive, and your team hears as soon as files land. On a free
                   20-minute review we'll tell you what we'd automate first.
                 </p>
-                <UtmLink href="/lp/accounting-automation#book" className={`mt-md ${bookButton}`}>
-                  Book your free review
-                  <ArrowRight size={16} aria-hidden />
-                </UtmLink>
+                <div className="mt-md flex flex-col gap-sm sm:flex-row">
+                  <UtmLink href="/lp/accounting-automation#book" className={bookButton}>
+                    Book your free review
+                    <ArrowRight size={16} aria-hidden />
+                  </UtmLink>
+                  <a
+                    href={KIT_WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={whatsAppButton}
+                  >
+                    <MessageCircle size={16} className="text-[#1DA851]" aria-hidden />
+                    Or WhatsApp us
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -40,7 +40,6 @@ import { SITE_NAME } from '@/constants/site';
 import LpFooter from './LpFooter';
 import LpHero from './LpHero';
 import LpKitForm from './LpKitForm';
-import LpWhatsAppTracker from './LpWhatsAppTracker';
 
 /* The site's own type and component styles (PageHero, CapabilityPage, PageClosingCta). */
 const sectionTitle = 'text-balance text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl';
@@ -660,8 +659,6 @@ export default function LandingPage({ variant }: { variant: LpVariant }) {
 
   return (
     <>
-      <LpWhatsAppTracker />
-
       {/* The site's navbar bar, without the menu: nothing here leads off the page. */}
       <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-neutral-50/90 shadow-xs backdrop-blur-md">
         <div className="site-container flex h-16 items-center justify-between gap-md sm:h-18">

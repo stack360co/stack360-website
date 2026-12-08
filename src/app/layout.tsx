@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import ConsentBanner from '@/components/analytics/ConsentBanner';
 import LeadAttribution from '@/components/analytics/LeadAttribution';
 import MetaPixel from '@/components/analytics/MetaPixel';
+import WhatsAppTracker from '@/components/analytics/WhatsAppTracker';
 import { seo } from '@/constants/seo';
 import { GTM_HEAD_SNIPPET, GTM_ID } from '@/lib/analytics';
 import type { ReactComponentChildren } from '@/types/component';
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: Readonly<ReactComponentChildren
         <ConsentBanner />
         <LeadAttribution />
         <MetaPixel />
+        <WhatsAppTracker />
       </body>
     </html>
   );
