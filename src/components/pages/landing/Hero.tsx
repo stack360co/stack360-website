@@ -13,7 +13,10 @@ const ROTATING_PHRASES = LANDING_HERO.phrases;
 
 /** Clients whose testimonials appear on the site. */
 const TEAM_AVATARS = [
-  { src: '/assets/clients/cameron-kashani.webp', alt: 'Cameron Kashani, Data & Analytics Specialist, Google' },
+  {
+    src: '/assets/clients/cameron-kashani.webp',
+    alt: 'Cameron Kashani, Data & Analytics Specialist, Google',
+  },
   { src: '/assets/clients/ernest-tomkiewicz.webp', alt: 'Ernest Tomkiewicz, founder, NPTAAS' },
   { src: '/assets/clients/mohammad-jafar.webp', alt: 'Mohammed Jafar, founder, Somer Pharmacy' },
 ] as const;
@@ -144,8 +147,8 @@ export default function Hero() {
             variants={motionVariants(reduced, fadeUp)}
             className="text-balance text-4xl font-black leading-[1.08] tracking-tight text-neutral-900 md:text-5xl lg:text-[clamp(3rem,5vw,4rem)]"
           >
-            {LANDING_HERO.lead}
-            <RotatingPhrase reduced={reduced} />
+            {/* The space keeps "to" and the phrase apart in the h1 text that crawlers and screen readers get. */}
+            {LANDING_HERO.lead} <RotatingPhrase reduced={reduced} />
           </motion.h1>
 
           <motion.p
