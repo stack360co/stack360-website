@@ -66,6 +66,19 @@ export const ACCOUNTING_MTD = {
   title: 'More clients on MTD means more chasing every quarter',
   intro:
     'Making Tax Digital for Income Tax brings sole-trader and landlord clients into quarterly updates in three waves, by their qualifying income from self-employment and property. Each client who joins adds four quarterly updates a year, and each update starts with chasing records.',
+  // Links to the MTD articles, so this page and the articles link both ways (SEO, 8 Dec 2026).
+  guidesTitle: 'Our MTD guides:',
+  guides: [
+    {
+      label: 'the admin MTD for Income Tax adds to a practice',
+      href: '/blog/mtd-for-income-tax-accounting-practice',
+    },
+    { label: 'the MTD threshold from April 2027', href: '/blog/mtd-threshold-april-2027' },
+    {
+      label: 'MTD penalties for late quarterly updates',
+      href: '/blog/mtd-penalties-late-quarterly-updates',
+    },
+  ],
   thresholdsTitle: 'Who joins, and when',
   thresholds: [
     { label: 'From 6 April 2026', value: 'Qualifying income over £50,000' },

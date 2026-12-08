@@ -36,6 +36,8 @@ export type BlogPost = {
   title: string;
   /** Shorter title for search results when the headline runs past ~50 characters. */
   seoTitle?: string;
+  /** Shorter meta description when the excerpt runs past ~155 characters, so Google doesn't cut it. */
+  seoDescription?: string;
   /** The person who wrote it: the developer who worked on the project. */
   author?: BlogAuthor;
   /** Who checked it before it went live. */
@@ -69,6 +71,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'mtd-for-income-tax-accounting-practice',
     title: 'MTD for Income Tax: The Admin It Adds to Your Practice',
     seoTitle: 'MTD for Income Tax: What It Adds to a Practice',
+    seoDescription:
+      'Who joins MTD for Income Tax and when, the four quarterly updates, the penalty rules, and the chasing a practice can automate. From HMRC’s guidance.',
     excerpt:
       'Who has to use MTD for Income Tax and when, the four quarterly updates, the penalty rules, and which parts of the chasing an accounting practice can automate. Every rule is from HMRC’s guidance on GOV.UK.',
     date: '2026-12-04',
@@ -138,6 +142,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'mtd-threshold-april-2027',
     title: 'MTD Threshold: Clients Over £30,000 Join in April 2027',
     seoTitle: 'MTD Threshold: Clients Over £30,000 From April 2027',
+    seoDescription:
+      'Sole traders and landlords over £30,000 in 2025 to 2026 must use MTD for Income Tax from 6 April 2027. What HMRC says, and how a practice can prepare.',
     excerpt:
       'The MTD for Income Tax threshold drops to £30,000 in April 2027: sole traders and landlords with qualifying income over £30,000 in 2025 to 2026 must use it from 6 April 2027. What HMRC’s guidance says, and how a practice can get the chasing ready.',
     date: '2026-12-04',
@@ -204,6 +210,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'mtd-penalties-late-quarterly-updates',
     title: 'MTD Penalties: No Points This Tax Year, and What Changes in April 2027',
     seoTitle: 'MTD Penalties: Points for Late Quarterly Updates',
+    seoDescription:
+      'No MTD penalty points for late quarterly updates in the 2026 to 2027 tax year. How the points work after that, and who gets a first year without them.',
     excerpt:
       'MTD penalties for late quarterly updates: HMRC won’t give penalty points in the 2026 to 2027 tax year. How the points work after that, and which clients get their own first year without points.',
     date: '2026-12-04',
