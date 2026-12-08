@@ -128,7 +128,9 @@ export const seo = {
   },
 
   home: pageMeta({
-    absoluteTitle: 'Stack360 | Software Development Agency, 200+ Projects',
+    // Names both offers (automation, custom software) for people who search the name after an
+    // email, an ad or a call (SEO, 8 Dec 2026).
+    absoluteTitle: 'Stack360 | Automation and Custom Software for UK and US Firms',
     description: SITE_DESCRIPTION,
     path: '/',
   }),
@@ -534,9 +536,9 @@ export const seo = {
   }),
 
   whoWeAre: pageMeta({
-    absoluteTitle: 'About Stack360 | Automation and Software Since 2019',
+    absoluteTitle: 'About Stack360 | Automation and Custom Software Since 2019',
     description:
-      'Stack360 builds automation and software for UK businesses, including accountancy and bookkeeping practices. 200+ projects since 2019. Meet the team.',
+      'Stack360 builds automation and custom software for UK and US firms, from a single automation to a full platform. 200+ projects since 2019. Meet the team.',
     path: '/who-we-are',
   }),
 
