@@ -17,7 +17,7 @@ import { pageJsonLdFromMeta } from '@/lib/seo/json-ld';
 export const metadata = seo.privacy;
 
 /** Bump when the notice changes. UK GDPR notices should say when they were last updated. */
-const LAST_UPDATED = '7 December 2026';
+const LAST_UPDATED = '9 December 2026';
 
 const linkClass = 'font-bold text-primary underline';
 
@@ -148,17 +148,22 @@ export default function PrivacyPage() {
 
           <Section id="prospecting" title="Business prospecting">
             <p className="text-pretty">
-              {UK_COMPANY_NAME} sometimes emails people at UK companies about our automation
-              services when their role suggests the service may be relevant. We use your name, job
-              title, work email address and company details, which we obtain from Apollo.io (a
-              business contact data provider), your company’s website and Companies House. Our
-              lawful basis is our legitimate interest in telling businesses about relevant services.
+              {UK_COMPANY_NAME} sometimes emails people at businesses in the UK and the US about our
+              software, automation and website services, when their role or something we can see
+              about their business, such as its website, suggests the service may be relevant. We
+              use your name, job title, work email address and company details, which we obtain from
+              your company’s own website, public business listings and maps, Apollo.io (a business
+              contact data provider) and, for UK companies, Companies House. We check email
+              addresses with an email verification service before we write. Our lawful basis is our
+              legitimate interest in telling businesses about relevant services.
             </p>
             <p className="text-pretty">
-              We only email people at incorporated companies, never personal email addresses, and we
-              send no more than three emails unless you reply. If you don’t reply, we delete your
-              details from our sending tool 14 days after our last email, and keep a minimal record
-              (email address and dates) for 24 months so we don’t contact you again by mistake.
+              In the UK, we only email people at incorporated companies (limited companies and
+              LLPs), never personal email addresses. In the US, we email businesses at the addresses
+              they publish for their business. We send no more than three emails unless you reply.
+              If you don’t reply, we delete your details from our sending tool 14 days after our
+              last email, and keep a minimal record (email address and dates) for 24 months so we
+              don’t contact you again by mistake.
             </p>
             <p className="text-pretty">
               If you ask us to stop, we stop at once and keep your email address on a suppression
@@ -178,6 +183,7 @@ export default function PrivacyPage() {
               <li>emails that pass website enquiries to our team (Resend);</li>
               <li>our email sending tool (Instantly);</li>
               <li>our business contact data provider (Apollo.io);</li>
+              <li>email address checking (Reoon);</li>
               <li>scheduling (Calendly);</li>
               <li>analytics (Google Analytics, Microsoft Clarity);</li>
               <li>
