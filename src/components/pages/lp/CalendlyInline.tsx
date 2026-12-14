@@ -29,8 +29,11 @@ const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'w
  * visitor's first tap, scroll, key press or mouse move once the box is near the screen, or when they
  * press "Show available times". Until then the page stays light on a phone.
  * Calendly keeps its own cookie notice inside the calendar, which covers its cookies.
+ *
+ * `otherWay` names the page's other way to get in touch, for when the calendar can't load: the
+ * /lp pages have a form, /kit has WhatsApp.
  */
-export default function CalendlyInline() {
+export default function CalendlyInline({ otherWay = 'send the form' }: { otherWay?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<(() => void) | null>(null);
   const [state, setState] = useState<'waiting' | 'loading' | 'ready' | 'failed'>('waiting');
@@ -134,7 +137,7 @@ export default function CalendlyInline() {
         <a href={SITE_EMAIL_HREF} className="font-semibold text-primary">
           {SITE_EMAIL}
         </a>{' '}
-        or send the form, and we’ll set up a time.
+        or {otherWay}, and we’ll set up a time.
       </div>
     );
   }
@@ -174,7 +177,7 @@ export default function CalendlyInline() {
                     Open it in a new tab
                   </a>
                 ) : null}{' '}
-                or send the form instead.
+                or {otherWay} instead.
               </p>
             ) : (
               <p className="text-sm text-neutral-600">Loading available times…</p>

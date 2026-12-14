@@ -1,8 +1,8 @@
-import { ArrowRight, FileSpreadsheet, FileText, MessageCircle } from 'lucide-react';
+import { FileSpreadsheet, FileText, MessageCircle } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import CalendlyInline from '@/components/pages/lp/CalendlyInline';
 import LpFooter from '@/components/pages/lp/LpFooter';
-import UtmLink from '@/components/pages/lp/UtmLink';
 import { KIT_WHATSAPP_LINK } from '@/constants/component/lp-data';
 import { MTD_KIT_FILES } from '@/constants/mtd-kit';
 import { pageMeta } from '@/constants/seo';
@@ -27,13 +27,6 @@ const ICONS = [FileText, FileSpreadsheet] as const;
 
 const downloadButton =
   'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
-
-const bookButton =
-  'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm bg-neutral-900 px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-neutral-800 hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
-
-/** The same secondary WhatsApp button as the /lp hero. */
-const whatsAppButton =
-  'inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-sm border border-neutral-300 bg-neutral-50 px-lg py-sm text-sm font-bold text-neutral-800 transition-colors hover:border-[#25D366] hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto';
 
 export default function KitPage() {
   return (
@@ -89,32 +82,39 @@ export default function KitPage() {
               </ul>
 
               {/* The Meta form's thank-you screen can only link here, so this is where a kit lead
-                  is offered the call (HQ, 7 Dec 2026). */}
-              <div className="mt-xl max-w-[40rem] rounded-xl border border-primary/30 bg-primary/5 p-md sm:p-lg">
-                <p className="text-lg font-bold text-neutral-900">
-                  Rather have the chasing done for you?
-                </p>
-                <p className="mt-xs text-pretty text-sm leading-relaxed text-neutral-700">
-                  We automate the requests and reminders, so they go out on their own until each
-                  client's records arrive, and your team hears as soon as files land. On a free
-                  20-minute review we'll tell you what we'd automate first.
-                </p>
-                <div className="mt-md flex flex-col gap-sm sm:flex-row">
-                  <UtmLink href="/lp/accounting-automation#book" className={bookButton}>
-                    Book your free review
-                    <ArrowRight size={16} aria-hidden />
-                  </UtmLink>
+                  is offered the call (HQ, 7 Dec 2026). The calendar sits on this page since
+                  14 Dec: until then a button led to the /lp booking calendar, and none of the 26
+                  kit visitors from 7 to 14 Dec clicked it. */}
+              <section
+                id="book"
+                aria-labelledby="book-heading"
+                // Calendly needs at least 320px, so on phones the calendar runs edge to edge.
+                className="-mx-lg mt-xl scroll-mt-24 border-y border-primary/30 bg-primary/5 py-md sm:mx-0 sm:rounded-xl sm:border sm:p-lg"
+              >
+                <div className="px-lg sm:px-0">
+                  <h2 id="book-heading" className="text-lg font-bold text-neutral-900">
+                    Rather have the chasing done for you?
+                  </h2>
+                  <p className="mt-xs mb-md max-w-[40rem] text-pretty text-sm leading-relaxed text-neutral-700">
+                    We automate the requests and reminders, so they go out on their own until each
+                    client's records arrive, and your team hears as soon as files land. On a free
+                    20-minute review we'll tell you what we'd automate first. Pick a time below.
+                  </p>
+                </div>
+                <CalendlyInline otherWay="WhatsApp us" />
+                <p className="mt-sm px-lg text-center text-sm text-neutral-600 sm:px-0">
+                  Rather chat first?{' '}
                   <a
                     href={KIT_WHATSAPP_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={whatsAppButton}
+                    className="inline-flex items-center gap-xs font-bold text-neutral-800 underline decoration-[#25D366] underline-offset-2 hover:text-neutral-900"
                   >
-                    <MessageCircle size={16} className="text-[#1DA851]" aria-hidden />
-                    Or WhatsApp us
+                    <MessageCircle size={14} className="text-[#1DA851]" aria-hidden />
+                    WhatsApp us
                   </a>
-                </div>
-              </div>
+                </p>
+              </section>
             </div>
           </div>
         </section>
