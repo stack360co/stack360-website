@@ -3,6 +3,7 @@ import Image from 'next/image';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
   DISTRIBUTOR_CALL_STEPS,
+  DISTRIBUTOR_CLIENT_VIDEOS,
   DISTRIBUTOR_CLOSING,
   DISTRIBUTOR_FAQS,
   DISTRIBUTOR_FIT,
@@ -22,6 +23,7 @@ import {
 } from '@/constants/component/lp-distributors-data';
 import { SITE_NAME, SITE_URL } from '@/constants/site';
 import LpFooter from '../LpFooter';
+import ClientVideo from './ClientVideo';
 import OrderDeskStart from './OrderDeskStart';
 import RetypeCostCalculator from './RetypeCostCalculator';
 import VslFrame from './VslFrame';
@@ -355,11 +357,18 @@ export default function DistributorsPage() {
               What clients say after the build
             </h2>
             <p className={sectionIntro}>
-              Word for word from published reviews. Upwork doesn’t show client names, so those are
-              listed by project.
+              Three clients on camera, then reviews word for word as published. Upwork doesn’t show
+              client names, so those are listed by project.
             </p>
             {DISTRIBUTOR_RESULT ? <NamedResult {...DISTRIBUTOR_RESULT} /> : null}
-            <figure className="mt-xl rounded-xl border-l-4 border-primary bg-neutral-100 p-lg md:p-xl">
+            <ul className="mt-xl grid grid-cols-1 gap-md md:grid-cols-3">
+              {DISTRIBUTOR_CLIENT_VIDEOS.map((video) => (
+                <li key={video.title}>
+                  <ClientVideo {...video} />
+                </li>
+              ))}
+            </ul>
+            <figure className="mt-md rounded-xl border-l-4 border-primary bg-neutral-100 p-lg md:p-xl">
               <blockquote className="max-w-[60rem] text-pretty text-base leading-relaxed text-neutral-900 md:text-lg">
                 “{DISTRIBUTOR_TESTIMONIALS.featured.quote}”
               </blockquote>

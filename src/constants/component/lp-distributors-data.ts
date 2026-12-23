@@ -179,6 +179,50 @@ export const DISTRIBUTOR_PROOF = [
 ] as const;
 
 /**
+ * Clients on camera, first in the reviews section. The videos are in the sales@ Drive folder
+ * "Testimonials" (recorded 2025); web cuts, captions and the script that makes them are in
+ * ~/stack360-crm/testimonials. Waris approved using them on this page (23 Dec 2026). Each quote
+ * is word for word from the video. AutoBuffy goes first: it's the client closest to a distributor.
+ */
+export const DISTRIBUTOR_CLIENT_VIDEOS = [
+  {
+    title: 'testimonial-autobuffy',
+    name: 'Chetan',
+    role: 'CEO, AutoBuffy',
+    detail: 'A US online auto parts store. Working with us for years.',
+    quote:
+      "I've been with them for years now, and I can tell you they're great, they're hardworking, they're loyal. They're some of the best developers I've ever met.",
+    src: '/video/testimonial-autobuffy-chetan-v1.mp4',
+    poster: '/video/testimonial-autobuffy-chetan-v1-poster.jpg',
+    captions: '/video/testimonial-autobuffy-chetan-v1.vtt',
+    length: '0:50',
+  },
+  {
+    title: 'testimonial-john-olsson',
+    name: 'John Olsson',
+    role: 'Entrepreneur and designer',
+    detail: 'Working with us for several years.',
+    quote: "In the several years that we've worked together, they've never once let us down.",
+    src: '/video/testimonial-john-olsson-v1.mp4',
+    poster: '/video/testimonial-john-olsson-v1-poster.jpg',
+    captions: '/video/testimonial-john-olsson-v1.vtt',
+    length: '2:03',
+  },
+  {
+    title: 'testimonial-e3dx',
+    name: 'Markus Baldes',
+    role: 'CEO, E3DX',
+    detail: 'A digital events company.',
+    quote:
+      '… the whole Stack360 team helped us take our live streaming capabilities to the next level.',
+    src: '/video/testimonial-e3dx-markus-baldes-v1.mp4',
+    poster: '/video/testimonial-e3dx-markus-baldes-v1-poster.jpg',
+    captions: '/video/testimonial-e3dx-markus-baldes-v1.vtt',
+    length: '0:26',
+  },
+] as const;
+
+/**
  * A named client with a number, shown first in the reviews section (HQ, 23 Dec 2026: competitors'
  * pages lead with named owners and their numbers; every quote here is anonymous). It stays null,
  * and the page shows nothing, until the client has approved the exact wording and their name in
