@@ -28,13 +28,14 @@ export const DISTRIBUTOR_VIDEO = {
   poster: '',
 } as const;
 
+// US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
+// details UK law requires on a company website.
 /** Ratings and track record, shown under the hero and the case studies. */
 export const DISTRIBUTOR_TRUST: readonly { label: string; href?: string }[] = [
   { label: '5.0 on Clutch', href: SITE_PROFILES.clutch },
   { label: '5.0 on G2', href: SITE_PROFILES.g2 },
   { label: 'Top Rated Plus, 100% Job Success on Upwork', href: SITE_PROFILES.upwork },
   { label: '200+ projects since 2019' },
-  { label: 'Stack360 Ltd, a UK company' },
 ];
 
 export const DISTRIBUTOR_HERO = {
@@ -134,7 +135,7 @@ export const DISTRIBUTOR_GUARANTEE = {
  * without a name stay unnamed here.
  */
 export const DISTRIBUTOR_PROOF_INTRO =
-  'Stack360 Ltd is a UK software company. We’ve built software since 2019, shipped more than 200 projects, and spent more than 13,000 hours on the order, stock and document-checking systems below.';
+  'We’ve built software since 2019, shipped more than 200 projects, and spent more than 13,000 hours on the order, stock and document-checking systems below.';
 
 export const DISTRIBUTOR_PROOF = [
   {
@@ -282,7 +283,7 @@ export const DISTRIBUTOR_FAQS = [
     id: 'who',
     question: 'Who are you?',
     answer:
-      "Stack360 Ltd, a UK software company. We've built software since 2019, shipped more than 200 projects, and are rated 5.0 on Clutch and G2.",
+      "Stack360, a software company. We've built software since 2019, shipped more than 200 projects, and are rated 5.0 on Clutch and G2.",
   },
   {
     id: 'data',
