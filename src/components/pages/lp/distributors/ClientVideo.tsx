@@ -20,7 +20,7 @@ type Props = {
 };
 
 /**
- * One client's video testimonial with the line we quote from it. The video loads only when
+ * One client's video testimonial with the line we quote from it, for the page's dark proof field. The video loads only when
  * played, and starting one pauses any other video on the page. The start and the end are sent as
  * GA4's video_start and video_complete, once each per page view.
  */
@@ -58,8 +58,8 @@ export default function ClientVideo({
   };
 
   return (
-    <figure className="flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 shadow-sm">
-      <div className="relative aspect-[4/5] bg-neutral-950">
+    <figure className="flex h-full flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-neutral-800">
         <video
           ref={videoRef}
           className="h-full w-full"
@@ -97,12 +97,12 @@ export default function ClientVideo({
           </button>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-lg">
-        <blockquote className="text-pretty text-sm leading-relaxed text-neutral-800">
+      <div className="flex flex-1 flex-col pt-md">
+        <blockquote className="text-pretty text-base leading-relaxed text-neutral-100">
           “{quote}”
         </blockquote>
-        <figcaption className="mt-auto pt-md text-xs leading-relaxed text-neutral-600">
-          <span className="block font-semibold text-neutral-900">
+        <figcaption className="mt-auto pt-md text-sm leading-relaxed text-neutral-400">
+          <span className="block font-semibold text-neutral-50">
             {name}, {role}
           </span>
           {detail}

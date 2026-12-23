@@ -4,7 +4,7 @@ import { pageMeta } from '@/constants/seo';
 
 /**
  * The Meta landing page for US wholesale distributors (HQ, 23 Dec 2026). A static route beside
- * /lp/[slug]: it has its own layout (video, two-step form) instead of an LP_VARIANTS entry.
+ * /lp/[slug]: it has its own layout (video, calendar, client videos) instead of an LP_VARIANTS entry.
  * distributors.stack360.co shows this page (src/constants/subdomains.ts, next.config.ts).
  */
 const base = pageMeta({
