@@ -1,4 +1,4 @@
-import { ArrowRight, Check, CircleCheck, ShieldCheck, Star } from 'lucide-react';
+import { ArrowRight, Check, ShieldCheck, Star } from 'lucide-react';
 import Image from 'next/image';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
@@ -6,53 +6,43 @@ import {
   DISTRIBUTOR_CLIENT_VIDEOS,
   DISTRIBUTOR_CLOSING,
   DISTRIBUTOR_FAQS,
-  DISTRIBUTOR_FIT,
   DISTRIBUTOR_GUARANTEE,
   DISTRIBUTOR_HERO,
-  DISTRIBUTOR_INCLUDED,
-  DISTRIBUTOR_ORDER_STEPS,
+  DISTRIBUTOR_ORDER_LINES,
   DISTRIBUTOR_PRICE_NOTES,
   DISTRIBUTOR_PRICES,
-  DISTRIBUTOR_PROOF,
-  DISTRIBUTOR_PROOF_INTRO,
   DISTRIBUTOR_RESULT,
-  DISTRIBUTOR_TESTIMONIALS,
-  DISTRIBUTOR_TIMELINE,
   DISTRIBUTOR_TRUST,
   formatUsd,
 } from '@/constants/component/lp-distributors-data';
-import { SITE_NAME, SITE_URL } from '@/constants/site';
+import { SITE_EMAIL, SITE_EMAIL_HREF, SITE_NAME, SITE_URL } from '@/constants/site';
+import CalendlyInline from '../CalendlyInline';
 import LpFooter from '../LpFooter';
 import ClientVideo from './ClientVideo';
-import OrderDeskStart from './OrderDeskStart';
-import RetypeCostCalculator from './RetypeCostCalculator';
 import VslFrame from './VslFrame';
 
-/* The /lp pages' own type and button styles, so this page reads as part of the same site. */
-const sectionTitle = 'text-balance text-2xl font-bold tracking-tight text-neutral-900 md:text-3xl';
-const sectionIntro = 'mt-sm max-w-3xl text-pretty text-sm leading-relaxed text-neutral-600';
-const eyebrow = 'font-mono text-[10px] font-bold uppercase tracking-widest text-primary';
+const sectionTitle = 'text-balance text-3xl font-bold tracking-tight md:text-4xl';
 const primaryButton =
-  'inline-flex min-h-12 items-center justify-center gap-xs rounded-sm bg-primary px-xl py-md text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  'inline-flex min-h-12 items-center justify-center gap-xs rounded-sm bg-primary px-lg py-md sm:px-xl text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:text-base';
 
-function TrustRow({ className = '' }: { className?: string }) {
+function TrustRow({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+  const text = dark ? 'text-neutral-300' : 'text-neutral-700';
   return (
     <ul
       className={`flex flex-wrap gap-x-lg gap-y-xs ${className}`}
       aria-label="Ratings and track record"
     >
       {DISTRIBUTOR_TRUST.map((item) => (
-        <li
-          key={item.label}
-          className="flex items-center gap-xs text-xs text-neutral-700 sm:text-sm"
-        >
+        <li key={item.label} className={`flex items-center gap-xs text-xs sm:text-sm ${text}`}>
           <Star className="h-3.5 w-3.5 shrink-0 fill-primary text-primary" aria-hidden />
           {item.href ? (
             <a
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-700 underline decoration-neutral-300 underline-offset-2 hover:text-primary"
+              className={`underline underline-offset-2 hover:text-primary ${text} ${
+                dark ? 'decoration-neutral-600' : 'decoration-neutral-300'
+              }`}
             >
               {item.label}
             </a>
@@ -65,7 +55,7 @@ function TrustRow({ className = '' }: { className?: string }) {
   );
 }
 
-/** A named client and their number, first in the reviews section once a client approves it. */
+/** A named client and their number, first in the proof section once a client approves it. */
 function NamedResult({
   figure,
   figureLabel,
@@ -74,7 +64,7 @@ function NamedResult({
   role,
 }: NonNullable<typeof DISTRIBUTOR_RESULT>) {
   return (
-    <figure className="mt-xl grid grid-cols-1 gap-lg rounded-xl bg-neutral-950 p-lg text-neutral-50 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:items-center md:p-xl">
+    <figure className="mt-xl grid grid-cols-1 gap-lg rounded-xl bg-neutral-900 p-lg ring-1 ring-neutral-800 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:items-center md:p-xl">
       <div>
         <p className="text-5xl font-black tracking-tight text-primary">{figure}</p>
         <p className="mt-xs text-sm text-neutral-300">{figureLabel}</p>
@@ -92,45 +82,99 @@ function NamedResult({
   );
 }
 
-/** Who said it, how long we worked together, and where the review is published. */
-function Attribution({
-  who,
-  detail,
-  source,
-  href,
-}: {
-  who: string;
-  detail?: string;
-  source: string;
-  href?: string;
-}) {
+/**
+ * The offer as the document a distributor's team approves all day: a sales order. Every line and
+ * the total come from the approved offer in lp-distributors-data.ts.
+ */
+function SalesOrder() {
   return (
-    <figcaption className="mt-md text-xs leading-relaxed text-neutral-600">
-      <span className="block font-semibold text-neutral-900">{who}</span>
-      {detail ? <span>{detail}. </span> : null}
-      <span className="inline-flex items-center gap-1">
-        <Star className="h-3 w-3 fill-primary text-primary" aria-hidden />
-        {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-700 underline decoration-neutral-300 underline-offset-2 hover:text-primary"
-          >
-            {source}
-          </a>
-        ) : (
-          source
-        )}
-      </span>
-    </figcaption>
+    <div className="relative mx-auto max-w-[42rem] overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md">
+      <div className="flex items-start justify-between gap-md border-b border-neutral-200 px-lg py-md">
+        <span className="flex items-center gap-sm">
+          <Image src="/favicon.svg" alt="" width={24} height={24} />
+          <span className="font-bold text-neutral-900">{SITE_NAME}</span>
+        </span>
+        <span className="text-right">
+          <span className="block text-xs text-neutral-500">Sales order</span>
+          <span className="font-mono text-sm font-bold text-neutral-900">SO-0001</span>
+        </span>
+      </div>
+      <dl className="grid grid-cols-2 gap-md border-b border-neutral-200 bg-neutral-50 px-lg py-sm text-sm">
+        <div>
+          <dt className="text-xs text-neutral-500">Customer</dt>
+          <dd className="font-semibold text-neutral-900">Your order desk</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-neutral-500">Live by</dt>
+          <dd className="font-semibold text-neutral-900">Day 14</dd>
+        </div>
+      </dl>
+
+      <table className="w-full text-left text-sm">
+        <caption className="sr-only">What the fixed price includes</caption>
+        <thead>
+          <tr className="border-b border-neutral-200 text-xs text-neutral-500">
+            <th scope="col" className="px-lg py-sm font-medium">
+              Item
+            </th>
+            <th scope="col" className="px-lg py-sm text-right font-medium">
+              Amount
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-neutral-100">
+          {DISTRIBUTOR_ORDER_LINES.map((line) => (
+            <tr key={line.item} className="align-top">
+              <td className="px-lg py-sm">
+                <span className="font-semibold text-neutral-900">{line.item}</span>
+                {line.note ? (
+                  <span className="mt-0.5 block text-xs leading-relaxed text-neutral-600">
+                    {line.note}
+                  </span>
+                ) : null}
+              </td>
+              <td className="whitespace-nowrap px-lg py-sm text-right font-mono tabular-nums text-neutral-900">
+                {line.amount === null ? (
+                  <span className="font-sans text-neutral-500">Included</span>
+                ) : (
+                  formatUsd(line.amount)
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="flex flex-col-reverse items-start gap-lg border-t-2 border-neutral-900 px-lg py-lg sm:flex-row sm:items-center sm:justify-between">
+        <p className="stamp inline-block rounded-sm border-2 border-primary px-md py-xs text-sm leading-tight font-black uppercase tracking-wide text-primary">
+          Live in 14 days
+          <br />
+          or your deposit back
+        </p>
+        <p className="text-left sm:text-right">
+          <span className="block text-xs text-neutral-500">Total, fixed price</span>
+          <span className="text-4xl font-black tracking-tight tabular-nums text-neutral-900">
+            {formatUsd(DISTRIBUTOR_PRICES.firstAutomation)}
+          </span>
+          <span className="block text-xs text-neutral-600">{DISTRIBUTOR_PRICE_NOTES.payment}</span>
+        </p>
+      </div>
+
+      <div className="border-t border-neutral-200 bg-neutral-50 px-lg py-md">
+        <a href="#start" className={`w-full ${primaryButton}`}>
+          {DISTRIBUTOR_HERO.cta}
+          <ArrowRight size={16} aria-hidden />
+        </a>
+      </div>
+    </div>
   );
 }
 
 /**
- * /lp/distributors: one niche, one offer, one next step (HQ, 23 Dec 2026). Ad → this page → the
- * 90-second video → a short form → the calendar. US English throughout. Copy and draft prices live
- * in lp-distributors-data.ts.
+ * /lp/distributors (distributors.stack360.co): the Meta landing page for US wholesale
+ * distributors. Video first, then the calendar, then proof, the offer and the questions, with as
+ * few words as the decision needs (Waris, 23 Dec 2026, after the HiddenGem Media page). No form:
+ * a Calendly booking is the lead, and CalendlyInline sends it to the enquiry pipeline.
  */
 export default function DistributorsPage() {
   return (
@@ -160,318 +204,138 @@ export default function DistributorsPage() {
       </header>
 
       <main id="main-content" className="relative z-10">
-        {/* Hero: the ad's promise, then the video. */}
-        <section className="site-section border-b border-neutral-200 bg-linear-to-b from-neutral-50/80 via-neutral-50/80 to-neutral-100 pt-xl pb-2xl md:pt-2xl">
-          {/* Phones: headline, then the video, then the guarantee and button. Wide screens: the
-              video beside both halves of the pitch. */}
-          <div className="site-container grid grid-cols-1 gap-lg lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-2xl lg:gap-y-md">
-            <div className="flex flex-col gap-md lg:col-start-1 lg:row-start-1 lg:self-end">
-              <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
-                {DISTRIBUTOR_HERO.eyebrow}
-              </p>
-              <h1 className="text-balance text-4xl font-black leading-tight tracking-tight text-neutral-900 md:text-5xl">
-                {DISTRIBUTOR_HERO.h1}
-              </h1>
-              <p className="max-w-[40rem] text-pretty text-base leading-relaxed text-neutral-700 md:text-lg">
-                {DISTRIBUTOR_HERO.subhead}
-              </p>
-            </div>
-            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+        {/* Hero: the ad's promise in one line, then the video, then one button. */}
+        <section className="site-section pt-xl pb-2xl md:pt-2xl">
+          <div className="site-container flex flex-col items-center text-center">
+            <h1 className="max-w-4xl text-balance text-4xl font-black leading-[1.05] tracking-tight text-neutral-900 md:text-6xl">
+              {DISTRIBUTOR_HERO.h1}
+            </h1>
+            <p className="mt-md max-w-[42rem] text-pretty text-base leading-relaxed text-neutral-700 md:text-lg">
+              {DISTRIBUTOR_HERO.subhead}
+            </p>
+            <div className="mt-xl w-full max-w-4xl text-left">
               <VslFrame />
             </div>
-            <div className="flex flex-col gap-md lg:col-start-1 lg:row-start-2 lg:self-start">
-              <p className="flex max-w-[40rem] items-start gap-sm rounded-md border border-primary/30 bg-primary/5 px-md py-sm text-sm font-semibold text-neutral-900 md:text-base">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                {DISTRIBUTOR_HERO.guarantee}
-              </p>
-              <div className="flex flex-col gap-xs pt-xs">
-                <a href="#start" className={`w-full sm:w-auto sm:self-start ${primaryButton}`}>
-                  {DISTRIBUTOR_HERO.cta}
-                  <ArrowRight size={14} aria-hidden />
-                </a>
-                <p className="max-w-[34rem] text-sm text-neutral-600">{DISTRIBUTOR_HERO.ctaNote}</p>
-              </div>
-              <TrustRow className="pt-xs" />
-            </div>
+            <a href="#start" className={`mt-xl w-full sm:w-auto ${primaryButton}`}>
+              {DISTRIBUTOR_HERO.cta}
+              <ArrowRight size={16} aria-hidden />
+            </a>
+            <p className="mt-md flex items-start gap-xs text-left text-sm font-semibold text-neutral-800 sm:items-center">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+              {DISTRIBUTOR_HERO.guarantee}
+            </p>
+            <TrustRow className="mt-lg justify-center" />
           </div>
         </section>
 
-        {/* #start: the form, then the calendar. Every "book" link on the page lands here. */}
+        {/* #start: the calendar. Every "book" link on the page lands here. */}
         <section
           id="start"
           aria-labelledby="start-heading"
-          className="site-section scroll-mt-20 border-b border-neutral-200 py-2xl"
+          className="site-section scroll-mt-20 border-y border-neutral-200 bg-neutral-100 py-2xl"
         >
-          <div className="site-container grid grid-cols-1 gap-xl lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-2xl">
-            <div>
-              <h2 id="start-heading" className={sectionTitle}>
-                Get your free order-desk review
+          <div className="site-container grid grid-cols-1 gap-xl lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-2xl">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 id="start-heading" className={`${sectionTitle} text-neutral-900`}>
+                Pick a time. Bring three recent POs.
               </h2>
-              <p className={`${sectionIntro} mb-lg`}>
-                Two quick steps: tell us about your order desk, then pick a time.
+              <p className="mt-sm text-pretty text-base leading-relaxed text-neutral-700">
+                A free 20-minute video call about your order desk.
               </p>
-              <OrderDeskStart />
-            </div>
-            <aside className="lg:pt-2xl">
-              <div className="rounded-xl border border-neutral-200 bg-neutral-100 p-lg">
-                <h3 className="text-base font-bold text-neutral-900">What happens on the call</h3>
-                <ol className="mt-md space-y-md">
-                  {DISTRIBUTOR_CALL_STEPS.map((step, index) => (
-                    <li key={step} className="flex gap-sm text-sm leading-relaxed text-neutral-700">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-neutral-50">
-                        {index + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-lg border-t border-neutral-200 pt-md text-sm leading-relaxed text-neutral-700">
-                  The review is free and you don’t have to buy anything. If we can’t help, we’ll say
-                  so on the call.
-                </p>
-              </div>
-              <figure className="mt-md rounded-xl border border-neutral-200 bg-neutral-50 p-lg">
-                <blockquote className="text-pretty text-sm leading-relaxed text-neutral-800">
-                  “{DISTRIBUTOR_TESTIMONIALS.nearForm.quote}”
-                </blockquote>
-                <Attribution
-                  who={DISTRIBUTOR_TESTIMONIALS.nearForm.who}
-                  source={DISTRIBUTOR_TESTIMONIALS.nearForm.source}
-                />
-              </figure>
-            </aside>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="cost-heading"
-          className="site-section border-b border-neutral-200 bg-neutral-100 py-2xl"
-        >
-          <div className="site-container">
-            <p className={eyebrow}>Your numbers</p>
-            <h2 id="cost-heading" className={`mt-sm ${sectionTitle}`}>
-              What retyping costs you now
-            </h2>
-            <p className={`${sectionIntro} mb-xl`}>
-              Move the sliders to match a normal day on your order desk.
-            </p>
-            <RetypeCostCalculator />
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="flow-heading"
-          className="site-section border-b border-neutral-200 py-2xl"
-        >
-          <div className="site-container">
-            <p className={eyebrow}>The first automation</p>
-            <h2 id="flow-heading" className={`mt-sm ${sectionTitle}`}>
-              What happens to each order
-            </h2>
-            <ol className="mt-xl grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
-              {DISTRIBUTOR_ORDER_STEPS.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="h-full rounded-xl border border-neutral-200 bg-neutral-50 p-lg shadow-sm"
-                >
-                  <p className="font-mono text-2xl font-black text-primary">{index + 1}</p>
-                  <h3 className="mt-sm text-base font-bold text-neutral-900">{step.title}</h3>
-                  <p className="mt-xs text-sm leading-relaxed text-neutral-600">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section
-          id="offer"
-          aria-labelledby="offer-heading"
-          className="site-section scroll-mt-20 border-b border-neutral-200 bg-neutral-100 py-2xl"
-        >
-          <div className="site-container">
-            <p className={eyebrow}>The offer</p>
-            <h2 id="offer-heading" className={`mt-sm ${sectionTitle}`}>
-              One automation, one fixed price
-            </h2>
-            <div className="mt-lg rounded-xl border border-neutral-200 bg-neutral-50 p-lg">
-              <h3 className="text-base font-bold text-neutral-900">{DISTRIBUTOR_FIT.title}</h3>
-              <ul className="mt-sm grid grid-cols-1 gap-sm md:grid-cols-3">
-                {DISTRIBUTOR_FIT.good.map((item) => (
-                  <li key={item} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
-                    <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                    {item}
+              <ul className="mt-lg space-y-md">
+                {DISTRIBUTOR_CALL_STEPS.map((step) => (
+                  <li key={step} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    {step}
                   </li>
                 ))}
               </ul>
-              <p className="mt-sm text-xs text-neutral-600">{DISTRIBUTOR_FIT.note}</p>
-            </div>
-            <div className="mt-lg grid grid-cols-1 gap-lg lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-              <div className="rounded-xl border border-primary/40 bg-neutral-50 p-lg shadow-sm md:p-xl">
-                <p className="text-5xl font-black tracking-tight tabular-nums text-neutral-900">
-                  {formatUsd(DISTRIBUTOR_PRICES.firstAutomation)}
-                </p>
-                <p className="mt-xs text-sm font-semibold text-neutral-800">
-                  Fixed price. {DISTRIBUTOR_PRICE_NOTES.payment}
-                </p>
-                <p className="mt-xs text-sm text-neutral-600">{DISTRIBUTOR_PRICE_NOTES.anchor}</p>
-                <ul className="mt-lg space-y-sm">
-                  {DISTRIBUTOR_INCLUDED.map((item) => (
-                    <li key={item} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <a href="#start" className={`mt-xl w-full ${primaryButton}`}>
-                  {DISTRIBUTOR_HERO.cta}
+              <p className="mt-lg text-sm text-neutral-600">
+                No time that suits?{' '}
+                <a
+                  href={SITE_EMAIL_HREF}
+                  className="font-semibold text-neutral-800 underline underline-offset-2 hover:text-primary"
+                >
+                  Email {SITE_EMAIL}
                 </a>
-                <p className="mt-md text-xs leading-relaxed text-neutral-600">
-                  {DISTRIBUTOR_PRICE_NOTES.next}
-                </p>
-              </div>
-              <div className="flex flex-col justify-center rounded-xl bg-neutral-950 p-lg text-neutral-50 md:p-xl">
-                <ShieldCheck className="h-8 w-8 text-primary-light" aria-hidden />
-                <h3 className="mt-md text-xl font-bold text-neutral-50">
-                  {DISTRIBUTOR_GUARANTEE.title}
-                </h3>
-                <p className="mt-sm text-pretty text-base leading-relaxed text-neutral-200">
-                  {DISTRIBUTOR_GUARANTEE.line}
-                </p>
-                <ul className="mt-lg list-disc space-y-1 pl-md text-xs leading-relaxed text-neutral-400 marker:text-neutral-500">
-                  {DISTRIBUTOR_GUARANTEE.terms.map((term) => (
-                    <li key={term}>{term}</li>
-                  ))}
-                </ul>
-              </div>
+              </p>
+            </div>
+            {/* Calendly needs at least 320px, so on phones the calendar runs edge to edge. */}
+            <div className="-mx-lg overflow-hidden border-y border-neutral-200 bg-white sm:mx-0 sm:rounded-xl sm:border sm:shadow-sm">
+              <CalendlyInline otherWay="" />
             </div>
           </div>
         </section>
 
+        {/* Proof on the dark field: clients on camera, then the record. */}
         <section
-          aria-labelledby="reviews-heading"
-          className="site-section border-b border-neutral-200 py-2xl"
+          aria-labelledby="proof-heading"
+          className="site-section bg-neutral-950 py-2xl text-neutral-50 md:py-[5rem]"
         >
           <div className="site-container">
-            <p className={eyebrow}>Client reviews</p>
-            <h2 id="reviews-heading" className={`mt-sm ${sectionTitle}`}>
-              What clients say after the build
+            <h2 id="proof-heading" className={`${sectionTitle} text-neutral-50`}>
+              In their own words
             </h2>
-            <p className={sectionIntro}>
-              Three clients on camera, then reviews word for word as published. Upwork doesn’t show
-              client names, so those are listed by project.
+            <p className="mt-sm max-w-[42rem] text-base text-neutral-300">
+              Three clients we’ve built for, on camera.
             </p>
             {DISTRIBUTOR_RESULT ? <NamedResult {...DISTRIBUTOR_RESULT} /> : null}
-            <ul className="mt-xl grid grid-cols-1 gap-md md:grid-cols-3">
+            <ul className="mt-xl grid grid-cols-1 gap-xl md:grid-cols-3 md:gap-lg">
               {DISTRIBUTOR_CLIENT_VIDEOS.map((video) => (
                 <li key={video.title}>
                   <ClientVideo {...video} />
                 </li>
               ))}
             </ul>
-            <figure className="mt-md rounded-xl border-l-4 border-primary bg-neutral-100 p-lg md:p-xl">
-              <blockquote className="max-w-[60rem] text-pretty text-base leading-relaxed text-neutral-900 md:text-lg">
-                “{DISTRIBUTOR_TESTIMONIALS.featured.quote}”
-              </blockquote>
-              <Attribution {...DISTRIBUTOR_TESTIMONIALS.featured} />
-            </figure>
-            <ul className="mt-md grid grid-cols-1 gap-md md:grid-cols-3">
-              {DISTRIBUTOR_TESTIMONIALS.grid.map((item) => (
-                <li key={item.who}>
-                  <figure className="flex h-full flex-col rounded-xl border border-neutral-200 bg-neutral-50 p-lg shadow-sm">
-                    <blockquote className="text-pretty text-sm leading-relaxed text-neutral-800">
-                      “{item.quote}”
-                    </blockquote>
-                    <div className="mt-auto">
-                      <Attribution {...item} />
-                    </div>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-md grid grid-cols-1 gap-md md:grid-cols-2">
-              {DISTRIBUTOR_TESTIMONIALS.short.map((item) => (
-                <li key={item.who}>
-                  <figure className="h-full rounded-xl border border-neutral-200 bg-neutral-100 px-lg py-md">
-                    <blockquote className="text-pretty text-sm leading-relaxed text-neutral-800">
-                      “{item.quote}”
-                    </blockquote>
-                    <Attribution {...item} />
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-2xl flex flex-col gap-md border-t border-neutral-800 pt-lg lg:flex-row lg:items-center lg:justify-between">
+              <p className="max-w-[36rem] text-sm leading-relaxed text-neutral-300">
+                Order and stock systems we’ve built include{' '}
+                <span className="font-semibold text-neutral-50">AutoBuffy</span>,{' '}
+                <span className="font-semibold text-neutral-50">BuffyHub</span>,{' '}
+                <span className="font-semibold text-neutral-50">Westar</span> and{' '}
+                <span className="font-semibold text-neutral-50">Natif.ai</span>.
+              </p>
+              <TrustRow dark />
+            </div>
           </div>
         </section>
 
+        {/* The offer, as a sales order, with the guarantee's terms underneath. */}
         <section
-          aria-labelledby="proof-heading"
-          className="site-section border-b border-neutral-200 py-2xl"
+          id="offer"
+          aria-labelledby="offer-heading"
+          className="site-section scroll-mt-20 py-2xl md:py-[5rem]"
         >
           <div className="site-container">
-            <p className={eyebrow}>Track record</p>
-            <h2 id="proof-heading" className={`mt-sm ${sectionTitle}`}>
-              Order and stock systems we’ve built
-            </h2>
-            <p className={sectionIntro}>{DISTRIBUTOR_PROOF_INTRO}</p>
-            <ul className="mt-xl grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3">
-              {DISTRIBUTOR_PROOF.map((item) => (
-                <li
-                  key={item.client}
-                  className="flex h-full flex-col rounded-xl border border-neutral-200 bg-neutral-50 p-lg shadow-sm"
-                >
-                  <p className={eyebrow}>{item.tag}</p>
-                  <h3 className="mt-sm text-lg font-bold text-neutral-900">{item.client}</h3>
-                  <p className="mt-xs text-sm leading-relaxed text-neutral-600">{item.body}</p>
-                  {'href' in item ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="mt-auto pt-md text-sm font-semibold text-neutral-800 underline decoration-primary/40 underline-offset-2 hover:text-primary"
-                    >
-                      Read the case study
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-            <TrustRow className="mt-lg" />
+            <div className="mx-auto max-w-[42rem] text-center">
+              <h2 id="offer-heading" className={`${sectionTitle} text-neutral-900`}>
+                One automation. One fixed price.
+              </h2>
+              <p className="mt-sm text-sm text-neutral-600">{DISTRIBUTOR_PRICE_NOTES.anchor}</p>
+            </div>
+            <div className="mt-xl">
+              <SalesOrder />
+            </div>
+            <div className="mx-auto mt-lg max-w-[42rem] space-y-sm text-xs leading-relaxed text-neutral-600">
+              <p>
+                <span className="font-semibold text-neutral-800">
+                  {DISTRIBUTOR_GUARANTEE.title}.
+                </span>{' '}
+                {DISTRIBUTOR_GUARANTEE.line} {DISTRIBUTOR_GUARANTEE.terms.join(' ')}
+              </p>
+              <p>{DISTRIBUTOR_PRICE_NOTES.next}</p>
+            </div>
           </div>
         </section>
 
         <section
-          aria-labelledby="timeline-heading"
-          className="site-section border-b border-neutral-200 bg-neutral-100 py-2xl"
+          aria-labelledby="faq-heading"
+          className="site-section border-t border-neutral-200 py-2xl"
         >
-          <div className="site-container max-w-4xl">
-            <h2 id="timeline-heading" className={sectionTitle}>
-              Your 14 days
-            </h2>
-            <ol className="mt-xl divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-neutral-50 shadow-sm">
-              {DISTRIBUTOR_TIMELINE.map((row) => (
-                <li
-                  key={row.when}
-                  className="grid grid-cols-1 gap-xs p-md sm:grid-cols-[8rem_1fr] sm:gap-lg sm:p-lg"
-                >
-                  <p className="font-mono text-sm font-bold text-primary">{row.when}</p>
-                  <p className="text-sm leading-relaxed text-neutral-700">{row.what}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section aria-labelledby="faq-heading" className="site-section py-2xl">
           <div className="site-container max-w-3xl">
-            <h2
-              id="faq-heading"
-              className="text-balance text-2xl font-bold tracking-tight text-neutral-900"
-            >
+            <h2 id="faq-heading" className={`${sectionTitle} mb-xl text-neutral-900`}>
               Questions distributors ask first
             </h2>
-            <p className="mt-sm mb-xl text-sm leading-relaxed text-neutral-600">
-              Straight answers before you book.
-            </p>
             <FaqAccordion items={DISTRIBUTOR_FAQS} />
           </div>
         </section>

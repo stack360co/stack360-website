@@ -31,7 +31,7 @@ const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'w
  * Calendly keeps its own cookie notice inside the calendar, which covers its cookies.
  *
  * `otherWay` names the page's other way to get in touch, for when the calendar can't load: the
- * /lp pages have a form, /kit has WhatsApp.
+ * /lp pages have a form, /kit has WhatsApp. Pass an empty string when there is none.
  *
  * `autoStart` loads the calendar as soon as it appears, for pages that show it only after the
  * visitor has sent a form. `prefill` fills in Calendly's name and email fields from that form.
@@ -162,7 +162,7 @@ export default function CalendlyInline({
         <a href={SITE_EMAIL_HREF} className="font-semibold text-primary">
           {SITE_EMAIL}
         </a>{' '}
-        or {otherWay}, and we’ll set up a time.
+        {otherWay ? ` or ${otherWay}` : ''}, and we’ll set up a time.
       </div>
     );
   }
