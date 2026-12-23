@@ -179,6 +179,67 @@ export const DISTRIBUTOR_PROOF = [
 ] as const;
 
 /**
+ * Clients on camera, first in the reviews section. The videos are in the sales@ Drive folder
+ * "Testimonials" (recorded 2025); web cuts, captions and the script that makes them are in
+ * ~/stack360-crm/testimonials. Waris approved using them on this page (23 Dec 2026). Each quote
+ * is word for word from the video. AutoBuffy goes first: it's the client closest to a distributor.
+ */
+export const DISTRIBUTOR_CLIENT_VIDEOS = [
+  {
+    title: 'testimonial-autobuffy',
+    name: 'Chetan',
+    role: 'CEO, AutoBuffy',
+    detail: 'A US online auto parts store. Working with us for years.',
+    quote:
+      "I've been with them for years now, and I can tell you they're great, they're hardworking, they're loyal. They're some of the best developers I've ever met.",
+    src: '/video/testimonial-autobuffy-chetan-v1.mp4',
+    poster: '/video/testimonial-autobuffy-chetan-v1-poster.jpg',
+    captions: '/video/testimonial-autobuffy-chetan-v1.vtt',
+    length: '0:50',
+  },
+  {
+    title: 'testimonial-john-olsson',
+    name: 'John Olsson',
+    role: 'Entrepreneur and designer',
+    detail: 'Working with us for several years.',
+    quote: "In the several years that we've worked together, they've never once let us down.",
+    src: '/video/testimonial-john-olsson-v1.mp4',
+    poster: '/video/testimonial-john-olsson-v1-poster.jpg',
+    captions: '/video/testimonial-john-olsson-v1.vtt',
+    length: '2:03',
+  },
+  {
+    title: 'testimonial-e3dx',
+    name: 'Markus Baldes',
+    role: 'CEO, E3DX',
+    detail: 'A digital events company.',
+    quote:
+      '… the whole Stack360 team helped us take our live streaming capabilities to the next level.',
+    src: '/video/testimonial-e3dx-markus-baldes-v1.mp4',
+    poster: '/video/testimonial-e3dx-markus-baldes-v1-poster.jpg',
+    captions: '/video/testimonial-e3dx-markus-baldes-v1.vtt',
+    length: '0:26',
+  },
+] as const;
+
+/**
+ * A named client with a number, shown first in the reviews section (HQ, 23 Dec 2026: competitors'
+ * pages lead with named owners and their numbers; every quote here is anonymous). It stays null,
+ * and the page shows nothing, until the client has approved the exact wording and their name in
+ * writing.
+ */
+export const DISTRIBUTOR_RESULT: {
+  /** The number, e.g. "3 hours". */
+  figure: string;
+  /** What the number is, e.g. "of order entry gone every day". */
+  figureLabel: string;
+  quote: string;
+  name: string;
+  /** Job title and company, e.g. "Operations Manager, Example Supply Co." */
+  role: string;
+} | null = null;
+
+/**
  * Client reviews, word for word from the public review; shortened only with an ellipsis. Upwork
  * shows clients without their names, so these are credited by project, as Upwork shows them.
  * Naming a client next to a quote needs that client's OK. Checked on 23 Dec 2026 on the public
@@ -269,6 +330,12 @@ export const DISTRIBUTOR_FAQS = [
       "That's expected. Your scope lists your top 10–20 customers' layouts, and we test on 30–50 of your real orders. New layouts can be added later.",
   },
   {
+    id: 'fit',
+    question: 'How do we know it will work for us?',
+    answer:
+      "It works best when 10 or more POs a day arrive by email, most of them from customers who order again and again, and your team types them into QuickBooks or Fishbowl. Bring three recent POs to the review. We'll go through them with you and tell you which ones the first build would cover, or tell you it isn't a fit.",
+  },
+  {
     id: 'desktop',
     question: "We're on an old version of QuickBooks Desktop.",
     answer:
@@ -286,6 +353,13 @@ export const DISTRIBUTOR_FAQS = [
     answer: `Fixes for our own bugs are free for 30 days, and so is Monitoring. After that, Monitoring is ${formatUsd(DISTRIBUTOR_PRICES.monitoringPerMonth)} a month, monthly and optional: we watch the automation, fix what breaks and send you a monthly report. Extra workflows, such as price-list emails to customers, stock feeds or supplier POs, are ${formatUsd(DISTRIBUTOR_PRICES.extraWorkflow)} each.`,
   },
   {
+    // Confirmed true for this offer by Waris, 23 Dec 2026.
+    id: 'stop',
+    question: 'What if we stop working with you?',
+    answer:
+      'The automation stays yours. You get admin access to everything we set up and written notes on how it works, so your own developer could take it over. Monitoring is month to month, and you can cancel it whenever you like.',
+  },
+  {
     id: 'who',
     question: 'Who are you?',
     answer:
@@ -301,5 +375,7 @@ export const DISTRIBUTOR_FAQS = [
 
 export const DISTRIBUTOR_CLOSING = {
   title: "Bring three recent POs. We'll tell you in 20 minutes if this fits.",
+  /** Who it's for, beside the last button (same threshold as DISTRIBUTOR_FIT). */
+  fit: 'For distributors on QuickBooks or Fishbowl with 10 or more emailed orders a day.',
   cta: 'Book my free order-desk review',
 } as const;
