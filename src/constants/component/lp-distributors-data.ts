@@ -19,13 +19,14 @@ export const DISTRIBUTOR_PRICES = {
 export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 
 /**
- * The 90-second video. Empty until it's recorded: the page then shows the poster with a note.
- * When it exists, put the MP4 and its captions (WebVTT) in /public/video/ and fill these in.
+ * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
+ * Captions are burned into the video, so there is no separate captions track. The CDN caches files
+ * in /public, so a new cut gets a new file name (-v3) instead of replacing this one.
  */
 export const DISTRIBUTOR_VIDEO = {
-  src: '',
+  src: '/video/distributors-vsl-v2.mp4',
   captions: '',
-  poster: '',
+  poster: '/video/distributors-vsl-v2-poster.jpg',
 } as const;
 
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
@@ -46,7 +47,7 @@ export const DISTRIBUTOR_HERO = {
   guarantee: "Live in 14 days. If it isn't working by day 21, your deposit comes back.",
   cta: 'Book my free order-desk review',
   ctaNote:
-    "20 minutes on Zoom. Bring three recent POs and we'll tell you if this fits, and what it costs.",
+    "A 20-minute video call. Bring three recent POs and we'll tell you straight if this fits.",
 } as const;
 
 /** The form's two qualifying questions, from the scorecard note (22 Dec). */

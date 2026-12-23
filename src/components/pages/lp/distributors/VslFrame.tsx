@@ -25,7 +25,7 @@ export default function VslFrame() {
   if (src) {
     return (
       <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 shadow-lg">
-        {/* biome-ignore lint/a11y/useMediaCaption: the captions track is added when the file exists */}
+        {/* biome-ignore lint/a11y/useMediaCaption: the captions are burned into the video itself */}
         <video
           className="aspect-video w-full"
           controls
