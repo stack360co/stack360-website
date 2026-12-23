@@ -20,13 +20,18 @@ export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}
 
 /**
  * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
- * Captions are burned into the video, so there is no separate captions track. The CDN caches files
+ * Captions are burned into both cuts, so there is no separate captions track. The CDN caches files
  * in /public, so a new cut gets a new file name (-v3) instead of replacing this one.
  */
 export const DISTRIBUTOR_VIDEO = {
+  /** The name GA4's video events carry. */
+  title: 'distributors-vsl',
   src: '/video/distributors-vsl-v2.mp4',
-  captions: '',
   poster: '/video/distributors-vsl-v2-poster.jpg',
+  /** The 4:5 cut for phones, with text sized to read in a phone-width player. */
+  phoneSrc: '/video/distributors-vsl-phone-v1.mp4',
+  phonePoster: '/video/distributors-vsl-phone-v1-poster.jpg',
+  length: '1:31',
 } as const;
 
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company

@@ -1,5 +1,6 @@
 import { AlertTriangle, Check, Mail, Play } from 'lucide-react';
 import { DISTRIBUTOR_VIDEO } from '@/constants/component/lp-distributors-data';
+import VslPlayer from './VslPlayer';
 
 /* Fictional customer, items and prices: what the automation does to one emailed PO. */
 const PO_LINES = [
@@ -17,29 +18,13 @@ const ORDER_LINES = [
 /**
  * The 90-second video. Until it's recorded the frame shows its poster: an emailed PO turning into
  * a checked draft order, drawn in HTML so it stays sharp and scales with the frame (container
- * units). Once DISTRIBUTOR_VIDEO.src is set, the same frame plays the video with captions.
+ * units). Once DISTRIBUTOR_VIDEO.src is set, VslPlayer plays the video instead.
  */
 export default function VslFrame() {
-  const { src, captions, poster } = DISTRIBUTOR_VIDEO;
+  const { src } = DISTRIBUTOR_VIDEO;
 
   if (src) {
-    return (
-      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 shadow-lg">
-        {/* biome-ignore lint/a11y/useMediaCaption: the captions are burned into the video itself */}
-        <video
-          className="aspect-video w-full"
-          controls
-          playsInline
-          preload="metadata"
-          poster={poster || undefined}
-        >
-          <source src={src} type="video/mp4" />
-          {captions ? (
-            <track kind="captions" src={captions} srcLang="en" label="English" default />
-          ) : null}
-        </video>
-      </div>
-    );
+    return <VslPlayer {...DISTRIBUTOR_VIDEO} />;
   }
 
   return (
