@@ -1,7 +1,6 @@
 import { ArrowRight, Check, CircleCheck, ShieldCheck, Star } from 'lucide-react';
 import Image from 'next/image';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
-import { LP_TRUST } from '@/constants/component/lp-data';
 import {
   DISTRIBUTOR_CALL_STEPS,
   DISTRIBUTOR_CLOSING,
@@ -17,6 +16,7 @@ import {
   DISTRIBUTOR_PROOF_INTRO,
   DISTRIBUTOR_TESTIMONIALS,
   DISTRIBUTOR_TIMELINE,
+  DISTRIBUTOR_TRUST,
   formatUsd,
 } from '@/constants/component/lp-distributors-data';
 import { SITE_NAME, SITE_URL } from '@/constants/site';
@@ -38,7 +38,7 @@ function TrustRow({ className = '' }: { className?: string }) {
       className={`flex flex-wrap gap-x-lg gap-y-xs ${className}`}
       aria-label="Ratings and track record"
     >
-      {LP_TRUST.map((item) => (
+      {DISTRIBUTOR_TRUST.map((item) => (
         <li
           key={item.label}
           className="flex items-center gap-xs text-xs text-neutral-700 sm:text-sm"

@@ -44,8 +44,6 @@ export type BlogPost = {
   reviewedBy?: string;
   /** Embedded after the intro. Nothing loads from YouTube until the visitor presses play. */
   video?: BlogVideo;
-  /** Offer the free MTD client-chasing kit after the sections (the form is on the ads page). */
-  kitOffer?: boolean;
   /** Pages to read next, shown after the conclusion. */
   related?: readonly { label: string; href: string }[];
   excerpt: string;
@@ -115,7 +113,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         body: 'The chasing can run on its own. Before each deadline, a request goes to the client with a secure upload link. Reminders follow until the client uploads. When the records arrive, the reminders stop and your team is told. And your team sees one list of which clients are still missing records, and for which deadline.\n\nWhat stays with your team: checking the figures and sending each update from your own MTD software. The automation does the chasing and the paperwork around it, and every run is logged, so you can see what went out.\n\nThis is the work we build for UK accountancy and bookkeeping firms. Our page on [automation for accountancy practices](/who-we-help/accounting-firms) shows the rest, including client onboarding.',
       },
     ],
-    kitOffer: true,
     conclusion: {
       heading: 'Common questions',
       paragraphs: [
@@ -180,10 +177,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
       {
         heading: 'Getting the chasing ready',
-        body: 'The requests and reminders can run on their own: records requested before each deadline, reminders until clients send them, and a list for your team of who is still missing what. Your team still checks the figures and sends each update from its MTD software.\n\nTo start by hand, the free kit below has the emails and a chase timetable for the next six deadlines. To automate it, see our [automation for accountancy practices](/who-we-help/accounting-firms), and [the admin MTD adds to a practice](/blog/mtd-for-income-tax-accounting-practice) for the whole picture.',
+        body: 'The requests and reminders can run on their own: records requested before each deadline, reminders until clients send them, and a list for your team of who is still missing what. Your team still checks the figures and sends each update from its MTD software.\n\nTo automate it, see our [automation for accountancy practices](/who-we-help/accounting-firms), and [the admin MTD adds to a practice](/blog/mtd-for-income-tax-accounting-practice) for the whole picture.',
       },
     ],
-    kitOffer: true,
     conclusion: {
       heading: 'Common questions',
       paragraphs: [
@@ -244,10 +240,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
       {
         heading: 'Why this is the year to set up the chasing',
-        body: 'Every client on MTD means four rounds of chasing a year: asking for records before each deadline, reminding the clients who haven’t sent them, and keeping track of who is still missing what. This tax year, a late update costs no point. From April 2027, for clients already on MTD, each one counts towards the £200 penalty.\n\nThe chasing can run on its own: requests before each deadline, reminders until the client sends the records, and a list for your team of who is still missing what. Your team still checks the figures and sends each update. See our [automation for accountancy practices](/who-we-help/accounting-firms), read [the admin MTD adds to a practice](/blog/mtd-for-income-tax-accounting-practice), or start by hand with the free kit below.',
+        body: 'Every client on MTD means four rounds of chasing a year: asking for records before each deadline, reminding the clients who haven’t sent them, and keeping track of who is still missing what. This tax year, a late update costs no point. From April 2027, for clients already on MTD, each one counts towards the £200 penalty.\n\nThe chasing can run on its own: requests before each deadline, reminders until the client sends the records, and a list for your team of who is still missing what. Your team still checks the figures and sends each update. See our [automation for accountancy practices](/who-we-help/accounting-firms), or read [the admin MTD adds to a practice](/blog/mtd-for-income-tax-accounting-practice).',
       },
     ],
-    kitOffer: true,
     conclusion: {
       heading: 'Common questions',
       paragraphs: [

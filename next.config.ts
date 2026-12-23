@@ -35,6 +35,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Niche landing subdomains stay out of search, whatever the page: ads traffic only. The
+      // pages also carry a noindex meta tag, and none of them is in the sitemap.
+      ...LANDING_SUBDOMAINS.flatMap(({ host }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/:path*',
+          ...hostMatch(host, headerName),
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+        }))
+      ),
       {
         // Free downloads (the MTD kit): emailed links, kept out of search. Versioned file names.
         // Amplify serves /public from its CDN without these headers; robots.txt also disallows it.
@@ -90,6 +99,22 @@ const nextConfig: NextConfig = {
           permanent: true,
         }))
       ),
+      // The old ads landing pages and the MTD kit page were removed (Waris, 23 Dec 2026: niche
+      // landing pages live on subdomains now). Links in old emails, videos, ads and WhatsApp
+      // land on the main-site page closest to each one; the query string (UTM tags) carries over.
+      ...[
+        {
+          from: ['accounting-automation', 'ai-for-accountants'],
+          to: '/who-we-help/accounting-firms',
+        },
+        { from: ['automation', 'n8n'], to: '/what-we-build/automation' },
+        { from: ['ai-automation', 'ai-agents', 'ai-chatbots'], to: '/what-we-build/ai-solutions' },
+        { from: ['online-presence'], to: '/what-we-build/digital-marketing' },
+      ].flatMap(({ from, to }) =>
+        from.map((slug) => ({ source: `/lp/${slug}`, destination: to, permanent: true }))
+      ),
+      { source: '/kit', destination: '/who-we-help/accounting-firms', permanent: true },
+      { source: '/lp', destination: '/', permanent: true },
       // Old URLs still collect impressions in Search Console; send each one to the
       // page that matches its intent rather than the home page.
       {

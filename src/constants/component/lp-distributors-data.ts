@@ -28,6 +28,15 @@ export const DISTRIBUTOR_VIDEO = {
   poster: '',
 } as const;
 
+/** Ratings and track record, shown under the hero and the case studies. */
+export const DISTRIBUTOR_TRUST: readonly { label: string; href?: string }[] = [
+  { label: '5.0 on Clutch', href: SITE_PROFILES.clutch },
+  { label: '5.0 on G2', href: SITE_PROFILES.g2 },
+  { label: 'Top Rated Plus, 100% Job Success on Upwork', href: SITE_PROFILES.upwork },
+  { label: '200+ projects since 2019' },
+  { label: 'Stack360 Ltd, a UK company' },
+];
+
 export const DISTRIBUTOR_HERO = {
   eyebrow: 'For distributors on QuickBooks or Fishbowl',
   h1: 'Stop retyping customer POs.',
