@@ -309,7 +309,7 @@ export const DISTRIBUTOR_FAQS = [
     answer: `Fixes for our own bugs are free for 30 days, and so is Monitoring. After that, Monitoring is ${formatUsd(DISTRIBUTOR_PRICES.monitoringPerMonth)} a month, monthly and optional: we watch the automation, fix what breaks and send you a monthly report. Extra workflows, such as price-list emails to customers, stock feeds or supplier POs, are ${formatUsd(DISTRIBUTOR_PRICES.extraWorkflow)} each.`,
   },
   {
-    // Draft, 23 Dec 2026: needs Waris's OK on what the client keeps (code, accounts, notes) before it goes live.
+    // Confirmed true for this offer by Waris, 23 Dec 2026.
     id: 'stop',
     question: 'What if we stop working with you?',
     answer:
