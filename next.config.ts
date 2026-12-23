@@ -1,4 +1,26 @@
 import type { NextConfig } from 'next';
+import { LANDING_SUBDOMAINS } from './src/constants/subdomains';
+
+/**
+ * Hosts that serve this app. Amplify passes the visitor's host in `host` (checked on the live site,
+ * 23 Dec 2026). `x-forwarded-host` is matched as a fallback only when `host` is none of these: a
+ * visitor can send any `x-forwarded-host`, and trusting it on stack360.co would let one request
+ * make the CDN cache a redirect or a landing page under a main-site address.
+ */
+const OWN_HOSTS = [
+  'stack360.co',
+  'www.stack360.co',
+  'main.dh71mgyv937gh.amplifyapp.com',
+  ...LANDING_SUBDOMAINS.map(({ host }) => host),
+];
+const HOST_HEADERS = ['host', 'x-forwarded-host'] as const;
+const hostMatch = (host: string, headerName: (typeof HOST_HEADERS)[number]) =>
+  headerName === 'host'
+    ? { has: [{ type: 'host' as const, value: host }] }
+    : {
+        has: [{ type: 'header' as const, key: headerName, value: host }],
+        missing: OWN_HOSTS.map((value) => ({ type: 'host' as const, value })),
+      };
 
 const nextConfig: NextConfig = {
   // Existing configuration options
@@ -13,6 +35,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Niche landing subdomains stay out of search, whatever the page: ads traffic only. The
+      // pages also carry a noindex meta tag, and none of them is in the sitemap.
+      ...LANDING_SUBDOMAINS.flatMap(({ host }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/:path*',
+          ...hostMatch(host, headerName),
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+        }))
+      ),
       {
         // Free downloads (the MTD kit): emailed links, kept out of search. Versioned file names.
         // Amplify serves /public from its CDN without these headers; robots.txt also disallows it.
@@ -29,22 +60,61 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      // A niche subdomain's home page shows its /lp page (src/constants/subdomains.ts). Before
+      // the filesystem, or the site's own home page would win.
+      beforeFiles: LANDING_SUBDOMAINS.flatMap(({ host, path }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/',
+          ...hostMatch(host, headerName),
+          destination: path,
+        }))
+      ),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      // Any other page address on a niche subdomain goes to the same page on stack360.co, so the
+      // subdomain is one landing page, not a second copy of the site. Left alone: its home page,
+      // the form API (/api), Next's own files (/_next) and files with an extension (logo, robots).
+      ...LANDING_SUBDOMAINS.flatMap(({ host }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/:path((?!api/|_next/)[^.]+)',
+          ...hostMatch(host, headerName),
+          destination: 'https://stack360.co/:path',
+          permanent: false,
+        }))
+      ),
       // Hosts that serve a duplicate copy of the site go to the real domain: www, and AWS
       // Amplify's own address. Amplify's console redirect rules didn't survive redeploys, so the
-      // redirects live here. Amplify passes the visitor's host as `host` or `x-forwarded-host`.
+      // redirects live here. See OWN_HOSTS for how the host is read.
       ...['www.stack360.co', 'main.dh71mgyv937gh.amplifyapp.com'].flatMap((duplicateHost) =>
-        (['host', 'x-forwarded-host'] as const).map((headerName) => ({
+        HOST_HEADERS.map((headerName) => ({
           source: '/:path*',
-          has:
-            headerName === 'host'
-              ? [{ type: 'host' as const, value: duplicateHost }]
-              : [{ type: 'header' as const, key: headerName, value: duplicateHost }],
+          ...hostMatch(duplicateHost, headerName),
           destination: 'https://stack360.co/:path*',
           permanent: true,
         }))
       ),
+      // The old ads landing pages and the MTD kit page were removed (Waris, 23 Dec 2026: niche
+      // landing pages live on subdomains now). Links in old emails, videos, ads and WhatsApp
+      // land on the main-site page closest to each one; the query string (UTM tags) carries over.
+      ...[
+        {
+          from: ['accounting-automation', 'ai-for-accountants'],
+          to: '/who-we-help/accounting-firms',
+        },
+        { from: ['automation', 'n8n'], to: '/what-we-build/automation' },
+        { from: ['ai-automation', 'ai-agents', 'ai-chatbots'], to: '/what-we-build/ai-solutions' },
+        { from: ['online-presence'], to: '/what-we-build/digital-marketing' },
+      ].flatMap(({ from, to }) =>
+        from.map((slug) => ({ source: `/lp/${slug}`, destination: to, permanent: true }))
+      ),
+      { source: '/kit', destination: '/who-we-help/accounting-firms', permanent: true },
+      { source: '/lp', destination: '/', permanent: true },
       // Old URLs still collect impressions in Search Console; send each one to the
       // page that matches its intent rather than the home page.
       {

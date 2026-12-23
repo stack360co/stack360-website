@@ -1,8 +1,8 @@
 /**
- * The free MTD client-chasing kit on /lp/accounting-automation#kit (HQ's plan of 1 Dec 2026,
- * approved by Waris: "Yes, do all four"). The files are built by scripts/mtd-kit and served from
- * an unlisted, noindex folder; the form emails the links, and /kit (for Meta lead forms, whose
- * thank-you screen has one button) offers both. A new version gets a new file name.
+ * The free MTD client-chasing kit (HQ's plan of 1 Dec 2026). Its page, form and /kit were removed
+ * with the old /lp pages (Waris, 23 Dec 2026). What's left: the files, built by scripts/mtd-kit
+ * and served from an unlisted, noindex folder, and the kit email sent to anyone who still asks
+ * through a Meta lead form. A new version gets a new file name.
  */
 export const MTD_KIT_FOLDER = '/downloads/mtd-client-chasing-kit';
 
@@ -27,22 +27,3 @@ export const MTD_CLIENT_RANGES = [
   'Over 250',
   'Not sure yet',
 ] as const;
-
-/**
- * How the blog offers the kit. The form is only on /lp/accounting-automation#kit, so the blog
- * links there, as the YouTube descriptions do. Same wording as the kit section in lp-data.ts.
- */
-export const MTD_KIT_OFFER = {
-  eyebrow: 'Free download',
-  title: 'The MTD client-chasing kit',
-  intro:
-    'The emails and timetable we would set up for a practice, ready to use by hand. Chase every client’s records before each quarterly update without starting from a blank page.',
-  includes: [
-    'A records request, two reminders and a “records received” team alert, ready to copy',
-    'A chase timetable for the next six quarterly deadlines, from 7 February 2027',
-    'A records tracker (Excel) that works out each client’s next step',
-    'The GOV.UK dates and thresholds, with the sources',
-  ],
-  href: '/lp/accounting-automation#kit',
-  label: 'Get the free kit',
-} as const;

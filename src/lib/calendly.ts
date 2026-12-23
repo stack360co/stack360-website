@@ -1,3 +1,4 @@
+import { landingPath } from '@/constants/subdomains';
 import { pushEvent } from '@/lib/analytics';
 import { leadContext } from '@/lib/lead-context';
 
@@ -14,7 +15,12 @@ const WIDGET_CSS = 'https://assets.calendly.com/assets/external/widget.css';
 
 type CalendlyApi = {
   initPopupWidget: (options: { url: string }) => void;
-  initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void;
+  initInlineWidget: (options: {
+    url: string;
+    parentElement: HTMLElement;
+    /** Fills in the booking form. Calendly's own option, so the details stay out of our links. */
+    prefill?: { name?: string; email?: string };
+  }) => void;
 };
 
 type CalendlyWindow = Window & { Calendly?: CalendlyApi };
@@ -68,7 +74,7 @@ export function calendlyBookingUrl(extra: Record<string, string> = {}): string {
   const tags = {
     utm_source: 'Website web form',
     utm_medium: 'stack360.co',
-    utm_content: window.location.pathname,
+    utm_content: landingPath(),
     ...extra,
   };
   const query = Object.entries(tags)

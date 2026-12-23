@@ -37,7 +37,8 @@ export function kitOrigin(host: string | null): string {
 
 function reviewLink(origin: string): string {
   const tags = 'utm_source=mtd-kit&utm_medium=email&utm_campaign=mtd-kit';
-  return `${origin}/lp/accounting-automation?${tags}#book`;
+  // The /lp pages and /kit were removed (Waris, 23 Dec 2026), so the review is booked on /contact.
+  return `${origin}/contact?${tags}`;
 }
 
 /** Where the request was made: the site's form, or a Facebook/Instagram lead form. */
