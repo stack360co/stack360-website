@@ -1,4 +1,12 @@
 import type { NextConfig } from 'next';
+import { LANDING_SUBDOMAINS } from './src/constants/subdomains';
+
+/** Amplify passes the visitor's host as `host` or `x-forwarded-host`, so match either. */
+const HOST_HEADERS = ['host', 'x-forwarded-host'] as const;
+const hostMatch = (host: string, headerName: (typeof HOST_HEADERS)[number]) =>
+  headerName === 'host'
+    ? [{ type: 'host' as const, value: host }]
+    : [{ type: 'header' as const, key: headerName, value: host }];
 
 const nextConfig: NextConfig = {
   // Existing configuration options
@@ -29,8 +37,34 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      // A niche subdomain's home page shows its /lp page (src/constants/subdomains.ts). Before
+      // the filesystem, or the site's own home page would win.
+      beforeFiles: LANDING_SUBDOMAINS.flatMap(({ host, path }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/',
+          has: hostMatch(host, headerName),
+          destination: path,
+        }))
+      ),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      // Any other page address on a niche subdomain goes to the same page on stack360.co, so the
+      // subdomain is one landing page, not a second copy of the site. Left alone: its home page,
+      // the form API (/api), Next's own files (/_next) and files with an extension (logo, robots).
+      ...LANDING_SUBDOMAINS.flatMap(({ host }) =>
+        HOST_HEADERS.map((headerName) => ({
+          source: '/:path((?!api/|_next/)[^.]+)',
+          has: hostMatch(host, headerName),
+          destination: 'https://stack360.co/:path',
+          permanent: false,
+        }))
+      ),
       // Hosts that serve a duplicate copy of the site go to the real domain: www, and AWS
       // Amplify's own address. Amplify's console redirect rules didn't survive redeploys, so the
       // redirects live here. Amplify passes the visitor's host as `host` or `x-forwarded-host`.

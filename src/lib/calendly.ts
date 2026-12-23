@@ -1,3 +1,4 @@
+import { landingPath } from '@/constants/subdomains';
 import { pushEvent } from '@/lib/analytics';
 import { leadContext } from '@/lib/lead-context';
 
@@ -68,7 +69,7 @@ export function calendlyBookingUrl(extra: Record<string, string> = {}): string {
   const tags = {
     utm_source: 'Website web form',
     utm_medium: 'stack360.co',
-    utm_content: window.location.pathname,
+    utm_content: landingPath(),
     ...extra,
   };
   const query = Object.entries(tags)

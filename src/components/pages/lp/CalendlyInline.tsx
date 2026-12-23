@@ -32,8 +32,19 @@ const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'w
  *
  * `otherWay` names the page's other way to get in touch, for when the calendar can't load: the
  * /lp pages have a form, /kit has WhatsApp.
+ *
+ * `autoStart` loads the calendar as soon as it appears, for pages that show it only after the
+ * visitor has sent a form. `prefill` fills in Calendly's name and email fields from that form.
  */
-export default function CalendlyInline({ otherWay = 'send the form' }: { otherWay?: string }) {
+export default function CalendlyInline({
+  otherWay = 'send the form',
+  autoStart = false,
+  prefill,
+}: {
+  otherWay?: string;
+  autoStart?: boolean;
+  prefill?: { name?: string; email?: string };
+}) {
   const boxRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<(() => void) | null>(null);
   const [state, setState] = useState<'waiting' | 'loading' | 'ready' | 'failed'>('waiting');
@@ -42,12 +53,17 @@ export default function CalendlyInline({ otherWay = 'send the form' }: { otherWa
   // One booking listener for the page: this is the only Calendly on it.
   useEffect(() => (CALENDLY_ENABLED ? listenForCalendlyBookings() : undefined), []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: autoStart and prefill are read once, when the calendar first appears; a later change must not reload the frame.
   useEffect(() => {
     const box = boxRef.current;
     if (!CALENDLY_ENABLED || !box) {
       return;
     }
-    const url = calendlyBookingUrl(INLINE_OPTIONS);
+    const url = calendlyBookingUrl({
+      ...INLINE_OPTIONS,
+      ...(prefill?.name ? { name: prefill.name } : {}),
+      ...(prefill?.email ? { email: prefill.email } : {}),
+    });
     setFallbackUrl(url);
 
     let cancelled = false;
@@ -122,6 +138,9 @@ export default function CalendlyInline({ otherWay = 'send the form' }: { otherWa
       { rootMargin: '400px 0px' }
     );
     observer.observe(box);
+    if (autoStart) {
+      start();
+    }
     return () => {
       cancelled = true;
       startRef.current = null;

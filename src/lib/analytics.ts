@@ -10,6 +10,7 @@
  * from "Cookie settings" in the footer.
  */
 
+import { LANDING_SUBDOMAINS } from '@/constants/subdomains';
 import { setMetaPixelConsent, trackMetaEvent } from '@/lib/meta-pixel';
 
 declare global {
@@ -71,7 +72,7 @@ const CONSENT_REGIONS = [
  * Runs inline in <head>: consent defaults first, then any stored choice, then the GTM loader, so
  * the container's first hit already carries the right consent state.
  *
- * On the ads landing pages (/lp/) Tag Manager and the tags it runs (Google tag, Clarity) were most
+ * On the ads landing pages (/lp/, and the niche subdomains that show them) Tag Manager and the tags it runs (Google tag, Clarity) were most
  * of the page's blocking time on a phone, so the container loads at whichever comes first:
  * - the visitor's first tap, scroll, key press or mouse move, just after that interaction's next
  *   paint, so it never slows the response to the first tap (INP);
@@ -102,7 +103,7 @@ try {
 w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
 j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
-if(w.location.pathname.indexOf('/lp/')!==0){load();return;}
+if(w.location.pathname.indexOf('/lp/')!==0&&${JSON.stringify(LANDING_SUBDOMAINS.map(({ host }) => host))}.indexOf(w.location.hostname)<0){load();return;}
 var ev=['pointerdown','pointermove','keydown','touchstart','wheel','scroll'];
 function go(e){if(e.type==='pointermove'&&e.pointerType!=='mouse')return;
 for(var k=0;k<ev.length;k++)w.removeEventListener(ev[k],go,true);

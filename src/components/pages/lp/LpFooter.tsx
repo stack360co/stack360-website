@@ -12,8 +12,11 @@ import {
 /**
  * The footer of the pages in the (lp) shell: the ads landing pages and /kit. The company details
  * UK law asks for, and the legal links, with no site navigation.
+ *
+ * `linkBase` makes the legal links absolute (e.g. https://stack360.co) for a page that is also
+ * served on a niche subdomain, so they open the main site directly.
  */
-export default function LpFooter() {
+export default function LpFooter({ linkBase = '' }: { linkBase?: string } = {}) {
   const year = new Date().getFullYear();
   return (
     <footer className="site-section relative z-10 border-t-2 border-primary bg-neutral-50">
@@ -35,10 +38,10 @@ export default function LpFooter() {
           aria-label="Legal"
           className="flex shrink-0 items-center justify-center gap-lg whitespace-nowrap text-sm text-neutral-600"
         >
-          <Link href="/privacy" className="transition-colors hover:text-primary">
+          <Link href={`${linkBase}/privacy`} className="transition-colors hover:text-primary">
             Privacy
           </Link>
-          <Link href="/terms" className="transition-colors hover:text-primary">
+          <Link href={`${linkBase}/terms`} className="transition-colors hover:text-primary">
             Terms
           </Link>
           <CookieSettingsButton className="cursor-pointer transition-colors hover:text-primary" />

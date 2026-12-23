@@ -1,3 +1,5 @@
+import { landingPath } from '@/constants/subdomains';
+
 /** The first signs that someone is using the page, as opposed to a page-speed test loading it. */
 const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'];
 
@@ -68,5 +70,5 @@ export function whenIdle(run: () => void, timeoutMs = 2000): () => void {
  * as Tag Manager (whenEngagedOrIdle); elsewhere, once the browser is idle after hydration.
  */
 export function afterPageLoad(run: () => void): () => void {
-  return window.location.pathname.startsWith('/lp/') ? whenEngagedOrIdle(run) : whenIdle(run);
+  return landingPath().startsWith('/lp/') ? whenEngagedOrIdle(run) : whenIdle(run);
 }

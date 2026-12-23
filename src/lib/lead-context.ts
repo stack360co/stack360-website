@@ -1,3 +1,4 @@
+import { landingPath } from '@/constants/subdomains';
 import { needsConsentBanner, readConsent } from '@/lib/analytics';
 
 export type AdConsent = 'granted' | 'denied' | 'not_required' | 'unknown';
@@ -135,7 +136,7 @@ export function rememberFirstVisit() {
     return;
   }
   sessionFirstVisit = {
-    firstPage: window.location.pathname,
+    firstPage: landingPath(),
     firstReferrer: referrerHost(),
     firstSeenAt: new Date().toISOString(),
     ...utmFromUrl(),
@@ -176,7 +177,7 @@ export function leadContext(): LeadContext {
   const consent = adConsent();
   const click = adAllowed(consent) ? (sessionAdClick ?? storedAdClick()) : null;
   return {
-    page: window.location.pathname,
+    page: landingPath(),
     referrer: referrerHost(),
     firstPage: first.firstPage,
     firstReferrer: first.firstReferrer,
