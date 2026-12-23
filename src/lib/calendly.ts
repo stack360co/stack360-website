@@ -15,7 +15,12 @@ const WIDGET_CSS = 'https://assets.calendly.com/assets/external/widget.css';
 
 type CalendlyApi = {
   initPopupWidget: (options: { url: string }) => void;
-  initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void;
+  initInlineWidget: (options: {
+    url: string;
+    parentElement: HTMLElement;
+    /** Fills in the booking form. Calendly's own option, so the details stay out of our links. */
+    prefill?: { name?: string; email?: string };
+  }) => void;
 };
 
 type CalendlyWindow = Window & { Calendly?: CalendlyApi };

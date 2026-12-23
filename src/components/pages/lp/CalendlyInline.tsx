@@ -59,11 +59,13 @@ export default function CalendlyInline({
     if (!CALENDLY_ENABLED || !box) {
       return;
     }
-    const url = calendlyBookingUrl({
-      ...INLINE_OPTIONS,
+    // The visitor's name and email go to Calendly through its prefill option, never into a link
+    // on the page, where analytics could record them.
+    const url = calendlyBookingUrl(INLINE_OPTIONS);
+    const prefillFields = {
       ...(prefill?.name ? { name: prefill.name } : {}),
       ...(prefill?.email ? { email: prefill.email } : {}),
-    });
+    };
     setFallbackUrl(url);
 
     let cancelled = false;
@@ -89,7 +91,11 @@ export default function CalendlyInline({
             return;
           }
           box.replaceChildren();
-          calendly.initInlineWidget({ url, parentElement: box });
+          calendly.initInlineWidget({
+            url,
+            parentElement: box,
+            ...(Object.keys(prefillFields).length ? { prefill: prefillFields } : {}),
+          });
           setState('ready');
         })
         .catch(() => {
@@ -203,8 +209,9 @@ export default function CalendlyInline({
             )}
           </div>
         ) : null}
-        {/* Calendly puts its iframe in here. React renders nothing inside it. */}
-        <div ref={boxRef} className="relative h-full w-full" />
+        {/* Calendly puts its iframe in here. React renders nothing inside it. Masked from session
+            recordings: with a prefill, Calendly's iframe address carries the name and email. */}
+        <div ref={boxRef} data-clarity-mask="true" className="relative h-full w-full" />
       </div>
       {fallbackUrl && state !== 'failed' ? (
         <p className="mt-sm text-center text-xs text-neutral-600">

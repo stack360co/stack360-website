@@ -1,12 +1,26 @@
 import type { NextConfig } from 'next';
 import { LANDING_SUBDOMAINS } from './src/constants/subdomains';
 
-/** Amplify passes the visitor's host as `host` or `x-forwarded-host`, so match either. */
+/**
+ * Hosts that serve this app. Amplify passes the visitor's host in `host` (checked on the live site,
+ * 23 Dec 2026). `x-forwarded-host` is matched as a fallback only when `host` is none of these: a
+ * visitor can send any `x-forwarded-host`, and trusting it on stack360.co would let one request
+ * make the CDN cache a redirect or a landing page under a main-site address.
+ */
+const OWN_HOSTS = [
+  'stack360.co',
+  'www.stack360.co',
+  'main.dh71mgyv937gh.amplifyapp.com',
+  ...LANDING_SUBDOMAINS.map(({ host }) => host),
+];
 const HOST_HEADERS = ['host', 'x-forwarded-host'] as const;
 const hostMatch = (host: string, headerName: (typeof HOST_HEADERS)[number]) =>
   headerName === 'host'
-    ? [{ type: 'host' as const, value: host }]
-    : [{ type: 'header' as const, key: headerName, value: host }];
+    ? { has: [{ type: 'host' as const, value: host }] }
+    : {
+        has: [{ type: 'header' as const, key: headerName, value: host }],
+        missing: OWN_HOSTS.map((value) => ({ type: 'host' as const, value })),
+      };
 
 const nextConfig: NextConfig = {
   // Existing configuration options
@@ -44,7 +58,7 @@ const nextConfig: NextConfig = {
       beforeFiles: LANDING_SUBDOMAINS.flatMap(({ host, path }) =>
         HOST_HEADERS.map((headerName) => ({
           source: '/',
-          has: hostMatch(host, headerName),
+          ...hostMatch(host, headerName),
           destination: path,
         }))
       ),
@@ -60,21 +74,18 @@ const nextConfig: NextConfig = {
       ...LANDING_SUBDOMAINS.flatMap(({ host }) =>
         HOST_HEADERS.map((headerName) => ({
           source: '/:path((?!api/|_next/)[^.]+)',
-          has: hostMatch(host, headerName),
+          ...hostMatch(host, headerName),
           destination: 'https://stack360.co/:path',
           permanent: false,
         }))
       ),
       // Hosts that serve a duplicate copy of the site go to the real domain: www, and AWS
       // Amplify's own address. Amplify's console redirect rules didn't survive redeploys, so the
-      // redirects live here. Amplify passes the visitor's host as `host` or `x-forwarded-host`.
+      // redirects live here. See OWN_HOSTS for how the host is read.
       ...['www.stack360.co', 'main.dh71mgyv937gh.amplifyapp.com'].flatMap((duplicateHost) =>
-        (['host', 'x-forwarded-host'] as const).map((headerName) => ({
+        HOST_HEADERS.map((headerName) => ({
           source: '/:path*',
-          has:
-            headerName === 'host'
-              ? [{ type: 'host' as const, value: duplicateHost }]
-              : [{ type: 'header' as const, key: headerName, value: duplicateHost }],
+          ...hostMatch(duplicateHost, headerName),
           destination: 'https://stack360.co/:path*',
           permanent: true,
         }))
