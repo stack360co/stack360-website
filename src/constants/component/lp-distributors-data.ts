@@ -179,6 +179,23 @@ export const DISTRIBUTOR_PROOF = [
 ] as const;
 
 /**
+ * A named client with a number, shown first in the reviews section (HQ, 23 Dec 2026: competitors'
+ * pages lead with named owners and their numbers; every quote here is anonymous). It stays null,
+ * and the page shows nothing, until the client has approved the exact wording and their name in
+ * writing.
+ */
+export const DISTRIBUTOR_RESULT: {
+  /** The number, e.g. "3 hours". */
+  figure: string;
+  /** What the number is, e.g. "of order entry gone every day". */
+  figureLabel: string;
+  quote: string;
+  name: string;
+  /** Job title and company, e.g. "Operations Manager, Example Supply Co." */
+  role: string;
+} | null = null;
+
+/**
  * Client reviews, word for word from the public review; shortened only with an ellipsis. Upwork
  * shows clients without their names, so these are credited by project, as Upwork shows them.
  * Naming a client next to a quote needs that client's OK. Checked on 23 Dec 2026 on the public
@@ -269,6 +286,12 @@ export const DISTRIBUTOR_FAQS = [
       "That's expected. Your scope lists your top 10–20 customers' layouts, and we test on 30–50 of your real orders. New layouts can be added later.",
   },
   {
+    id: 'fit',
+    question: 'How do we know it will work for us?',
+    answer:
+      "It works best when 10 or more POs a day arrive by email, most of them from customers who order again and again, and your team types them into QuickBooks or Fishbowl. Bring three recent POs to the review. We'll go through them with you and tell you which ones the first build would cover, or tell you it isn't a fit.",
+  },
+  {
     id: 'desktop',
     question: "We're on an old version of QuickBooks Desktop.",
     answer:
@@ -286,6 +309,13 @@ export const DISTRIBUTOR_FAQS = [
     answer: `Fixes for our own bugs are free for 30 days, and so is Monitoring. After that, Monitoring is ${formatUsd(DISTRIBUTOR_PRICES.monitoringPerMonth)} a month, monthly and optional: we watch the automation, fix what breaks and send you a monthly report. Extra workflows, such as price-list emails to customers, stock feeds or supplier POs, are ${formatUsd(DISTRIBUTOR_PRICES.extraWorkflow)} each.`,
   },
   {
+    // Draft, 23 Dec 2026: needs Waris's OK on what the client keeps (code, accounts, notes) before it goes live.
+    id: 'stop',
+    question: 'What if we stop working with you?',
+    answer:
+      'The automation stays yours. You get admin access to everything we set up and written notes on how it works, so your own developer could take it over. Monitoring is month to month, and you can cancel it whenever you like.',
+  },
+  {
     id: 'who',
     question: 'Who are you?',
     answer:
@@ -301,5 +331,7 @@ export const DISTRIBUTOR_FAQS = [
 
 export const DISTRIBUTOR_CLOSING = {
   title: "Bring three recent POs. We'll tell you in 20 minutes if this fits.",
+  /** Who it's for, beside the last button (same threshold as DISTRIBUTOR_FIT). */
+  fit: 'For distributors on QuickBooks or Fishbowl with 10 or more emailed orders a day.',
   cta: 'Book my free order-desk review',
 } as const;

@@ -14,6 +14,7 @@ import {
   DISTRIBUTOR_PRICES,
   DISTRIBUTOR_PROOF,
   DISTRIBUTOR_PROOF_INTRO,
+  DISTRIBUTOR_RESULT,
   DISTRIBUTOR_TESTIMONIALS,
   DISTRIBUTOR_TIMELINE,
   DISTRIBUTOR_TRUST,
@@ -59,6 +60,33 @@ function TrustRow({ className = '' }: { className?: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A named client and their number, first in the reviews section once a client approves it. */
+function NamedResult({
+  figure,
+  figureLabel,
+  quote,
+  name,
+  role,
+}: NonNullable<typeof DISTRIBUTOR_RESULT>) {
+  return (
+    <figure className="mt-xl grid grid-cols-1 gap-lg rounded-xl bg-neutral-950 p-lg text-neutral-50 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:items-center md:p-xl">
+      <div>
+        <p className="text-5xl font-black tracking-tight text-primary">{figure}</p>
+        <p className="mt-xs text-sm text-neutral-300">{figureLabel}</p>
+      </div>
+      <div>
+        <blockquote className="text-pretty text-base leading-relaxed md:text-lg">
+          “{quote}”
+        </blockquote>
+        <figcaption className="mt-md text-sm">
+          <span className="font-semibold">{name}</span>
+          <span className="text-neutral-400">, {role}</span>
+        </figcaption>
+      </div>
+    </figure>
   );
 }
 
@@ -330,6 +358,7 @@ export default function DistributorsPage() {
               Word for word from published reviews. Upwork doesn’t show client names, so those are
               listed by project.
             </p>
+            {DISTRIBUTOR_RESULT ? <NamedResult {...DISTRIBUTOR_RESULT} /> : null}
             <figure className="mt-xl rounded-xl border-l-4 border-primary bg-neutral-100 p-lg md:p-xl">
               <blockquote className="max-w-[60rem] text-pretty text-base leading-relaxed text-neutral-900 md:text-lg">
                 “{DISTRIBUTOR_TESTIMONIALS.featured.quote}”
@@ -440,9 +469,12 @@ export default function DistributorsPage() {
 
         <section className="site-section border-t border-neutral-200 bg-neutral-100 py-2xl">
           <div className="site-container flex flex-col items-start justify-between gap-lg md:flex-row md:items-center">
-            <h2 className="min-w-0 max-w-[42rem] flex-1 text-balance text-2xl font-bold tracking-tight text-neutral-900">
-              {DISTRIBUTOR_CLOSING.title}
-            </h2>
+            <div className="min-w-0 max-w-[42rem] flex-1">
+              <h2 className="text-balance text-2xl font-bold tracking-tight text-neutral-900">
+                {DISTRIBUTOR_CLOSING.title}
+              </h2>
+              <p className="mt-xs text-sm text-neutral-600">{DISTRIBUTOR_CLOSING.fit}</p>
+            </div>
             <a href="#start" className={`w-full shrink-0 md:w-auto ${primaryButton}`}>
               {DISTRIBUTOR_CLOSING.cta}
             </a>
