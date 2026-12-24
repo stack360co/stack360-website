@@ -11,8 +11,9 @@ import {
   DISTRIBUTOR_ORDER_LINES,
   DISTRIBUTOR_PRICE_NOTES,
   DISTRIBUTOR_PRICES,
+  DISTRIBUTOR_RATINGS,
   DISTRIBUTOR_RESULT,
-  DISTRIBUTOR_TRUST,
+  DISTRIBUTOR_TRACK_RECORD,
   formatUsd,
 } from '@/constants/component/lp-distributors-data';
 import { SITE_EMAIL, SITE_EMAIL_HREF, SITE_NAME, SITE_URL } from '@/constants/site';
@@ -29,44 +30,91 @@ const PRICE = formatUsd(DISTRIBUTOR_PRICES.firstAutomation);
 const COLUMN = 'mx-auto max-w-[42rem]';
 
 /**
- * Ratings and track record. In the hero they are plain text, so nobody leaves the page from the
- * first screen; under the client videos they link to the profiles, for anyone checking.
+ * Each platform's mark, set in type in the platform's own colours (no logo files): G2's is its red
+ * circle, Clutch's its navy one.
+ */
+const PLATFORM_MARK = {
+  Clutch: { text: 'C', className: 'bg-[#17313b] text-white' },
+  G2: { text: 'G2', className: 'bg-[#ff492c] text-white' },
+} as const;
+
+/**
+ * Ratings and track record, as badges. In the hero they are plain, so nobody leaves the page from
+ * the first screen; under the client videos they link to the profiles, for anyone checking. On
+ * phones the hero keeps the two ratings only, so they stay on the first screen under the button.
  */
 function TrustRow({
   dark = false,
   links = false,
+  ratingsOnlyOnPhones = false,
   className = '',
 }: {
   dark?: boolean;
   links?: boolean;
+  ratingsOnlyOnPhones?: boolean;
   className?: string;
 }) {
-  const text = dark ? 'text-neutral-300' : 'text-neutral-700';
+  const box = `flex h-full items-center gap-sm rounded-xl border py-xs pr-md text-left ${
+    dark ? 'border-neutral-700 bg-neutral-900' : 'border-neutral-200 bg-white'
+  }`;
+  const badge = `${box} pl-xs`;
+  const strong = dark ? 'text-neutral-50' : 'text-neutral-900';
+  const soft = dark ? 'text-neutral-400' : 'text-neutral-600';
   return (
     <ul
-      className={`flex flex-wrap gap-x-lg gap-y-xs ${className}`}
+      className={`flex flex-wrap items-stretch gap-xs sm:gap-sm ${className}`}
       aria-label="Ratings and track record"
     >
-      {DISTRIBUTOR_TRUST.map((item) => (
-        <li key={item.label} className={`flex items-center gap-xs text-sm ${text}`}>
-          <Star className="h-3.5 w-3.5 shrink-0 fill-primary text-primary" aria-hidden />
-          {links && item.href ? (
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`py-1 underline underline-offset-4 hover:text-neutral-50 ${text} ${
-                dark ? 'decoration-neutral-600' : 'decoration-neutral-300'
-              }`}
+      {DISTRIBUTOR_RATINGS.map(({ platform, score, href }) => {
+        const mark = PLATFORM_MARK[platform];
+        const inner = (
+          <>
+            <span
+              aria-hidden
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[0.8125rem] font-black tracking-tight ring-1 ring-white/20 ring-inset ${mark.className}`}
             >
-              {item.label}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            item.label
-          )}
-        </li>
-      ))}
+              {mark.text}
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="flex items-center gap-1">
+                <span className={`text-sm font-bold ${strong}`}>{score}</span>
+                <span className="flex" aria-hidden>
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <Star key={n} className="h-3 w-3 fill-primary text-primary" />
+                  ))}
+                </span>
+              </span>
+              <span className={`text-xs ${soft}`}>on {platform}</span>
+            </span>
+          </>
+        );
+        const label = `Rated ${score} out of 5 on ${platform}`;
+        return (
+          <li key={platform}>
+            {links ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label}: view the profile (opens in a new tab)`}
+                className={`${badge} transition-colors hover:border-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              >
+                {inner}
+              </a>
+            ) : (
+              <span role="img" aria-label={label} className={badge}>
+                {inner}
+              </span>
+            )}
+          </li>
+        );
+      })}
+      <li className={`${box} pl-md ${ratingsOnlyOnPhones ? 'max-sm:hidden' : ''}`}>
+        <span className="flex flex-col leading-tight">
+          <span className={`text-sm font-bold ${strong}`}>{DISTRIBUTOR_TRACK_RECORD.figure}</span>
+          <span className={`text-xs ${soft}`}>{DISTRIBUTOR_TRACK_RECORD.label}</span>
+        </span>
+      </li>
     </ul>
   );
 }
@@ -278,7 +326,7 @@ export default function DistributorsPage() {
               />
               {DISTRIBUTOR_HERO.guarantee}
             </p>
-            <TrustRow className="mt-lg justify-center" />
+            <TrustRow ratingsOnlyOnPhones className="mt-lg justify-center" />
           </div>
         </section>
 
@@ -383,7 +431,7 @@ export default function DistributorsPage() {
                 </li>
               ))}
             </ul>
-            <TrustRow dark links className="mt-2xl border-t border-neutral-800 pt-lg" />
+            <TrustRow dark links className="mt-2xl border-t border-neutral-800 pt-xl" />
           </div>
         </section>
 
