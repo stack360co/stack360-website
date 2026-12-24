@@ -39,8 +39,8 @@ export const DISTRIBUTOR_VIDEO = {
   phonePoster: '/video/distributors-vsl-phone-v3-cover.jpg',
 } as const;
 
-// US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
-// details UK law requires on a company website.
+// US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. Since 24 Dec the footer is only
+// "© Stack360 · sales@", Privacy, Terms and Cookie settings: no company registration line (Waris).
 /**
  * Ratings and track record, shown as badges: plain under the hero button, linked to the profiles
  * under the client videos. Scores exactly as each public profile shows them (the same figures as

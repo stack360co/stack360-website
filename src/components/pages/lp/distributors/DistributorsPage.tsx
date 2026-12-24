@@ -500,7 +500,7 @@ export default function DistributorsPage() {
         </section>
       </main>
 
-      <LpFooter linkBase={SITE_URL} />
+      <LpFooter linkBase={SITE_URL} registration={false} />
     </>
   );
 }
