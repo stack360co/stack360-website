@@ -20,7 +20,7 @@ export default function LpFooter({ linkBase = '' }: { linkBase?: string } = {}) 
   const year = new Date().getFullYear();
   return (
     <footer className="site-section relative z-10 border-t-2 border-primary bg-neutral-50">
-      <div className="site-container flex flex-col gap-md py-xl pb-24 sm:flex-row sm:items-end sm:justify-between sm:pb-xl">
+      <div className="site-container flex flex-col gap-md py-xl sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-xs text-center sm:text-left">
           <p className="text-sm text-neutral-600">
             © {year} {SITE_NAME} ·{' '}

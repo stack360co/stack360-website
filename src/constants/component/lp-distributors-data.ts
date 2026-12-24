@@ -20,51 +20,42 @@ export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}
 
 /**
  * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
- * Captions are burned into both cuts, so there is no separate captions track. The CDN caches files
- * in /public, so a new cut gets a new file name (-v4, phone -v3) instead of replacing this one.
- * The current cuts (24 Dec 2026) drop the Upwork rating from the proof scene, as on the page. Until
- * play, the frame's cover is the product demo (DISTRIBUTOR_DEMO), so these cuts have no poster.
+ * Since 24 Dec 2026 it is the page's only video at the top: its product scene is the real QuickBooks
+ * demo (recorded in our Intuit sandbox with made-up data, scripts and its own cuts in
+ * ~/stack360-crm/demos/po-to-quickbooks), timed to the voice. Until play the frame shows the video's
+ * title frame as a still cover: nothing plays on its own (Waris, 24 Dec 2026). Captions are burned
+ * into both cuts, so there is no separate captions track. The CDN caches files in /public, so a new
+ * cut gets a new file name (-v5, phone -v4).
  */
 export const DISTRIBUTOR_VIDEO = {
   /** The name GA4's video events carry. */
   title: 'distributors-vsl',
-  src: '/video/distributors-vsl-v3.mp4',
+  src: '/video/distributors-vsl-v4.mp4',
   /** The 4:5 cut for phones, with text sized to read in a phone-width player. */
-  phoneSrc: '/video/distributors-vsl-phone-v2.mp4',
-  length: '1:31',
-} as const;
-
-/**
- * The 30-second product demo, recorded on 24 Dec 2026 in our Intuit sandbox company with made-up
- * data: an emailed PO becomes a checked draft estimate in QuickBooks Online, with a voice-over in the
- * 90-second video's voice and the captions burned in. It is that video's cover (VslFrame). Source
- * files and the scripts that make it are in ~/stack360-crm/demos/po-to-quickbooks/video; its 4:5 cut
- * for Meta Feed ads is there too. A new cut gets a new file name (-v2), as the CDN caches /public.
- */
-export const DISTRIBUTOR_DEMO = {
-  /** The name GA4's video events carry. */
-  title: 'distributors-demo',
-  src: '/video/distributors-demo-qbo-v1.mp4',
-  /** The square cut for the phone frame, with a clear strip at the bottom for the play button. */
-  squareSrc: '/video/distributors-demo-qbo-square-v1.mp4',
-  poster: '/video/distributors-demo-qbo-v1-poster.jpg',
-  squarePoster: '/video/distributors-demo-qbo-square-v1-poster.jpg',
-  /** Seconds: the QuickBooks estimate has been shown and the end card is next. */
-  loopEnd: 25.6,
-  label: 'Demo with made-up data: an emailed PO becomes a draft estimate in QuickBooks Online',
+  phoneSrc: '/video/distributors-vsl-phone-v3.mp4',
+  length: '1:34',
+  /** The title frame (frame 0 of each cut): 16:9, and the top square of the phone cut. */
+  poster: '/video/distributors-vsl-v4-cover.jpg',
+  phonePoster: '/video/distributors-vsl-phone-v3-cover.jpg',
 } as const;
 
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
 // details UK law requires on a company website.
 /**
- * Ratings and track record: plain text under the hero button, links under the client videos.
+ * Ratings and track record, shown as badges: plain under the hero button, linked to the profiles
+ * under the client videos. Scores exactly as each public profile shows them (the same figures as
+ * stack360.co's TrustBadges); never show a badge or award the platform hasn't given us.
  * Upwork was taken off on 24 Dec 2026 (Waris): to a US owner it can read as "freelancer".
  */
-export const DISTRIBUTOR_TRUST: readonly { label: string; href?: string }[] = [
-  { label: '5.0 on Clutch', href: SITE_PROFILES.clutch },
-  { label: '5.0 on G2', href: SITE_PROFILES.g2 },
-  { label: '200+ projects since 2019' },
+export const DISTRIBUTOR_RATINGS: readonly {
+  platform: 'Clutch' | 'G2';
+  score: string;
+  href: string;
+}[] = [
+  { platform: 'Clutch', score: '5.0', href: SITE_PROFILES.clutch },
+  { platform: 'G2', score: '5.0', href: SITE_PROFILES.g2 },
 ];
+export const DISTRIBUTOR_TRACK_RECORD = { figure: '200+', label: 'projects since 2019' } as const;
 
 export const DISTRIBUTOR_HERO = {
   h1: 'Stop retyping customer POs.',
