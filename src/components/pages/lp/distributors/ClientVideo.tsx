@@ -152,7 +152,7 @@ export default function ClientVideo({
         <blockquote
           className={
             feature
-              ? 'text-pretty text-2xl font-semibold leading-snug tracking-tight text-neutral-50 md:text-3xl md:leading-[1.25]'
+              ? 'text-pretty text-xl font-semibold leading-snug tracking-tight text-neutral-50 md:text-2xl lg:text-3xl lg:leading-[1.25]'
               : 'text-pretty text-base leading-relaxed text-neutral-100'
           }
         >

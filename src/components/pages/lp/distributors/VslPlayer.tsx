@@ -84,7 +84,7 @@ export default function VslPlayer({ title, src, phoneSrc, length, cover }: Props
   // and narrower on short laptop screens, so the strip and its button stay on the first screen.
   const wideAspect = started
     ? 'md:aspect-video'
-    : 'md:mx-auto md:aspect-[3/2] md:max-w-[max(28rem,min(100%,calc((100svh_-_21rem)_*_1.5)))]';
+    : 'md:mx-auto md:aspect-[3/2] md:max-w-[max(28rem,min(100%,calc((100svh_-_24.5rem)_*_1.5)))]';
 
   return (
     <div

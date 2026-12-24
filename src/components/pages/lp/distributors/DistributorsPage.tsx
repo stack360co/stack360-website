@@ -20,11 +20,13 @@ import CalendlyInline from '../CalendlyInline';
 import LpFooter from '../LpFooter';
 import ClientVideo from './ClientVideo';
 import Stamp from './Stamp';
-import StickyBook from './StickyBook';
 import { primaryButton, sectionTitle } from './styles';
 import VslFrame from './VslFrame';
 
 const PRICE = formatUsd(DISTRIBUTOR_PRICES.firstAutomation);
+
+/** The column the offer, the questions and the closing share, so they start at one left edge. */
+const COLUMN = 'mx-auto max-w-[42rem]';
 
 /**
  * Ratings and track record. In the hero they are plain text, so nobody leaves the page from the
@@ -105,7 +107,7 @@ function SalesOrder() {
   return (
     <div
       data-order
-      className="relative mx-auto max-w-[42rem] overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md"
+      className="relative overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md"
     >
       <div className="flex items-center justify-between gap-md border-b border-neutral-200 px-md py-md sm:px-lg">
         <span className="flex items-center gap-sm">
@@ -249,7 +251,7 @@ export default function DistributorsPage() {
 
       <main id="main-content" className="lp-distributors relative z-10">
         {/* Hero: the ad's promise in one line, the video, one button. */}
-        <section className="site-section pt-md pb-2xl md:pt-2xl">
+        <section className="site-section pt-md pb-2xl md:pt-xl">
           <div className="site-container flex flex-col items-center text-center">
             <h1 className="max-w-4xl text-balance text-4xl font-black leading-[1.05] tracking-tight text-neutral-900 md:text-6xl">
               {DISTRIBUTOR_HERO.h1}
@@ -258,18 +260,18 @@ export default function DistributorsPage() {
               <span className="sm:hidden">{DISTRIBUTOR_HERO.subheadShort}</span>
               <span className="hidden sm:inline">{DISTRIBUTOR_HERO.subhead}</span>
             </p>
-            <div className="mt-md w-full max-w-4xl md:mt-xl">
+            <div className="mt-md w-full max-w-4xl md:mt-lg">
               <VslFrame />
             </div>
             <a
               id="hero-cta"
               href="#start"
-              className={`mt-md w-full sm:w-auto md:mt-xl ${primaryButton}`}
+              className={`mt-md w-full sm:w-auto md:mt-lg ${primaryButton}`}
             >
               {DISTRIBUTOR_HERO.cta}
               <ArrowRight size={16} aria-hidden />
             </a>
-            <p className="mt-md max-w-[30rem] text-balance text-sm font-semibold leading-relaxed text-neutral-800">
+            <p className="mt-sm max-w-[30rem] text-balance text-sm font-semibold leading-relaxed text-neutral-800 md:max-w-[50rem]">
               <ShieldCheck
                 className="mr-1.5 -mt-0.5 inline h-4 w-4 align-middle text-primary-dark"
                 aria-hidden
@@ -392,18 +394,20 @@ export default function DistributorsPage() {
           className="site-section py-2xl md:py-[5rem]"
         >
           <div className="site-container">
-            <div className="mx-auto max-w-[42rem] text-center">
+            <div className={COLUMN}>
               <h2 id="offer-heading" className={`${sectionTitle} text-neutral-900`}>
                 One automation. One fixed price.
               </h2>
-              <p className="mt-md text-sm text-neutral-700">{DISTRIBUTOR_PRICE_NOTES.anchor}</p>
+              <p className="mt-md text-pretty text-sm leading-relaxed text-neutral-700">
+                {DISTRIBUTOR_PRICE_NOTES.anchor}
+              </p>
+              <div className="mt-xl">
+                <SalesOrder />
+              </div>
+              <p className="mt-lg text-pretty text-sm leading-relaxed text-neutral-700">
+                {DISTRIBUTOR_PRICE_NOTES.next}
+              </p>
             </div>
-            <div className="mt-2xl">
-              <SalesOrder />
-            </div>
-            <p className="mx-auto mt-lg max-w-[34rem] text-center text-sm leading-relaxed text-neutral-700">
-              {DISTRIBUTOR_PRICE_NOTES.next}
-            </p>
           </div>
         </section>
 
@@ -411,11 +415,13 @@ export default function DistributorsPage() {
           aria-labelledby="faq-heading"
           className="site-section border-t border-neutral-200 py-2xl md:py-[5rem]"
         >
-          <div className="site-container max-w-3xl">
-            <h2 id="faq-heading" className={`${sectionTitle} mb-xl text-neutral-900`}>
-              Questions distributors ask first
-            </h2>
-            <FaqAccordion items={DISTRIBUTOR_FAQS} />
+          <div className="site-container">
+            <div className={COLUMN}>
+              <h2 id="faq-heading" className={`${sectionTitle} mb-xl text-neutral-900`}>
+                Questions distributors ask first
+              </h2>
+              <FaqAccordion items={DISTRIBUTOR_FAQS} />
+            </div>
           </div>
         </section>
 
@@ -424,30 +430,29 @@ export default function DistributorsPage() {
           aria-labelledby="closing-heading"
           className="site-section border-t border-neutral-200 bg-neutral-100 py-2xl md:py-[5rem]"
         >
-          <div className="site-container grid grid-cols-1 gap-xl md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-2xl">
-            <div className="max-w-[44rem]">
+          <div className="site-container">
+            <div className={COLUMN}>
               <h2 id="closing-heading" className={`${sectionTitle} text-neutral-900`}>
                 {DISTRIBUTOR_CLOSING.title}
               </h2>
-              <p className="mt-md text-base leading-relaxed text-neutral-700">
+              <p className="mt-md text-pretty text-base leading-relaxed text-neutral-700">
                 {DISTRIBUTOR_CLOSING.fit}
               </p>
-            </div>
-            <div className="flex flex-col gap-sm md:items-end">
-              <a href="#start" className={`w-full md:w-auto ${primaryButton}`}>
-                {DISTRIBUTOR_HERO.cta}
-                <ArrowRight size={16} aria-hidden />
-              </a>
-              <p className="text-center text-sm font-semibold text-neutral-800 md:text-right">
-                {PRICE}, fixed. {DISTRIBUTOR_GUARANTEE.title}.
-              </p>
+              <div className="mt-xl flex flex-col gap-sm sm:items-start">
+                <a href="#start" className={`w-full sm:w-auto ${primaryButton}`}>
+                  {DISTRIBUTOR_HERO.cta}
+                  <ArrowRight size={16} aria-hidden />
+                </a>
+                <p className="text-center text-sm font-semibold text-neutral-800 sm:text-left">
+                  {PRICE}, fixed. {DISTRIBUTOR_GUARANTEE.title}.
+                </p>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <LpFooter linkBase={SITE_URL} />
-      <StickyBook label={DISTRIBUTOR_HERO.cta} note={`${DISTRIBUTOR_GUARANTEE.title}.`} />
     </>
   );
 }
