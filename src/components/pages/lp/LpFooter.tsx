@@ -36,7 +36,7 @@ export default function LpFooter({ linkBase = '' }: { linkBase?: string } = {}) 
         </div>
         <nav
           aria-label="Legal"
-          className="flex shrink-0 items-center justify-center gap-lg whitespace-nowrap text-sm text-neutral-600"
+          className="flex shrink-0 flex-wrap items-center justify-center gap-x-lg gap-y-xs whitespace-nowrap text-sm text-neutral-600"
         >
           <Link href={`${linkBase}/privacy`} className="transition-colors hover:text-primary">
             Privacy

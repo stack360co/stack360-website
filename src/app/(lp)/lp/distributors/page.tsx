@@ -10,7 +10,7 @@ import { pageMeta } from '@/constants/seo';
 const base = pageMeta({
   absoluteTitle: 'Stop retyping customer POs | Stack360',
   description:
-    'Emailed purchase orders become checked draft sales orders in QuickBooks or Fishbowl. Live in 14 days, or your deposit back. Free 20-minute review.',
+    'Emailed purchase orders become checked draft orders in QuickBooks or Fishbowl. Live in 14 days, or you pay nothing. Free 20-minute review.',
   path: '/lp/distributors',
 });
 
