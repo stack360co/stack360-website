@@ -19,24 +19,24 @@ export const DISTRIBUTOR_PRICES = {
 export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 
 /**
- * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
- * Since 24 Dec 2026 it is the page's only video at the top: its product scene is the real QuickBooks
- * demo (recorded in our Intuit sandbox with made-up data, scripts and its own cuts in
- * ~/stack360-crm/demos/po-to-quickbooks), timed to the voice. Until play the frame shows the video's
- * title frame as a still cover: nothing plays on its own (Waris, 24 Dec 2026). Captions are burned
- * into both cuts, so there is no separate captions track. The CDN caches files in /public, so a new
- * cut gets a new file name (-v5, phone -v4).
+ * The 93-second video, remade from scratch on 24 Dec 2026 (source files in
+ * ~/stack360-crm/youtube/brag/distributors-v2): new script and voice, new scenes, and a new order desk
+ * demo app (~/stack360-crm/demos/po-to-quickbooks, made-up data) recorded to the voice at full
+ * resolution, with the real QuickBooks Online sandbox estimate it creates. It is the page's only video
+ * at the top. Until play the frame shows the video's title frame as a still cover: nothing plays on its
+ * own (Waris, 24 Dec 2026). Captions are burned into both cuts, so there is no separate captions track.
+ * The CDN caches files in /public, so a new cut gets a new file name (next: -v6, phone -v5).
  */
 export const DISTRIBUTOR_VIDEO = {
   /** The name GA4's video events carry. */
   title: 'distributors-vsl',
-  src: '/video/distributors-vsl-v4.mp4',
+  src: '/video/distributors-vsl-v5.mp4',
   /** The 4:5 cut for phones, with text sized to read in a phone-width player. */
-  phoneSrc: '/video/distributors-vsl-phone-v3.mp4',
-  length: '1:34',
+  phoneSrc: '/video/distributors-vsl-phone-v4.mp4',
+  length: '1:33',
   /** The title frame (frame 0 of each cut): 16:9, and the top square of the phone cut. */
-  poster: '/video/distributors-vsl-v4-cover.jpg',
-  phonePoster: '/video/distributors-vsl-phone-v3-cover.jpg',
+  poster: '/video/distributors-vsl-v5-cover.jpg',
+  phonePoster: '/video/distributors-vsl-phone-v4-cover.jpg',
 } as const;
 
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. Since 24 Dec the footer is only
