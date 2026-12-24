@@ -289,7 +289,7 @@ export default function DistributorsPage() {
           </span>
           <a
             href="#start"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm bg-primary px-md text-xs font-bold uppercase tracking-wider text-neutral-950 shadow-sm transition-colors hover:bg-primary-dark hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm bg-primary px-md text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-primary-dark hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
           >
             <span className="sm:hidden">Free review</span>
             <span className="hidden sm:inline">Book a free review</span>
@@ -500,7 +500,7 @@ export default function DistributorsPage() {
         </section>
       </main>
 
-      <LpFooter linkBase={SITE_URL} />
+      <LpFooter linkBase={SITE_URL} registration={false} />
     </>
   );
 }

@@ -15,8 +15,17 @@ import {
  *
  * `linkBase` makes the legal links absolute (e.g. https://stack360.co) for a page that is also
  * served on a niche subdomain, so they open the main site directly.
+ *
+ * `registration={false}` leaves out the UK company's registration line, for the US campaigns: their
+ * footer is only the copyright, the email and the legal links (Waris, 24 Dec 2026).
  */
-export default function LpFooter({ linkBase = '' }: { linkBase?: string } = {}) {
+export default function LpFooter({
+  linkBase = '',
+  registration = true,
+}: {
+  linkBase?: string;
+  registration?: boolean;
+} = {}) {
   const year = new Date().getFullYear();
   return (
     <footer className="site-section relative z-10 border-t-2 border-primary bg-neutral-50">
@@ -28,11 +37,13 @@ export default function LpFooter({ linkBase = '' }: { linkBase?: string } = {}) 
               {SITE_EMAIL}
             </a>
           </p>
-          {/* UK law asks a company's website to show these details. */}
-          <p className="text-xs text-neutral-600">
-            {UK_COMPANY_NAME} is registered in England and Wales, company number {UK_COMPANY_NUMBER}
-            . Registered office: {UK_OFFICE_ADDRESS}.
-          </p>
+          {/* UK law asks the UK company's website to show these details. */}
+          {registration && (
+            <p className="text-xs text-neutral-600">
+              {UK_COMPANY_NAME} is registered in England and Wales, company number{' '}
+              {UK_COMPANY_NUMBER}. Registered office: {UK_OFFICE_ADDRESS}.
+            </p>
+          )}
         </div>
         <nav
           aria-label="Legal"

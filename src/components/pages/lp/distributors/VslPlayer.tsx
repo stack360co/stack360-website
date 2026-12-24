@@ -181,7 +181,7 @@ export default function VslPlayer({ title, src, phoneSrc, length, poster, phoneP
           >
             <span className="relative mb-[4%] flex items-center gap-3 rounded-full bg-neutral-950/90 py-1.5 pr-5 pl-1.5 text-sm font-semibold text-neutral-50 shadow-lg ring-primary ring-offset-2 ring-offset-neutral-950 transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:ring-4 md:mb-[calc(5.2%-1.75rem)] md:py-1.5 md:pl-1.5 md:text-base">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary md:h-11 md:w-11">
-                <Play className="h-5 w-5 fill-neutral-950 text-neutral-950" aria-hidden />
+                <Play className="h-5 w-5 fill-white text-white" aria-hidden />
               </span>
               Watch how it works · {length}
             </span>
