@@ -131,14 +131,14 @@ export default function ClientVideo({
             {feature ? (
               <span className="relative mb-md flex items-center gap-2 rounded-full bg-neutral-950/90 py-1.5 pr-4 pl-1.5 text-sm font-semibold text-neutral-50 shadow-lg ring-primary ring-offset-2 ring-offset-neutral-950 transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:ring-4">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary">
-                  <Play className="h-4 w-4 fill-neutral-950 text-neutral-950" aria-hidden />
+                  <Play className="h-4 w-4 fill-white text-white" aria-hidden />
                 </span>
                 Watch {name} · {length}
               </span>
             ) : (
               <>
                 <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-lg ring-primary ring-offset-2 ring-offset-neutral-950 transition-transform duration-200 ease-out group-hover:scale-110 group-focus-visible:ring-4">
-                  <Play className="h-4 w-4 fill-neutral-950 text-neutral-950" aria-hidden />
+                  <Play className="h-4 w-4 fill-white text-white" aria-hidden />
                 </span>
                 <span className="absolute right-1.5 bottom-1.5 rounded-sm bg-neutral-950/85 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-neutral-50">
                   {length}
