@@ -34,6 +34,26 @@ export const DISTRIBUTOR_VIDEO = {
   length: '1:31',
 } as const;
 
+/**
+ * The 30-second product demo, recorded on 24 Dec 2026 in our Intuit sandbox company with made-up
+ * data: an emailed PO becomes a checked draft estimate in QuickBooks Online, with a voice-over in the
+ * 90-second video's voice and the captions burned in. It is that video's cover (VslFrame). Source
+ * files and the scripts that make it are in ~/stack360-crm/demos/po-to-quickbooks/video; its 4:5 cut
+ * for Meta Feed ads is there too. A new cut gets a new file name (-v2), as the CDN caches /public.
+ */
+export const DISTRIBUTOR_DEMO = {
+  /** The name GA4's video events carry. */
+  title: 'distributors-demo',
+  src: '/video/distributors-demo-qbo-v1.mp4',
+  /** The square cut for the phone frame, with a clear strip at the bottom for the play button. */
+  squareSrc: '/video/distributors-demo-qbo-square-v1.mp4',
+  poster: '/video/distributors-demo-qbo-v1-poster.jpg',
+  squarePoster: '/video/distributors-demo-qbo-square-v1-poster.jpg',
+  /** Seconds: the QuickBooks estimate has been shown and the end card is next. */
+  loopEnd: 25.6,
+  label: 'Demo with made-up data: an emailed PO becomes a draft estimate in QuickBooks Online',
+} as const;
+
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
 // details UK law requires on a company website.
 /**
