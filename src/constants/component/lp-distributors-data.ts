@@ -21,16 +21,16 @@ export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}
 /**
  * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
  * Captions are burned into both cuts, so there is no separate captions track. The CDN caches files
- * in /public, so a new cut gets a new file name (-v3) instead of replacing this one. Since 24 Dec
- * 2026 the frame's cover is drawn in HTML (VslFrame.tsx); the poster JPGs in /public/video are no
- * longer shown.
+ * in /public, so a new cut gets a new file name (-v4, phone -v3) instead of replacing this one.
+ * The current cuts (24 Dec 2026) drop the Upwork rating from the proof scene, as on the page. Until
+ * play, the frame's cover is the product demo (DISTRIBUTOR_DEMO), so these cuts have no poster.
  */
 export const DISTRIBUTOR_VIDEO = {
   /** The name GA4's video events carry. */
   title: 'distributors-vsl',
-  src: '/video/distributors-vsl-v2.mp4',
+  src: '/video/distributors-vsl-v3.mp4',
   /** The 4:5 cut for phones, with text sized to read in a phone-width player. */
-  phoneSrc: '/video/distributors-vsl-phone-v1.mp4',
+  phoneSrc: '/video/distributors-vsl-phone-v2.mp4',
   length: '1:31',
 } as const;
 
