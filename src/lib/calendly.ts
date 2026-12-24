@@ -84,17 +84,38 @@ export function calendlyBookingUrl(extra: Record<string, string> = {}): string {
 }
 
 /**
- * Listens for a completed Calendly booking on this page. It is sent to GA4 as a lead, and to
- * Mattermost, sales@ and GoHighLevel with how the visitor found us (the server looks the invitee up
- * in Calendly). Returns the function that stops listening. Use one listener per page, or a booking
- * is counted twice.
+ * The steps before a booking, so the calendar's drop-off can be read in GA4: the calendar showed
+ * its times, then the visitor picked one (Calendly's next screen asks for their details). Each is
+ * sent once per page view.
+ */
+const CALENDAR_STEPS: Record<string, string> = {
+  'calendly.event_type_viewed': 'calendar_view',
+  'calendly.date_and_time_selected': 'calendar_time_selected',
+};
+
+/**
+ * Listens to the Calendly calendar on this page. The steps before a booking go to GA4 (and a
+ * picked time to the Meta pixel, see lib/analytics). A completed booking is sent to GA4 as a lead,
+ * and to Mattermost, sales@ and GoHighLevel with how the visitor found us (the server looks the
+ * invitee up in Calendly). Returns the function that stops listening. Use one listener per page,
+ * or a booking is counted twice.
  */
 export function listenForCalendlyBookings(): () => void {
+  const sentSteps = new Set<string>();
   const onMessage = (event: MessageEvent) => {
-    if (
-      event.origin !== 'https://calendly.com' ||
-      event.data?.event !== 'calendly.event_scheduled'
-    ) {
+    if (event.origin !== 'https://calendly.com') {
+      return;
+    }
+    const name = event.data?.event;
+    const step = typeof name === 'string' ? CALENDAR_STEPS[name] : undefined;
+    if (step) {
+      if (!sentSteps.has(step)) {
+        sentSteps.add(step);
+        pushEvent(step);
+      }
+      return;
+    }
+    if (name !== 'calendly.event_scheduled') {
       return;
     }
     pushEvent('generate_lead', { form_name: 'calendly' });
