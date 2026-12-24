@@ -11,7 +11,7 @@
  */
 
 import { LANDING_SUBDOMAINS } from '@/constants/subdomains';
-import { setMetaPixelConsent, trackMetaEvent } from '@/lib/meta-pixel';
+import { setMetaPixelConsent, trackMetaCustomEvent, trackMetaEvent } from '@/lib/meta-pixel';
 
 declare global {
   interface Window {
@@ -188,17 +188,33 @@ function readConsentRegion(): boolean {
 
 /**
  * Pushes an event for GTM; the container decides what, if anything, it becomes. The lead events
- * also go to the Meta pixel as its standard events, when ad cookies are allowed.
+ * also go to the Meta pixel as its standard events, and a picked calendar time as a custom event,
+ * when ad cookies are allowed.
  */
 export function pushEvent(event: string, params: Record<string, string> = {}) {
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({ event, ...params });
   const metaEvent = metaEventFor(event, params);
-  if (metaEvent && adCookiesAllowed()) {
+  const metaCustomEvent = META_CUSTOM_EVENTS[event];
+  if ((metaEvent || metaCustomEvent) && adCookiesAllowed()) {
     setMetaPixelConsent(true);
-    trackMetaEvent(metaEvent, { content_name: params.form_name ?? event });
+    if (metaEvent) {
+      trackMetaEvent(metaEvent, { content_name: params.form_name ?? event });
+    }
+    if (metaCustomEvent) {
+      trackMetaCustomEvent(metaCustomEvent);
+    }
   }
 }
+
+/**
+ * Picking a time in the calendar, one step before booking. Meta has no standard event for it, so
+ * it's a custom event: a custom conversion built on it in Events Manager gives the ads more signal
+ * than bookings alone (the calendar has 6 slots a week). HQ, 24 Dec 2026.
+ */
+const META_CUSTOM_EVENTS: Record<string, string> = {
+  calendar_time_selected: 'CalendarTimeSelected',
+};
 
 /** A booked call is Schedule, any form or kit request is Lead, a WhatsApp tap is Contact. */
 function metaEventFor(event: string, params: Record<string, string>): string | null {

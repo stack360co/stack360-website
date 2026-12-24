@@ -4,8 +4,9 @@
  * It follows the same rule as Google's ad signals (lib/analytics): in the EEA, the UK and
  * Switzerland it loads only after "Accept all"; elsewhere it loads unless the visitor turned
  * advertising off in Cookie settings. lib/analytics decides that and calls in here. The pixel
- * records page views (it follows client-side navigation itself) and the site's lead events, so
- * Meta can measure the ads and build audiences of visitors. Nothing here sends names or emails.
+ * records page views (it follows client-side navigation itself), the site's lead events and a
+ * picked calendar time, so Meta can measure the ads and build audiences of visitors. Nothing here
+ * sends names or emails.
  */
 
 type Fbq = {
@@ -69,5 +70,12 @@ export function setMetaPixelConsent(granted: boolean) {
 export function trackMetaEvent(event: string, params: Record<string, string>) {
   if (loaded) {
     window.fbq?.('track', event, params);
+  }
+}
+
+/** Sends a custom (non-standard) event, under the same rule. */
+export function trackMetaCustomEvent(event: string) {
+  if (loaded) {
+    window.fbq?.('trackCustom', event);
   }
 }

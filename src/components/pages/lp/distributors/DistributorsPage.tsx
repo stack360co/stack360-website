@@ -205,18 +205,19 @@ export default function DistributorsPage() {
 
       <main id="main-content" className="relative z-10">
         {/* Hero: the ad's promise in one line, then the video, then one button. */}
-        <section className="site-section pt-xl pb-2xl md:pt-2xl">
+        <section className="site-section pt-lg pb-2xl md:pt-2xl">
           <div className="site-container flex flex-col items-center text-center">
             <h1 className="max-w-4xl text-balance text-4xl font-black leading-[1.05] tracking-tight text-neutral-900 md:text-6xl">
               {DISTRIBUTOR_HERO.h1}
             </h1>
             <p className="mt-md max-w-[42rem] text-pretty text-base leading-relaxed text-neutral-700 md:text-lg">
-              {DISTRIBUTOR_HERO.subhead}
+              <span className="sm:hidden">{DISTRIBUTOR_HERO.subheadShort}</span>
+              <span className="hidden sm:inline">{DISTRIBUTOR_HERO.subhead}</span>
             </p>
-            <div className="mt-xl w-full max-w-4xl text-left">
+            <div className="mt-lg w-full max-w-4xl text-left md:mt-xl">
               <VslFrame />
             </div>
-            <a href="#start" className={`mt-xl w-full sm:w-auto ${primaryButton}`}>
+            <a href="#start" className={`mt-lg w-full sm:w-auto md:mt-xl ${primaryButton}`}>
               {DISTRIBUTOR_HERO.cta}
               <ArrowRight size={16} aria-hidden />
             </a>
@@ -228,21 +229,31 @@ export default function DistributorsPage() {
           </div>
         </section>
 
-        {/* #start: the calendar. Every "book" link on the page lands here. */}
+        {/*
+          #start: the calendar. Every "book" link on the page lands here. On phones the calendar comes
+          straight after the heading, so a tap on "Book" lands on the times, not on text; on wide
+          screens the details sit to its left.
+        */}
         <section
           id="start"
           aria-labelledby="start-heading"
-          className="site-section scroll-mt-20 border-y border-neutral-200 bg-neutral-100 py-2xl"
+          className="site-section scroll-mt-16 border-y border-neutral-200 bg-neutral-100 pt-lg pb-xl sm:scroll-mt-20 sm:py-2xl"
         >
-          <div className="site-container grid grid-cols-1 gap-xl lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-2xl">
-            <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="site-container grid grid-cols-1 gap-lg lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:gap-x-2xl">
+            <div className="lg:col-start-1 lg:row-start-1">
               <h2 id="start-heading" className={`${sectionTitle} text-neutral-900`}>
                 Pick a time. Bring three recent POs.
               </h2>
               <p className="mt-sm text-pretty text-base leading-relaxed text-neutral-700">
                 A free 20-minute video call about your order desk.
               </p>
-              <ul className="mt-lg space-y-md">
+            </div>
+            {/* Calendly needs at least 320px, so on phones the calendar runs edge to edge. */}
+            <div className="-mx-lg overflow-hidden border-y border-neutral-200 bg-white sm:mx-0 sm:rounded-xl sm:border sm:shadow-sm lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <CalendlyInline otherWay="" />
+            </div>
+            <div className="lg:col-start-1 lg:row-start-2">
+              <ul className="space-y-md">
                 {DISTRIBUTOR_CALL_STEPS.map((step) => (
                   <li key={step} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
@@ -259,10 +270,6 @@ export default function DistributorsPage() {
                   Email {SITE_EMAIL}
                 </a>
               </p>
-            </div>
-            {/* Calendly needs at least 320px, so on phones the calendar runs edge to edge. */}
-            <div className="-mx-lg overflow-hidden border-y border-neutral-200 bg-white sm:mx-0 sm:rounded-xl sm:border sm:shadow-sm">
-              <CalendlyInline otherWay="" />
             </div>
           </div>
         </section>

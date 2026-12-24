@@ -48,6 +48,9 @@ export const DISTRIBUTOR_HERO = {
   h1: 'Stop retyping customer POs.',
   subhead:
     'For distributors on QuickBooks or Fishbowl: every PO your customers email becomes a checked draft sales order. Your team approves it instead of typing it.',
+  /** The subhead on phones, shorter so the button stays on the first screen (HQ, 24 Dec 2026). */
+  subheadShort:
+    'Every PO your customers email becomes a checked draft sales order in QuickBooks or Fishbowl.',
   guarantee: "Live in 14 days. If it isn't working by day 21, your deposit comes back.",
   cta: 'Book my free order-desk review',
   ctaNote:
