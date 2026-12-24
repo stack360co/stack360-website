@@ -30,14 +30,14 @@ const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'w
  * press "Show available times". Until then the page stays light on a phone.
  * Calendly keeps its own cookie notice inside the calendar, which covers its cookies.
  *
- * `otherWay` names the page's other way to get in touch, for when the calendar can't load: the
- * /lp pages have a form, /kit has WhatsApp. Pass an empty string when there is none.
+ * `otherWay` names the page's other way to get in touch, for when the calendar can't load (e.g.
+ * "send the form"). Without one, the fallback is our email address.
  *
  * `autoStart` loads the calendar as soon as it appears, for pages that show it only after the
  * visitor has sent a form. `prefill` fills in Calendly's name and email fields from that form.
  */
 export default function CalendlyInline({
-  otherWay = 'send the form',
+  otherWay = '',
   autoStart = false,
   prefill,
 }: {
@@ -70,6 +70,17 @@ export default function CalendlyInline({
 
     let cancelled = false;
     let started = false;
+    let readyTimer: number | undefined;
+    const onCalendarShown = (event: MessageEvent) => {
+      if (
+        event.origin === 'https://calendly.com' &&
+        event.data?.event === 'calendly.event_type_viewed'
+      ) {
+        window.clearTimeout(readyTimer);
+        window.removeEventListener('message', onCalendarShown);
+        setState('ready');
+      }
+    };
     let engaged = false;
     let near = false;
     const stopListening = () => {
@@ -96,7 +107,10 @@ export default function CalendlyInline({
             parentElement: box,
             ...(Object.keys(prefillFields).length ? { prefill: prefillFields } : {}),
           });
-          setState('ready');
+          // The frame is blank white until Calendly draws its times, so the placeholder stays on top
+          // until Calendly says the calendar is showing (or 10 seconds pass).
+          window.addEventListener('message', onCalendarShown);
+          readyTimer = window.setTimeout(() => setState('ready'), 10_000);
         })
         .catch(() => {
           if (!cancelled) {
@@ -150,6 +164,8 @@ export default function CalendlyInline({
     return () => {
       cancelled = true;
       startRef.current = null;
+      window.clearTimeout(readyTimer);
+      window.removeEventListener('message', onCalendarShown);
       observer.disconnect();
       stopListening();
     };
@@ -159,9 +175,9 @@ export default function CalendlyInline({
     return (
       <div className="rounded-md border border-neutral-200 bg-neutral-50 p-lg text-sm text-neutral-700">
         Online booking isn’t available right now. Email{' '}
-        <a href={SITE_EMAIL_HREF} className="font-semibold text-primary">
+        <a href={SITE_EMAIL_HREF} className="font-semibold text-neutral-900 underline">
           {SITE_EMAIL}
-        </a>{' '}
+        </a>
         {otherWay ? ` or ${otherWay}` : ''}, and we’ll set up a time.
       </div>
     );
@@ -171,61 +187,111 @@ export default function CalendlyInline({
     <div>
       <div className={`relative ${HEIGHT_CLASS} overflow-hidden rounded-md bg-white`}>
         {state !== 'ready' ? (
-          <div
-            aria-hidden={state === 'loading'}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-md p-lg text-center"
-          >
-            <CalendarClock className="h-8 w-8 text-primary/60" aria-hidden />
-            {state === 'waiting' ? (
-              <>
-                <p className="max-w-[20rem] text-sm text-neutral-700">
-                  Pick a time for your free 20-minute call.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => startRef.current?.()}
-                  className="inline-flex min-h-11 items-center justify-center gap-xs rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  Show available times
-                </button>
-              </>
-            ) : state === 'failed' ? (
-              <p className="max-w-[20rem] text-sm text-neutral-700">
-                The calendar didn’t load here.{' '}
-                {fallbackUrl ? (
-                  <a
-                    href={fallbackUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-primary underline"
+          <div className="absolute inset-0 z-10 bg-white">
+            <CalendarSketch pulse={state === 'loading'} />
+            <div className="absolute inset-x-lg top-[8.5rem] mx-auto flex max-w-[20rem] flex-col items-center gap-md rounded-lg border border-neutral-200 bg-white p-lg text-center shadow-md">
+              <CalendarClock className="h-7 w-7 text-primary-dark" aria-hidden />
+              {state === 'waiting' ? (
+                <>
+                  <p className="text-sm text-neutral-700">
+                    Pick a time for your free 20-minute call.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => startRef.current?.()}
+                    className="inline-flex min-h-11 items-center justify-center gap-xs rounded-sm bg-primary px-lg py-sm text-sm font-bold text-neutral-950 shadow-md transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
                   >
-                    Open it in a new tab
-                  </a>
-                ) : null}{' '}
-                or {otherWay} instead.
-              </p>
-            ) : (
-              <p className="text-sm text-neutral-600">Loading available times…</p>
-            )}
+                    Show available times
+                  </button>
+                </>
+              ) : state === 'failed' ? (
+                <p className="text-sm text-neutral-700">
+                  The calendar didn’t load here.{' '}
+                  {fallbackUrl ? (
+                    <>
+                      <a
+                        href={fallbackUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-neutral-900 underline"
+                      >
+                        Open it in a new tab
+                      </a>{' '}
+                      or{' '}
+                    </>
+                  ) : null}
+                  {otherWay || (
+                    <>
+                      email{' '}
+                      <a
+                        href={SITE_EMAIL_HREF}
+                        className="font-semibold text-neutral-900 underline"
+                      >
+                        {SITE_EMAIL}
+                      </a>
+                    </>
+                  )}
+                  .
+                </p>
+              ) : (
+                <p className="text-sm text-neutral-600">Loading available times…</p>
+              )}
+            </div>
           </div>
         ) : null}
         {/* Calendly puts its iframe in here. React renders nothing inside it. Masked from session
             recordings: with a prefill, Calendly's iframe address carries the name and email. */}
         <div ref={boxRef} data-clarity-mask="true" className="relative h-full w-full" />
       </div>
-      {fallbackUrl && state !== 'failed' ? (
-        <p className="mt-sm text-center text-xs text-neutral-600">
+      <p className="sr-only" aria-live="polite">
+        {state === 'ready' ? 'The calendar has loaded.' : ''}
+      </p>
+      {fallbackUrl && (state === 'loading' || state === 'ready') ? (
+        <p className="mt-sm pb-sm text-center text-xs text-neutral-600">
           Calendar not working?{' '}
           <a
             href={fallbackUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-neutral-700 underline hover:text-primary"
+            className="font-medium text-neutral-700 underline hover:text-neutral-950"
           >
             Open it in a new tab
           </a>
         </p>
       ) : null}
+    </div>
+  );
+}
+
+const SKETCH_HEAD = Array.from({ length: 7 }, (_, i) => `head-${i}`);
+const SKETCH_DAYS = Array.from({ length: 35 }, (_, i) => `day-${i}`);
+
+/**
+ * The calendar's outline (a month of days), drawn while it waits and loads, so the box reads as a
+ * calendar instead of an empty space. It shows no times: Calendly's own frame does that.
+ */
+function CalendarSketch({ pulse }: { pulse: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className={`mx-auto max-w-[24rem] px-lg pt-xl ${pulse ? 'animate-pulse motion-reduce:animate-none' : ''}`}
+    >
+      <div className="mx-auto h-4 w-40 rounded-sm bg-neutral-200" />
+      <div className="mt-lg grid grid-cols-7 gap-sm">
+        {SKETCH_HEAD.map((id) => (
+          <div key={id} className="mx-auto h-2.5 w-5 rounded-sm bg-neutral-200" />
+        ))}
+        {SKETCH_DAYS.map((id) => (
+          <div
+            key={id}
+            className="mx-auto aspect-square w-full max-w-10 rounded-full bg-neutral-100"
+          />
+        ))}
+      </div>
+      <div className="mt-xl space-y-sm">
+        <div className="h-11 rounded-sm bg-neutral-100" />
+        <div className="h-11 rounded-sm bg-neutral-100" />
+      </div>
     </div>
   );
 }

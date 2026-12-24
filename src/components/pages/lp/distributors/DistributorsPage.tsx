@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ShieldCheck, Star } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ShieldCheck, Star } from 'lucide-react';
 import Image from 'next/image';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
@@ -19,13 +19,26 @@ import { SITE_EMAIL, SITE_EMAIL_HREF, SITE_NAME, SITE_URL } from '@/constants/si
 import CalendlyInline from '../CalendlyInline';
 import LpFooter from '../LpFooter';
 import ClientVideo from './ClientVideo';
+import Stamp from './Stamp';
+import StickyBook from './StickyBook';
+import { primaryButton, sectionTitle } from './styles';
 import VslFrame from './VslFrame';
 
-const sectionTitle = 'text-balance text-3xl font-bold tracking-tight md:text-4xl';
-const primaryButton =
-  'inline-flex min-h-12 items-center justify-center gap-xs rounded-sm bg-primary px-lg py-md sm:px-xl text-sm font-bold text-neutral-50 shadow-md transition-colors hover:bg-primary-dark hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:text-base';
+const PRICE = formatUsd(DISTRIBUTOR_PRICES.firstAutomation);
 
-function TrustRow({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+/**
+ * Ratings and track record. In the hero they are plain text, so nobody leaves the page from the
+ * first screen; under the client videos they link to the profiles, for anyone checking.
+ */
+function TrustRow({
+  dark = false,
+  links = false,
+  className = '',
+}: {
+  dark?: boolean;
+  links?: boolean;
+  className?: string;
+}) {
   const text = dark ? 'text-neutral-300' : 'text-neutral-700';
   return (
     <ul
@@ -33,18 +46,19 @@ function TrustRow({ dark = false, className = '' }: { dark?: boolean; className?
       aria-label="Ratings and track record"
     >
       {DISTRIBUTOR_TRUST.map((item) => (
-        <li key={item.label} className={`flex items-center gap-xs text-xs sm:text-sm ${text}`}>
+        <li key={item.label} className={`flex items-center gap-xs text-sm ${text}`}>
           <Star className="h-3.5 w-3.5 shrink-0 fill-primary text-primary" aria-hidden />
-          {item.href ? (
+          {links && item.href ? (
             <a
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`underline underline-offset-2 hover:text-primary ${text} ${
+              className={`py-1 underline underline-offset-4 hover:text-neutral-50 ${text} ${
                 dark ? 'decoration-neutral-600' : 'decoration-neutral-300'
               }`}
             >
               {item.label}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
             item.label
@@ -83,49 +97,58 @@ function NamedResult({
 }
 
 /**
- * The offer as the document a distributor's team approves all day: a sales order. Every line and
- * the total come from the approved offer in lp-distributors-data.ts.
+ * The offer as the document a distributor's team approves all day: a sales order, ready for their
+ * approval. Every line, the total and the guarantee's terms come from the approved offer in
+ * lp-distributors-data.ts. The terms sit on the order itself, under the total, as on a real one.
  */
 function SalesOrder() {
   return (
-    <div className="relative mx-auto max-w-[42rem] overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md">
-      <div className="flex items-start justify-between gap-md border-b border-neutral-200 px-lg py-md">
+    <div
+      data-order
+      className="relative mx-auto max-w-[42rem] overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md"
+    >
+      <div className="flex items-center justify-between gap-md border-b border-neutral-200 px-md py-md sm:px-lg">
         <span className="flex items-center gap-sm">
           <Image src="/favicon.svg" alt="" width={24} height={24} />
           <span className="font-bold text-neutral-900">{SITE_NAME}</span>
         </span>
         <span className="text-right">
-          <span className="block text-xs text-neutral-500">Sales order</span>
-          <span className="font-mono text-sm font-bold text-neutral-900">SO-0001</span>
+          <span className="block text-xs text-neutral-600">Sales order</span>
+          <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-sm py-0.5 text-xs font-semibold text-neutral-900">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary-dark" aria-hidden />
+            Ready to approve
+          </span>
         </span>
       </div>
-      <dl className="grid grid-cols-2 gap-md border-b border-neutral-200 bg-neutral-50 px-lg py-sm text-sm">
+      <dl className="grid grid-cols-2 gap-md border-b border-neutral-200 bg-neutral-50 px-md py-sm text-sm sm:px-lg">
         <div>
-          <dt className="text-xs text-neutral-500">Customer</dt>
+          <dt className="text-xs text-neutral-600">Customer</dt>
           <dd className="font-semibold text-neutral-900">Your order desk</dd>
         </div>
         <div>
-          <dt className="text-xs text-neutral-500">Live by</dt>
-          <dd className="font-semibold text-neutral-900">Day 14</dd>
+          <dt className="text-xs text-neutral-600">Live by</dt>
+          <dd className="font-semibold text-neutral-900">
+            Day 14<span aria-hidden>†</span>
+          </dd>
         </div>
       </dl>
 
       <table className="w-full text-left text-sm">
         <caption className="sr-only">What the fixed price includes</caption>
         <thead>
-          <tr className="border-b border-neutral-200 text-xs text-neutral-500">
-            <th scope="col" className="px-lg py-sm font-medium">
+          <tr className="border-b border-neutral-200 text-xs text-neutral-600">
+            <th scope="col" className="px-md py-sm font-medium sm:px-lg">
               Item
             </th>
-            <th scope="col" className="px-lg py-sm text-right font-medium">
+            <th scope="col" className="px-md py-sm text-right font-medium sm:px-lg">
               Amount
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-100">
+        <tbody className="divide-y divide-neutral-100 [&>tr:last-child>td]:pb-lg">
           {DISTRIBUTOR_ORDER_LINES.map((line) => (
             <tr key={line.item} className="align-top">
-              <td className="px-lg py-sm">
+              <td className="px-md py-sm sm:px-lg">
                 <span className="font-semibold text-neutral-900">{line.item}</span>
                 {line.note ? (
                   <span className="mt-0.5 block text-xs leading-relaxed text-neutral-600">
@@ -133,9 +156,9 @@ function SalesOrder() {
                   </span>
                 ) : null}
               </td>
-              <td className="whitespace-nowrap px-lg py-sm text-right font-mono tabular-nums text-neutral-900">
+              <td className="whitespace-nowrap px-md py-sm text-right font-mono tabular-nums text-neutral-900 sm:px-lg">
                 {line.amount === null ? (
-                  <span className="font-sans text-neutral-500">Included</span>
+                  <span className="font-sans text-neutral-600">Included</span>
                 ) : (
                   formatUsd(line.amount)
                 )}
@@ -145,26 +168,44 @@ function SalesOrder() {
         </tbody>
       </table>
 
-      <div className="flex flex-col-reverse items-start gap-lg border-t-2 border-neutral-900 px-lg py-lg sm:flex-row sm:items-center sm:justify-between">
-        <p className="stamp inline-block rounded-sm border-2 border-primary px-md py-xs text-sm leading-tight font-black uppercase tracking-wide text-primary">
-          Live in 14 days
-          <br />
-          or your deposit back
-        </p>
-        <p className="text-left sm:text-right">
-          <span className="block text-xs text-neutral-500">Total, fixed price</span>
-          <span className="text-4xl font-black tracking-tight tabular-nums text-neutral-900">
-            {formatUsd(DISTRIBUTOR_PRICES.firstAutomation)}
+      {/* The total. The stamp straddles the heavy rule above it, as if pressed onto the page. */}
+      <div className="flex flex-col items-start gap-md border-t-2 border-neutral-900 px-md pt-lg pb-lg sm:flex-row sm:items-end sm:justify-between sm:px-lg">
+        <div className="-mt-[2.4rem] pl-xs">
+          <Stamp lines={DISTRIBUTOR_GUARANTEE.stamp} />
+        </div>
+        <p className="sm:text-right">
+          <span className="block text-xs text-neutral-600">Total, fixed price</span>
+          <span className="block text-5xl leading-none font-black tracking-tight tabular-nums text-neutral-950 sm:text-6xl">
+            {PRICE}
           </span>
-          <span className="block text-xs text-neutral-600">{DISTRIBUTOR_PRICE_NOTES.payment}</span>
+          <span className="mt-xs block text-sm text-neutral-700">
+            {DISTRIBUTOR_PRICE_NOTES.payment}
+          </span>
         </p>
       </div>
 
-      <div className="border-t border-neutral-200 bg-neutral-50 px-lg py-md">
+      <div className="border-t border-neutral-200 px-md py-md text-sm leading-relaxed text-neutral-700 sm:px-lg">
+        <p className="font-bold text-neutral-900">
+          <span aria-hidden>† </span>
+          {DISTRIBUTOR_GUARANTEE.title}
+        </p>
+        <p className="mt-xs">{DISTRIBUTOR_GUARANTEE.line}</p>
+        <ul className="mt-sm list-disc space-y-xs pl-lg marker:text-neutral-400">
+          {DISTRIBUTOR_GUARANTEE.terms.map((term) => (
+            <li key={term}>{term}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div
+        id="offer-cta"
+        className="border-t border-neutral-200 bg-neutral-50 px-md py-md sm:px-lg"
+      >
         <a href="#start" className={`w-full ${primaryButton}`}>
           {DISTRIBUTOR_HERO.cta}
           <ArrowRight size={16} aria-hidden />
         </a>
+        <p className="mt-sm text-center text-sm text-neutral-700">{DISTRIBUTOR_HERO.ctaNote}</p>
       </div>
     </div>
   );
@@ -174,14 +215,17 @@ function SalesOrder() {
  * /lp/distributors (distributors.stack360.co): the Meta landing page for US wholesale
  * distributors. Video first, then the calendar, then proof, the offer and the questions, with as
  * few words as the decision needs (Waris, 23 Dec 2026, after the HiddenGem Media page). No form:
- * a Calendly booking is the lead, and CalendlyInline sends it to the enquiry pipeline.
+ * a Calendly booking is the lead, and CalendlyInline sends it to the enquiry pipeline. Design pass
+ * after the impeccable design review on 24 Dec 2026.
  */
 export default function DistributorsPage() {
+  const [videoFeature, ...videoRest] = DISTRIBUTOR_CLIENT_VIDEOS;
+
   return (
     <>
       {/* The site's navbar bar without the menu: nothing here leads off the page. */}
-      <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-neutral-50/90 shadow-xs backdrop-blur-md">
-        <div className="site-container flex h-16 items-center justify-between gap-md sm:h-18">
+      <header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-neutral-50 shadow-xs">
+        <div className="site-container flex h-14 items-center justify-between gap-md sm:h-18">
           <span className="flex items-center gap-sm">
             <Image src="/favicon.svg" alt="" width={32} height={32} priority />
             <Image
@@ -195,7 +239,7 @@ export default function DistributorsPage() {
           </span>
           <a
             href="#start"
-            className="inline-flex min-h-10 items-center whitespace-nowrap rounded-sm bg-primary px-md text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-primary-dark hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm bg-primary px-md text-xs font-bold uppercase tracking-wider text-neutral-950 shadow-sm transition-colors hover:bg-primary-dark hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
           >
             <span className="sm:hidden">Free review</span>
             <span className="hidden sm:inline">Book a free review</span>
@@ -203,26 +247,33 @@ export default function DistributorsPage() {
         </div>
       </header>
 
-      <main id="main-content" className="relative z-10">
-        {/* Hero: the ad's promise in one line, then the video, then one button. */}
-        <section className="site-section pt-lg pb-2xl md:pt-2xl">
+      <main id="main-content" className="lp-distributors relative z-10">
+        {/* Hero: the ad's promise in one line, the video, one button. */}
+        <section className="site-section pt-md pb-2xl md:pt-2xl">
           <div className="site-container flex flex-col items-center text-center">
             <h1 className="max-w-4xl text-balance text-4xl font-black leading-[1.05] tracking-tight text-neutral-900 md:text-6xl">
               {DISTRIBUTOR_HERO.h1}
             </h1>
-            <p className="mt-md max-w-[42rem] text-pretty text-base leading-relaxed text-neutral-700 md:text-lg">
+            <p className="mt-sm max-w-[42rem] text-pretty text-base leading-relaxed text-neutral-700 md:mt-md md:text-lg">
               <span className="sm:hidden">{DISTRIBUTOR_HERO.subheadShort}</span>
               <span className="hidden sm:inline">{DISTRIBUTOR_HERO.subhead}</span>
             </p>
-            <div className="mt-lg w-full max-w-4xl text-left md:mt-xl">
+            <div className="mt-md w-full max-w-4xl md:mt-xl">
               <VslFrame />
             </div>
-            <a href="#start" className={`mt-lg w-full sm:w-auto md:mt-xl ${primaryButton}`}>
+            <a
+              id="hero-cta"
+              href="#start"
+              className={`mt-md w-full sm:w-auto md:mt-xl ${primaryButton}`}
+            >
               {DISTRIBUTOR_HERO.cta}
               <ArrowRight size={16} aria-hidden />
             </a>
-            <p className="mt-md flex items-start gap-xs text-left text-sm font-semibold text-neutral-800 sm:items-center">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+            <p className="mt-md max-w-[30rem] text-balance text-sm font-semibold leading-relaxed text-neutral-800">
+              <ShieldCheck
+                className="mr-1.5 -mt-0.5 inline h-4 w-4 align-middle text-primary-dark"
+                aria-hidden
+              />
               {DISTRIBUTOR_HERO.guarantee}
             </p>
             <TrustRow className="mt-lg justify-center" />
@@ -231,113 +282,134 @@ export default function DistributorsPage() {
 
         {/*
           #start: the calendar. Every "book" link on the page lands here. On phones the calendar comes
-          straight after the heading, so a tap on "Book" lands on the times, not on text; on wide
-          screens the details sit to its left.
+          straight after the heading, so a tap on "Book" lands on the times; on wide screens the
+          heading, steps and offer sit in a column beside it that stays in view.
         */}
         <section
           id="start"
           aria-labelledby="start-heading"
-          className="site-section scroll-mt-16 border-y border-neutral-200 bg-neutral-100 pt-lg pb-xl sm:scroll-mt-20 sm:py-2xl"
+          className="site-section border-y border-neutral-200 bg-neutral-100 pt-lg pb-xl sm:py-2xl"
         >
-          <div className="site-container grid grid-cols-1 gap-lg lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:gap-x-2xl">
-            <div className="lg:col-start-1 lg:row-start-1">
-              <h2 id="start-heading" className={`${sectionTitle} text-neutral-900`}>
-                Pick a time. Bring three recent POs.
-              </h2>
-              <p className="mt-sm text-pretty text-base leading-relaxed text-neutral-700">
-                A free 20-minute video call about your order desk.
-              </p>
+          <div className="site-container grid grid-cols-1 gap-lg lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-2xl">
+            <div className="contents lg:sticky lg:top-28 lg:block lg:self-start">
+              <div>
+                <h2
+                  id="start-heading"
+                  className="text-balance text-3xl font-black leading-[1.05] tracking-tight text-neutral-900 lg:text-[clamp(2.25rem,3.4vw,2.75rem)]"
+                >
+                  Pick a time. Bring three recent POs.
+                </h2>
+                <p className="mt-sm text-pretty text-base leading-relaxed text-neutral-700">
+                  A free 20-minute video call about your order desk.
+                </p>
+                <p className="mt-xs text-pretty text-sm leading-relaxed text-neutral-700">
+                  {DISTRIBUTOR_CLOSING.fit}
+                </p>
+              </div>
+              <div className="order-3 lg:order-none lg:mt-xl">
+                <ul className="space-y-md">
+                  {DISTRIBUTOR_CALL_STEPS.map((step) => (
+                    <li key={step} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-dark" aria-hidden />
+                      {step}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#offer"
+                  className="group mt-xl flex items-center justify-between gap-md rounded-md border border-neutral-300 bg-white px-md py-sm shadow-xs transition-colors hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+                >
+                  <span>
+                    <span className="block text-xs text-neutral-600">Total, fixed price</span>
+                    <span className="block text-2xl font-black tracking-tight tabular-nums text-neutral-950">
+                      {PRICE}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-sm text-right text-xs font-black uppercase leading-tight tracking-wide text-primary-dark">
+                    {DISTRIBUTOR_GUARANTEE.stamp[0]}
+                    <br />
+                    {DISTRIBUTOR_GUARANTEE.stamp[1]}
+                    <ArrowDown
+                      className="h-4 w-4 shrink-0 text-neutral-500 transition-transform group-hover:translate-y-0.5"
+                      aria-hidden
+                    />
+                  </span>
+                </a>
+                <p className="mt-lg text-sm text-neutral-700">
+                  No time that suits?{' '}
+                  <a
+                    href={SITE_EMAIL_HREF}
+                    className="font-semibold text-neutral-900 underline underline-offset-2 hover:text-neutral-950"
+                  >
+                    Email {SITE_EMAIL}
+                  </a>
+                </p>
+              </div>
             </div>
             {/* Calendly needs at least 320px, so on phones the calendar runs edge to edge. */}
-            <div className="-mx-lg overflow-hidden border-y border-neutral-200 bg-white sm:mx-0 sm:rounded-xl sm:border sm:shadow-sm lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <CalendlyInline otherWay="" />
-            </div>
-            <div className="lg:col-start-1 lg:row-start-2">
-              <ul className="space-y-md">
-                {DISTRIBUTOR_CALL_STEPS.map((step) => (
-                  <li key={step} className="flex gap-sm text-sm leading-relaxed text-neutral-800">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                    {step}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-lg text-sm text-neutral-600">
-                No time that suits?{' '}
-                <a
-                  href={SITE_EMAIL_HREF}
-                  className="font-semibold text-neutral-800 underline underline-offset-2 hover:text-primary"
-                >
-                  Email {SITE_EMAIL}
-                </a>
-              </p>
+            <div className="order-2 -mx-lg overflow-hidden border-y border-neutral-200 bg-white sm:mx-0 sm:rounded-xl sm:border sm:shadow-sm lg:order-none">
+              <CalendlyInline />
             </div>
           </div>
         </section>
 
-        {/* Proof on the dark field: clients on camera, then the record. */}
+        {/* Proof on the dark field: what we build, then clients on camera. */}
         <section
           aria-labelledby="proof-heading"
           className="site-section bg-neutral-950 py-2xl text-neutral-50 md:py-[5rem]"
         >
           <div className="site-container">
-            <h2 id="proof-heading" className={`${sectionTitle} text-neutral-50`}>
-              In their own words
+            <h2 id="proof-heading" className={`${sectionTitle} max-w-[40rem] text-neutral-50`}>
+              We build order and stock systems
             </h2>
-            <p className="mt-sm max-w-[42rem] text-base text-neutral-300">
-              Three clients we’ve built for, on camera.
+            <p className="mt-md max-w-[40rem] text-pretty text-base leading-relaxed text-neutral-300 md:text-lg">
+              Order and stock systems we’ve built include{' '}
+              <span className="font-semibold text-neutral-50">AutoBuffy</span>,{' '}
+              <span className="font-semibold text-neutral-50">BuffyHub</span>,{' '}
+              <span className="font-semibold text-neutral-50">Westar</span> and{' '}
+              <span className="font-semibold text-neutral-50">Natif.ai</span>. Three clients we’ve
+              built for, on camera.
             </p>
             {DISTRIBUTOR_RESULT ? <NamedResult {...DISTRIBUTOR_RESULT} /> : null}
-            <ul className="mt-xl grid grid-cols-1 gap-xl md:grid-cols-3 md:gap-lg">
-              {DISTRIBUTOR_CLIENT_VIDEOS.map((video) => (
+            <div className="mt-xl md:mt-2xl">
+              <ClientVideo {...videoFeature} layout="feature" />
+            </div>
+            <ul className="mt-xl grid grid-cols-1 gap-xl border-t border-neutral-800 pt-xl md:mt-2xl md:grid-cols-2 md:gap-2xl">
+              {videoRest.map((video) => (
                 <li key={video.title}>
-                  <ClientVideo {...video} />
+                  <ClientVideo {...video} layout="compact" />
                 </li>
               ))}
             </ul>
-            <div className="mt-2xl flex flex-col gap-md border-t border-neutral-800 pt-lg lg:flex-row lg:items-center lg:justify-between">
-              <p className="max-w-[36rem] text-sm leading-relaxed text-neutral-300">
-                Order and stock systems we’ve built include{' '}
-                <span className="font-semibold text-neutral-50">AutoBuffy</span>,{' '}
-                <span className="font-semibold text-neutral-50">BuffyHub</span>,{' '}
-                <span className="font-semibold text-neutral-50">Westar</span> and{' '}
-                <span className="font-semibold text-neutral-50">Natif.ai</span>.
-              </p>
-              <TrustRow dark />
-            </div>
+            <TrustRow dark links className="mt-2xl border-t border-neutral-800 pt-lg" />
           </div>
         </section>
 
-        {/* The offer, as a sales order, with the guarantee's terms underneath. */}
+        {/* The offer, as a sales order, with the guarantee's terms printed on it. */}
         <section
           id="offer"
           aria-labelledby="offer-heading"
-          className="site-section scroll-mt-20 py-2xl md:py-[5rem]"
+          className="site-section py-2xl md:py-[5rem]"
         >
           <div className="site-container">
             <div className="mx-auto max-w-[42rem] text-center">
               <h2 id="offer-heading" className={`${sectionTitle} text-neutral-900`}>
                 One automation. One fixed price.
               </h2>
-              <p className="mt-sm text-sm text-neutral-600">{DISTRIBUTOR_PRICE_NOTES.anchor}</p>
+              <p className="mt-md text-sm text-neutral-700">{DISTRIBUTOR_PRICE_NOTES.anchor}</p>
             </div>
-            <div className="mt-xl">
+            <div className="mt-2xl">
               <SalesOrder />
             </div>
-            <div className="mx-auto mt-lg max-w-[42rem] space-y-sm text-xs leading-relaxed text-neutral-600">
-              <p>
-                <span className="font-semibold text-neutral-800">
-                  {DISTRIBUTOR_GUARANTEE.title}.
-                </span>{' '}
-                {DISTRIBUTOR_GUARANTEE.line} {DISTRIBUTOR_GUARANTEE.terms.join(' ')}
-              </p>
-              <p>{DISTRIBUTOR_PRICE_NOTES.next}</p>
-            </div>
+            <p className="mx-auto mt-lg max-w-[34rem] text-center text-sm leading-relaxed text-neutral-700">
+              {DISTRIBUTOR_PRICE_NOTES.next}
+            </p>
           </div>
         </section>
 
         <section
           aria-labelledby="faq-heading"
-          className="site-section border-t border-neutral-200 py-2xl"
+          className="site-section border-t border-neutral-200 py-2xl md:py-[5rem]"
         >
           <div className="site-container max-w-3xl">
             <h2 id="faq-heading" className={`${sectionTitle} mb-xl text-neutral-900`}>
@@ -347,22 +419,35 @@ export default function DistributorsPage() {
           </div>
         </section>
 
-        <section className="site-section border-t border-neutral-200 bg-neutral-100 py-2xl">
-          <div className="site-container flex flex-col items-start justify-between gap-lg md:flex-row md:items-center">
-            <div className="min-w-0 max-w-[42rem] flex-1">
-              <h2 className="text-balance text-2xl font-bold tracking-tight text-neutral-900">
+        <section
+          id="closing"
+          aria-labelledby="closing-heading"
+          className="site-section border-t border-neutral-200 bg-neutral-100 py-2xl md:py-[5rem]"
+        >
+          <div className="site-container grid grid-cols-1 gap-xl md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-2xl">
+            <div className="max-w-[44rem]">
+              <h2 id="closing-heading" className={`${sectionTitle} text-neutral-900`}>
                 {DISTRIBUTOR_CLOSING.title}
               </h2>
-              <p className="mt-xs text-sm text-neutral-600">{DISTRIBUTOR_CLOSING.fit}</p>
+              <p className="mt-md text-base leading-relaxed text-neutral-700">
+                {DISTRIBUTOR_CLOSING.fit}
+              </p>
             </div>
-            <a href="#start" className={`w-full shrink-0 md:w-auto ${primaryButton}`}>
-              {DISTRIBUTOR_CLOSING.cta}
-            </a>
+            <div className="flex flex-col gap-sm md:items-end">
+              <a href="#start" className={`w-full md:w-auto ${primaryButton}`}>
+                {DISTRIBUTOR_HERO.cta}
+                <ArrowRight size={16} aria-hidden />
+              </a>
+              <p className="text-center text-sm font-semibold text-neutral-800 md:text-right">
+                {PRICE}, fixed. {DISTRIBUTOR_GUARANTEE.title}.
+              </p>
+            </div>
           </div>
         </section>
       </main>
 
       <LpFooter linkBase={SITE_URL} />
+      <StickyBook label={DISTRIBUTOR_HERO.cta} note={`${DISTRIBUTOR_GUARANTEE.title}.`} />
     </>
   );
 }

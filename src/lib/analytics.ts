@@ -210,7 +210,7 @@ export function pushEvent(event: string, params: Record<string, string> = {}) {
 /**
  * Picking a time in the calendar, one step before booking. Meta has no standard event for it, so
  * it's a custom event: a custom conversion built on it in Events Manager gives the ads more signal
- * than bookings alone (the calendar has 6 slots a week). HQ, 24 Dec 2026.
+ * than bookings alone (the calendar has 10 slots a week: Mon–Fri, 11am and 6pm ET). HQ, 24 Dec 2026.
  */
 const META_CUSTOM_EVENTS: Record<string, string> = {
   calendar_time_selected: 'CalendarTimeSelected',

@@ -21,37 +21,60 @@ export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US')}
 /**
  * The 90-second video (made 23 Dec 2026; source files in ~/stack360-crm/youtube/brag/distributors).
  * Captions are burned into both cuts, so there is no separate captions track. The CDN caches files
- * in /public, so a new cut gets a new file name (-v3) instead of replacing this one.
+ * in /public, so a new cut gets a new file name (-v3) instead of replacing this one. Since 24 Dec
+ * 2026 the frame's cover is drawn in HTML (VslFrame.tsx); the poster JPGs in /public/video are no
+ * longer shown.
  */
 export const DISTRIBUTOR_VIDEO = {
   /** The name GA4's video events carry. */
   title: 'distributors-vsl',
   src: '/video/distributors-vsl-v2.mp4',
-  poster: '/video/distributors-vsl-v2-poster.jpg',
   /** The 4:5 cut for phones, with text sized to read in a phone-width player. */
   phoneSrc: '/video/distributors-vsl-phone-v1.mp4',
-  phonePoster: '/video/distributors-vsl-phone-v1-poster.jpg',
   length: '1:31',
+} as const;
+
+/**
+ * The 30-second product demo, recorded on 24 Dec 2026 in our Intuit sandbox company with made-up
+ * data: an emailed PO becomes a checked draft estimate in QuickBooks Online, with a voice-over in the
+ * 90-second video's voice and the captions burned in. It is that video's cover (VslFrame). Source
+ * files and the scripts that make it are in ~/stack360-crm/demos/po-to-quickbooks/video; its 4:5 cut
+ * for Meta Feed ads is there too. A new cut gets a new file name (-v2), as the CDN caches /public.
+ */
+export const DISTRIBUTOR_DEMO = {
+  /** The name GA4's video events carry. */
+  title: 'distributors-demo',
+  src: '/video/distributors-demo-qbo-v1.mp4',
+  /** The square cut for the phone frame, with a clear strip at the bottom for the play button. */
+  squareSrc: '/video/distributors-demo-qbo-square-v1.mp4',
+  poster: '/video/distributors-demo-qbo-v1-poster.jpg',
+  squarePoster: '/video/distributors-demo-qbo-square-v1-poster.jpg',
+  /** Seconds: the QuickBooks estimate has been shown and the end card is next. */
+  loopEnd: 25.6,
+  label: 'Demo with made-up data: an emailed PO becomes a draft estimate in QuickBooks Online',
 } as const;
 
 // US-only campaign (Waris, 23 Dec 2026): no UK mentions on this page. The footer keeps the company
 // details UK law requires on a company website.
-/** Ratings and track record, shown under the hero button and the client videos. */
+/**
+ * Ratings and track record: plain text under the hero button, links under the client videos.
+ * Upwork was taken off on 24 Dec 2026 (Waris): to a US owner it can read as "freelancer".
+ */
 export const DISTRIBUTOR_TRUST: readonly { label: string; href?: string }[] = [
   { label: '5.0 on Clutch', href: SITE_PROFILES.clutch },
   { label: '5.0 on G2', href: SITE_PROFILES.g2 },
-  { label: 'Top Rated Plus, 100% Job Success on Upwork', href: SITE_PROFILES.upwork },
   { label: '200+ projects since 2019' },
 ];
 
 export const DISTRIBUTOR_HERO = {
   h1: 'Stop retyping customer POs.',
   subhead:
-    'For distributors on QuickBooks or Fishbowl: every PO your customers email becomes a checked draft sales order. Your team approves it instead of typing it.',
+    'For distributors on QuickBooks or Fishbowl: every PO your customers email becomes a checked draft order. Your team approves it instead of typing it.',
   /** The subhead on phones, shorter so the button stays on the first screen (HQ, 24 Dec 2026). */
   subheadShort:
-    'Every PO your customers email becomes a checked draft sales order in QuickBooks or Fishbowl.',
-  guarantee: "Live in 14 days. If it isn't working by day 21, your deposit comes back.",
+    'Every PO your customers email becomes a checked draft order in QuickBooks or Fishbowl.',
+  guarantee:
+    "Live in 14 days. If it isn't working by day 21, you get your deposit back and never pay the second half.",
   cta: 'Book my free order-desk review',
   ctaNote:
     "A 20-minute video call. Bring three recent POs and we'll tell you straight if this fits.",
@@ -83,7 +106,7 @@ export const DISTRIBUTOR_ORDER_LINES: readonly {
   amount: number | null;
 }[] = [
   {
-    item: 'PO-to-sales-order automation',
+    item: 'PO-to-order automation',
     note: "Emailed POs in, checked drafts out. Set up for your top 10–20 customers' formats.",
     amount: DISTRIBUTOR_PRICES.firstAutomation,
   },
@@ -97,9 +120,15 @@ export const DISTRIBUTOR_ORDER_LINES: readonly {
   },
 ];
 
-/** Wording approved by Waris on 23 Dec 2026. US ad rules want the headline and terms to agree. */
+/**
+ * Terms approved by Waris on 23 Dec 2026; the "pay nothing" framing (same terms: the deposit comes
+ * back and the second 50% is never due) approved on 24 Dec. US ad rules want the headline and terms
+ * to agree.
+ */
 export const DISTRIBUTOR_GUARANTEE = {
-  title: 'Live in 14 days, or your deposit back',
+  title: 'Live in 14 days, or you pay nothing',
+  /** The two lines of the stamp on the sales order. */
+  stamp: ['Live in 14 days', 'or you pay nothing'],
   line: "The 14 days start when we have access to your system and your sample orders. If the automation isn't live and passing the checks in your written scope within 21 days of that, ask for your deposit back. You'll get all of it, and you owe nothing.",
   terms: [
     'Covers the order formats listed in your scope.',
@@ -200,6 +229,16 @@ export const DISTRIBUTOR_FAQS = [
     answer:
       "Desktop connects through Intuit's Web Connector, which runs on your own Windows computer. We check your version and how we'd connect on the review call, before you pay anything.",
   },
+  /*
+   * QuickBooks Online's Sales Order API is a paid Premium API (Intuit partner tier Silver and up),
+   * so QuickBooks Online builds make estimates. Waris chose this on 24 Dec 2026.
+   */
+  {
+    id: 'order-type',
+    question: 'Does it make a sales order or an estimate?',
+    answer:
+      'In QuickBooks Desktop and Fishbowl it makes a draft sales order. In QuickBooks Online it makes a draft estimate, which your team turns into an invoice when the order ships.',
+  },
   {
     id: 'other-systems',
     question: 'We use NetSuite, Acumatica or something else.',
@@ -223,7 +262,7 @@ export const DISTRIBUTOR_FAQS = [
 
 export const DISTRIBUTOR_CLOSING = {
   title: "Bring three recent POs. We'll tell you in 20 minutes if this fits.",
-  /** Who it's for, beside the last button (same threshold as DISTRIBUTOR_FIT). */
+  /** Who it's for, under the calendar heading and beside the last button (same threshold as the 'fit' FAQ). */
   fit: 'For distributors on QuickBooks or Fishbowl with 10 or more emailed orders a day.',
   cta: 'Book my free order-desk review',
 } as const;
