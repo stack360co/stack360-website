@@ -208,6 +208,12 @@ export const WHO_WE_ARE_HUB: SectionHubProps = {
       href: '/who-we-are/how-we-work',
       cta: 'How we work',
     },
+    {
+      title: 'Our products',
+      blurb: 'Software we build and run under our own name, such as TimeLinks time tracking.',
+      href: '/products',
+      cta: 'See our products',
+    },
   ],
   cta: {
     title: 'Want to build with us?',

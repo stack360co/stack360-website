@@ -75,7 +75,7 @@ export default function NavItemDesktop({
         <Link
           href={item.href ?? '/'}
           className={cn(
-            'relative inline-flex items-center rounded-md px-sm py-xs text-sm font-semibold transition-all duration-200 lg:px-md',
+            'relative inline-flex items-center rounded-md px-xs py-xs text-sm font-semibold transition-all duration-200 lg:px-md',
             isItemSelected ? 'text-primary' : 'text-neutral-700 hover:text-neutral-950'
           )}
         >
@@ -105,7 +105,7 @@ export default function NavItemDesktop({
         aria-haspopup="true"
         onClick={() => onToggleDropdown(item.label)}
         className={cn(
-          'group/nav relative inline-flex h-9 items-center gap-xs rounded-md px-sm py-xs text-sm font-semibold transition-colors duration-200 lg:px-md hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'group/nav relative inline-flex h-9 items-center gap-xs rounded-md px-xs py-xs text-sm font-semibold transition-colors duration-200 lg:px-md hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           isDropdownOpen || isItemSelected
             ? 'text-primary'
             : 'text-neutral-700 hover:text-neutral-950'
@@ -172,7 +172,9 @@ export default function NavItemDesktop({
             'absolute left-1/2 top-full z-40 -translate-x-1/2 pt-xs transition-[visibility]',
             item.columns.length > 2
               ? 'w-[min(60rem,calc(100vw-2rem))]'
-              : 'w-[min(48rem,calc(100vw-2rem))]',
+              : item.columns.length === 1
+                ? 'w-[min(22rem,calc(100vw-2rem))]'
+                : 'w-[min(48rem,calc(100vw-2rem))]',
             isDropdownOpen ? 'visible delay-0' : 'pointer-events-none invisible delay-200'
           )}
           onMouseEnter={() => onMouseEnter(item.label)}
@@ -183,7 +185,14 @@ export default function NavItemDesktop({
               variants={motionVariants(reduced, staggerContainer)}
               initial={false}
               animate={isDropdownOpen ? 'show' : 'hidden'}
-              className={cn('grid gap-lg', item.columns.length > 2 ? 'grid-cols-3' : 'grid-cols-2')}
+              className={cn(
+                'grid gap-lg',
+                item.columns.length > 2
+                  ? 'grid-cols-3'
+                  : item.columns.length === 1
+                    ? 'grid-cols-1'
+                    : 'grid-cols-2'
+              )}
             >
               {item.columns.map((col) => (
                 <div key={col.title ?? col.items[0]?.title} className="space-y-sm">

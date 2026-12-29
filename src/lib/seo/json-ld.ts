@@ -251,6 +251,8 @@ const PAGE_LABELS: Readonly<Record<string, string>> = {
   '/work-with-us/software-partner': 'Software Partner',
   '/work-with-us/hire': 'Hire Talent',
   '/work-with-us/hire/dedicated-team': 'Dedicated Teams',
+  '/products': 'Products',
+  '/products/timelinks': 'TimeLinks',
 };
 
 function breadcrumbTrail(path: string, label: string) {
@@ -339,6 +341,34 @@ export function pageJsonLdFromMeta(
     name,
     ...(description ? { description } : {}),
   });
+}
+
+/**
+ * One of Stack360's own products as software it publishes. No offers or ratings: prices come from
+ * the product's own site and change by country, and nothing here may invent a rating.
+ */
+export function softwareApplicationJsonLd(app: {
+  path: string;
+  name: string;
+  url: string;
+  description: string;
+  category: string;
+  operatingSystem: string;
+  image?: string;
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${absoluteUrl(app.path)}#software`,
+    name: app.name,
+    url: app.url,
+    description: app.description,
+    applicationCategory: app.category,
+    operatingSystem: app.operatingSystem,
+    ...(app.image ? { image: absoluteUrl(app.image) } : {}),
+    publisher: { '@id': ORGANIZATION_ID },
+    creator: { '@id': ORGANIZATION_ID },
+  };
 }
 
 export function serviceJsonLd(service: {

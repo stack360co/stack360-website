@@ -44,6 +44,8 @@ const ROUTES = [
   '/blog',
   ...getBlogSlugs().map((slug) => `/blog/${slug}`),
   '/our-work/faqs',
+  '/products',
+  '/products/timelinks',
   '/who-we-are',
   '/who-we-are/history',
   '/who-we-are/culture',
@@ -68,7 +70,9 @@ const PAGE_UPDATED: Record<string, string> = {
   '/our-work/project-timelines': '2026-10-12',
   '/privacy': '2026-11-16',
   '/terms': '2026-10-21',
-  '/who-we-are': '2026-10-21',
+  '/who-we-are': '2026-12-29',
+  '/products': '2026-12-29',
+  '/products/timelinks': '2026-12-29',
 };
 
 /** Posts, service pages and hire pages carry the date their content last changed; others use the site date. */

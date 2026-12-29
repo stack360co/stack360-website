@@ -1,6 +1,7 @@
 import { BLOG_POSTS } from '@/constants/component/blog-posts-data';
 import { HIRE_TECH_PAGES } from '@/constants/component/hire-tech-data';
 import { CASE_STUDIES_DETAILS } from '@/constants/component/our-work-case-studies-data';
+import { TIMELINKS_URLS } from '@/constants/component/products-data';
 import { WHO_WE_ARE_HUB } from '@/constants/component/section-hubs-data';
 import {
   CAPABILITY_PAGES,
@@ -84,6 +85,19 @@ export function GET() {
     '',
     ...CASE_STUDIES_DETAILS.map((study) =>
       link(study.name, `/our-work/case-studies/${study.slug}`, study.tagline)
+    ),
+    '',
+    '## Products',
+    '',
+    link(
+      'Our products',
+      '/products',
+      'Software Stack360 builds, runs and sells under its own name'
+    ),
+    link(
+      'TimeLinks',
+      '/products/timelinks',
+      `Time tracking software for teams that bill clients, on macOS, Windows and Linux. Its own site: ${TIMELINKS_URLS.site}`
     ),
     '',
     '## Articles',

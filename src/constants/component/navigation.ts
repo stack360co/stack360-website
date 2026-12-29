@@ -215,6 +215,23 @@ export const NAVIGATION_DATA: NavSection[] = [
     ],
   },
   {
+    label: 'Products',
+    type: 'dropdown',
+    href: '/products',
+    columns: [
+      {
+        title: 'Our products',
+        items: [
+          {
+            title: 'TimeLinks',
+            desc: 'Time tracking software for teams that bill clients.',
+            href: '/products/timelinks',
+          },
+        ],
+      },
+    ],
+  },
+  {
     label: 'Who We Are',
     type: 'dropdown',
     href: '/who-we-are',
