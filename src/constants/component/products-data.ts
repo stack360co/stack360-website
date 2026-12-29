@@ -43,12 +43,25 @@ export const PRODUCTS_HUB: SectionHubProps = {
   },
 };
 
-export interface ProductScreenshot {
+interface ProductImage {
   src: string;
   width: number;
   height: number;
-  alt: string;
+}
+
+/**
+ * One example view of a product: a desktop picture and a narrower phone picture of the same
+ * panel, so the text in it stays readable on a phone.
+ */
+export interface ProductScreenshot {
+  title: string;
+  description: string;
   caption: string;
+  alt: string;
+  desktop: ProductImage;
+  phone: ProductImage;
+  /** A wide panel: on large screens its text sits above it and it takes the full width. */
+  wide?: boolean;
 }
 
 export interface ProductPageData {
@@ -125,30 +138,53 @@ export const TIMELINKS_PAGE: ProductPageData = {
       link: { label: 'pricing page', href: TIMELINKS_URLS.pricing },
     },
   },
+  // Captured on 29 Dec 2026 from timelinks.io's own example panels (the made-up team "Northwind
+  // Labs"): no real person's day or Stack360's own hours (HQ, 29 Dec). Desktop at 1280 px and phone
+  // at 390 px, both at 2x.
   screens: {
-    title: 'What the reports look like',
-    intro: 'Three views from the TimeLinks dashboard, as shown on timelinks.io.',
+    title: 'What TimeLinks shows you',
+    intro:
+      'Three views as timelinks.io shows them, with example data: the people, clients and figures are made up.',
     items: [
       {
-        src: '/products/timelinks/time-by-app.png',
-        width: 2211,
-        height: 635,
-        alt: 'A TimeLinks report of time spent by app in one day: Cursor 44%, Google Chrome 29%, Mattermost 10%, Code 9%, TimeLinks 6% and others 2%, 7 hours 38 minutes in total.',
-        caption: 'Time spent by app, for one person’s day.',
+        title: 'The team’s day',
+        description:
+          'Who’s tracking right now, the team’s hours today and this week, the last seven days at a glance and each person’s time so far.',
+        caption: 'Example data: the dashboard of a made-up team, Northwind Labs.',
+        alt: 'Example TimeLinks dashboard for a made-up team, Northwind Labs: 3 people online, 83% productivity, 18 hours 5 minutes active today, a chart of the last 7 days, and today’s time for Emma Clarke, James Porter, Kate Miller and Daniel Brooks.',
+        desktop: {
+          src: '/products/timelinks/example-dashboard-desktop.png',
+          width: 1712,
+          height: 836,
+        },
+        phone: { src: '/products/timelinks/example-dashboard-phone.png', width: 708, height: 1420 },
       },
       {
-        src: '/products/timelinks/hourly-activity.png',
-        width: 2002,
-        height: 624,
-        alt: 'A TimeLinks chart of hourly activity in one app through the day, with the peak hour, 12:00 to 13:00, used for 47 minutes.',
-        caption: 'Hourly activity in one app, with its peak hour.',
+        title: 'One person’s day',
+        description:
+          'Active time, productive time and how far the day is from the required hours, with the activity in each hour and the busiest one.',
+        caption: 'Example data: one day for Emma Clarke, an example team member.',
+        alt: 'Example TimeLinks activity view for Emma Clarke on Tuesday 8 December: 6 hours 42 minutes active, 83% productivity, 1 hour 18 minutes short of the required 8 hours, activity for each hour from 09:00 to 17:00, and a peak hour of 11:00 to 12:00.',
+        desktop: {
+          src: '/products/timelinks/example-activity-desktop.png',
+          width: 1636,
+          height: 604,
+        },
+        phone: { src: '/products/timelinks/example-activity-phone.png', width: 624, height: 1158 },
       },
       {
-        src: '/products/timelinks/month-of-hours.png',
-        width: 1598,
-        height: 403,
-        alt: 'A TimeLinks month calendar of a team’s tracked hours for each day, with a total for each week.',
-        caption: 'A team’s tracked hours for each day of the month, with weekly totals.',
+        title: 'Hours by client, then the invoice',
+        description:
+          'A month’s tracked hours for each client and project, and the draft invoice made from one client’s hours. Client invoices come with Advanced, Growth and Premium.',
+        caption: 'Example data: a month for four made-up clients.',
+        alt: 'Example TimeLinks time summary for November 2026 by client: Brightwave Health 142 hours 30 minutes, Kestrel Retail 84 hours 10 minutes, Dunes Logistics 61 hours 15 minutes and Harbour & Co 18 hours 30 minutes, 306 hours 25 minutes in all, beside a draft invoice for Brightwave Health.',
+        desktop: {
+          src: '/products/timelinks/example-billing-desktop.png',
+          width: 2328,
+          height: 752,
+        },
+        phone: { src: '/products/timelinks/example-billing-phone.png', width: 708, height: 1410 },
+        wide: true,
       },
     ],
   },
