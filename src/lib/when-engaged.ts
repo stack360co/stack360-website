@@ -7,12 +7,12 @@ const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'w
  * Runs `run` once, at whichever comes first:
  * - the visitor's first tap, scroll, key press or mouse move, just after that interaction's next
  *   paint, so the work never slows the response to the tap (INP);
- * - `fallbackMs` after the page starts, once the browser is idle.
+ * - `fallbackMs` after the page starts, once the browser is idle (null: wait for the visitor).
  * The same timing as Tag Manager on the ads landing pages (GTM_HEAD_SNIPPET in lib/analytics), so
  * work that waits for it never competes with the page's first load on a phone.
  * Returns a function that cancels it.
  */
-export function whenEngagedOrIdle(run: () => void, fallbackMs = 4000): () => void {
+export function whenEngagedOrIdle(run: () => void, fallbackMs: number | null = 4000): () => void {
   let done = false;
   let idleId: number | undefined;
   const fire = () => {
@@ -42,16 +42,36 @@ export function whenEngagedOrIdle(run: () => void, fallbackMs = 4000): () => voi
   for (const type of ENGAGE_EVENTS) {
     window.addEventListener(type, onEngage, { capture: true, passive: true });
   }
-  const timer = window.setTimeout(() => {
-    if (window.requestIdleCallback) {
-      idleId = window.requestIdleCallback(fire, { timeout: 2000 });
-    } else {
-      fire();
-    }
-  }, fallbackMs);
+  const timer =
+    fallbackMs === null
+      ? undefined
+      : window.setTimeout(() => {
+          if (window.requestIdleCallback) {
+            idleId = window.requestIdleCallback(fire, { timeout: 2000 });
+          } else {
+            fire();
+          }
+        }, fallbackMs);
   return () => {
     done = true;
     stop();
+  };
+}
+
+/** Runs `run` once the page's own files are in (the window's load event) and the browser is idle. */
+export function whenLoadedAndIdle(run: () => void): () => void {
+  let cancelIdle: (() => void) | undefined;
+  const onLoad = () => {
+    cancelIdle = whenIdle(run);
+  };
+  if (document.readyState === 'complete') {
+    onLoad();
+  } else {
+    window.addEventListener('load', onLoad, { once: true });
+  }
+  return () => {
+    window.removeEventListener('load', onLoad);
+    cancelIdle?.();
   };
 }
 

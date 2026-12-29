@@ -3,12 +3,14 @@
 import { CalendarClock } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { SITE_EMAIL, SITE_EMAIL_HREF } from '@/constants/site';
+import { adCookiesAllowed } from '@/lib/analytics';
 import {
   CALENDLY_ENABLED,
   calendlyBookingUrl,
   listenForCalendlyBookings,
   loadCalendlyWidget,
 } from '@/lib/calendly';
+import { whenEngagedOrIdle, whenLoadedAndIdle } from '@/lib/when-engaged';
 
 /** Calendly sizes its inline calendar to the box it is given, so the box sets its height. */
 const HEIGHT_CLASS = 'h-[700px]';
@@ -20,14 +22,19 @@ const INLINE_OPTIONS = {
   primary_color: 'e77725',
 };
 
-/** The first signs that someone is using the page, as opposed to a page-speed test loading it. */
-const ENGAGE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'];
+/** Calendly takes about 9 seconds on a slow connection, so the cover offers a link after this long. */
+const SLOW_MS = 10_000;
+/** Calendly's "calendar is showing" message never came: show its frame anyway. */
+const GIVE_UP_MS = 25_000;
 
 /**
  * The booking calendar, embedded in the page so visitors book without leaving it. Calendly's frame
- * brings about 4.5 MB of its own scripts (Stripe, reCAPTCHA, its analytics), so it loads on the
- * visitor's first tap, scroll, key press or mouse move once the box is near the screen, or when they
- * press "Show available times". Until then the page stays light on a phone.
+ * brings about 4.5 MB of its own scripts (Stripe, reCAPTCHA, its analytics) and takes 9 to 11
+ * seconds to show its times on a slow connection (measured 29 Dec 2026; its own page is as slow).
+ * So it starts loading by itself once the page's own files are in, while the visitor reads the
+ * headline or watches the video. Where cookies need asking first (the UK and the EU), and for
+ * anyone who declined them, it starts on the first tap, scroll, key press or mouse move, or when
+ * they press "Show available times".
  * Calendly keeps its own cookie notice inside the calendar, which covers its cookies.
  *
  * `otherWay` names the page's other way to get in touch, for when the calendar can't load (e.g.
@@ -47,11 +54,36 @@ export default function CalendlyInline({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<(() => void) | null>(null);
-  const [state, setState] = useState<'waiting' | 'loading' | 'ready' | 'failed'>('waiting');
+  const [state, setState] = useState<'waiting' | 'loading' | 'slow' | 'ready' | 'failed'>(
+    'waiting'
+  );
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
 
-  // One booking listener for the page: this is the only Calendly on it.
-  useEffect(() => (CALENDLY_ENABLED ? listenForCalendlyBookings() : undefined), []);
+  // One booking listener for the page: this is the only Calendly on it. The calendar can finish
+  // loading long before anyone scrolls to it, so its view counts once it is on screen.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!CALENDLY_ENABLED || !box) {
+      return;
+    }
+    let seen: IntersectionObserver | undefined;
+    const stopListening = listenForCalendlyBookings((run) => {
+      seen = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            seen?.disconnect();
+            run();
+          }
+        },
+        { threshold: 0.3 }
+      );
+      seen.observe(box);
+    });
+    return () => {
+      stopListening();
+      seen?.disconnect();
+    };
+  }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: autoStart and prefill are read once, when the calendar first appears; a later change must not reload the frame.
   useEffect(() => {
@@ -70,22 +102,20 @@ export default function CalendlyInline({
 
     let cancelled = false;
     let started = false;
-    let readyTimer: number | undefined;
+    let slowTimer: number | undefined;
+    let giveUpTimer: number | undefined;
+    const stopTimers = () => {
+      window.clearTimeout(slowTimer);
+      window.clearTimeout(giveUpTimer);
+    };
     const onCalendarShown = (event: MessageEvent) => {
       if (
         event.origin === 'https://calendly.com' &&
         event.data?.event === 'calendly.event_type_viewed'
       ) {
-        window.clearTimeout(readyTimer);
+        stopTimers();
         window.removeEventListener('message', onCalendarShown);
         setState('ready');
-      }
-    };
-    let engaged = false;
-    let near = false;
-    const stopListening = () => {
-      for (const type of ENGAGE_EVENTS) {
-        window.removeEventListener(type, onEngage, true);
       }
     };
     const start = () => {
@@ -93,8 +123,8 @@ export default function CalendlyInline({
         return;
       }
       started = true;
-      observer.disconnect();
-      stopListening();
+      cancelEngaged();
+      cancelEarly();
       setState('loading');
       loadCalendlyWidget()
         .then((calendly) => {
@@ -107,10 +137,11 @@ export default function CalendlyInline({
             parentElement: box,
             ...(Object.keys(prefillFields).length ? { prefill: prefillFields } : {}),
           });
-          // The frame is blank white until Calendly draws its times, so the placeholder stays on top
-          // until Calendly says the calendar is showing (or 10 seconds pass).
+          // The frame is blank white, then a spinner, until Calendly draws its times, so the cover
+          // stays on top until Calendly says the calendar is showing.
           window.addEventListener('message', onCalendarShown);
-          readyTimer = window.setTimeout(() => setState('ready'), 10_000);
+          slowTimer = window.setTimeout(() => setState('slow'), SLOW_MS);
+          giveUpTimer = window.setTimeout(() => setState('ready'), GIVE_UP_MS);
         })
         .catch(() => {
           if (!cancelled) {
@@ -121,53 +152,22 @@ export default function CalendlyInline({
 
     startRef.current = start;
 
-    // Showing and within 400px of the screen. Checked directly too, because some in-app browsers
-    // report intersections late.
-    const nearScreen = () =>
-      box.offsetParent !== null && box.getBoundingClientRect().top < window.innerHeight + 400;
-
-    function onEngage(event: Event) {
-      if (event.type === 'pointermove' && (event as PointerEvent).pointerType !== 'mouse') {
-        return;
+    const cancelEngaged = whenEngagedOrIdle(start, null);
+    const cancelEarly = whenLoadedAndIdle(() => {
+      if (adCookiesAllowed()) {
+        start();
       }
-      engaged = true;
-      stopListening();
-      // After the interaction's next paint, so measuring the box and starting the load never slow
-      // the response to the first tap (INP).
-      window.requestAnimationFrame(() => {
-        window.setTimeout(() => {
-          if (!cancelled && (near || nearScreen())) {
-            start();
-          }
-        }, 0);
-      });
-    }
-    for (const type of ENGAGE_EVENTS) {
-      window.addEventListener(type, onEngage, { capture: true, passive: true });
-    }
-
-    // A box hidden with display:none (the form tab on phones) never intersects, so the calendar
-    // only loads once someone can see it.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        near = entries.some((entry) => entry.isIntersecting);
-        if (near && engaged) {
-          start();
-        }
-      },
-      { rootMargin: '400px 0px' }
-    );
-    observer.observe(box);
+    });
     if (autoStart) {
       start();
     }
     return () => {
       cancelled = true;
       startRef.current = null;
-      window.clearTimeout(readyTimer);
+      stopTimers();
       window.removeEventListener('message', onCalendarShown);
-      observer.disconnect();
-      stopListening();
+      cancelEngaged();
+      cancelEarly();
     };
   }, []);
 
@@ -188,7 +188,7 @@ export default function CalendlyInline({
       <div className={`relative ${HEIGHT_CLASS} overflow-hidden rounded-md bg-white`}>
         {state !== 'ready' ? (
           <div className="absolute inset-0 z-10 bg-white">
-            <CalendarSketch pulse={state === 'loading'} />
+            <CalendarSketch pulse={state === 'loading' || state === 'slow'} />
             <div className="absolute inset-x-lg top-[8.5rem] mx-auto flex max-w-[20rem] flex-col items-center gap-md rounded-lg border border-neutral-200 bg-white p-lg text-center shadow-md">
               <CalendarClock className="h-7 w-7 text-primary-dark" aria-hidden />
               {state === 'waiting' ? (
@@ -232,6 +232,18 @@ export default function CalendlyInline({
                     </>
                   )}
                   .
+                </p>
+              ) : state === 'slow' && fallbackUrl ? (
+                <p className="text-sm text-neutral-700">
+                  Still loading available times.{' '}
+                  <a
+                    href={fallbackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-neutral-900 underline"
+                  >
+                    Open the calendar in a new tab
+                  </a>
                 </p>
               ) : (
                 <p className="text-sm text-neutral-600">Loading available times…</p>
