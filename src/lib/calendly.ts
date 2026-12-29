@@ -99,8 +99,11 @@ const CALENDAR_STEPS: Record<string, string> = {
  * and to Mattermost, sales@ and GoHighLevel with how the visitor found us (the server looks the
  * invitee up in Calendly). Returns the function that stops listening. Use one listener per page,
  * or a booking is counted twice.
+ *
+ * `whenSeen` is for a calendar that loads before anyone scrolls to it: it runs what it is given once
+ * the calendar is on screen, so calendar_view still means someone saw the times.
  */
-export function listenForCalendlyBookings(): () => void {
+export function listenForCalendlyBookings(whenSeen?: (run: () => void) => void): () => void {
   const sentSteps = new Set<string>();
   const onMessage = (event: MessageEvent) => {
     if (event.origin !== 'https://calendly.com') {
@@ -111,7 +114,11 @@ export function listenForCalendlyBookings(): () => void {
     if (step) {
       if (!sentSteps.has(step)) {
         sentSteps.add(step);
-        pushEvent(step);
+        if (step === 'calendar_view' && whenSeen) {
+          whenSeen(() => pushEvent(step));
+        } else {
+          pushEvent(step);
+        }
       }
       return;
     }

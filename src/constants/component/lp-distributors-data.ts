@@ -78,6 +78,53 @@ export const DISTRIBUTOR_CALL_STEPS = [
   "You get a written scope with a fixed price and a go-live date, or a straight answer that it isn't a fit.",
 ] as const;
 
+/**
+ * One order, before and after: the PO from the video's demo and the estimate it became in the
+ * QuickBooks Online sandbox (made-up customer, items and prices). The orange ring on each picture
+ * marks the one price that changed. Source pictures: ~/stack360-crm/youtube/brag/distributors-v2/
+ * work/img. Added after the offer review on 29 Dec 2026: nothing outside the video showed the job
+ * done. The CDN caches files in /public, so a new picture gets a new file name.
+ */
+export const DISTRIBUTOR_EXAMPLE = {
+  title: 'PO 4471, from email to QuickBooks',
+  /** The same sum as in the video and the ads. */
+  cost: '30 emailed orders a day, at 6 minutes each, is 3 hours of typing.',
+  after: 'On this one, someone checked a price and clicked Approve.',
+  note: 'Demo order with made-up data.',
+  steps: [
+    {
+      label: 'The PO the customer emailed',
+      text: 'Line 2 asks for glass cleaner at $31.75 a case.',
+      alt: 'Purchase order 4471 from Bright Clean Facilities: five lines, with glass cleaner at 31.75 marked',
+      wide: { src: '/images/distributors/po-4471-wide-v1.webp', width: 1530, height: 1102 },
+      phone: { src: '/images/distributors/po-4471-phone-v1.webp', width: 1212, height: 408 },
+    },
+    {
+      label: 'The draft in QuickBooks',
+      text: 'The price list says $33.10, so the line was flagged and a person approved the right price.',
+      alt: 'Estimate 1002 in QuickBooks Online: the same five lines filled in, with glass cleaner at 33.10 marked',
+      wide: { src: '/images/distributors/estimate-1002-wide-v1.webp', width: 1200, height: 864 },
+      phone: { src: '/images/distributors/estimate-1002-phone-v1.webp', width: 676, height: 504 },
+    },
+  ],
+} as const;
+
+/**
+ * What the customer does and when they first see it work, beside the price. The same facts as the
+ * "What happens after the call?" answer below.
+ */
+export const DISTRIBUTOR_PLAN = [
+  {
+    when: 'You give us',
+    what: 'Access to QuickBooks or Fishbowl, the orders inbox, 30 to 50 sample orders and your price lists.',
+  },
+  {
+    when: 'Before go-live',
+    what: 'Three days of drafts next to your team’s own orders, so you can compare them.',
+  },
+  { when: 'Day 14', what: 'You switch it on and pay the second 50%.' },
+] as const;
+
 /** One clerk's median pay (BLS, May 2025) over 52 weeks: the price in weeks of wages. */
 export const PRICE_IN_CLERK_WEEKS = Math.round(DISTRIBUTOR_PRICES.firstAutomation / (46170 / 52));
 

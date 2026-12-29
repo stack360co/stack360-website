@@ -1,14 +1,16 @@
 import { ArrowDown, ArrowRight, Check, ShieldCheck, Star } from 'lucide-react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import FaqAccordion from '@/components/pages/our-work/shared/FaqAccordion';
 import {
   DISTRIBUTOR_CALL_STEPS,
   DISTRIBUTOR_CLIENT_VIDEOS,
   DISTRIBUTOR_CLOSING,
+  DISTRIBUTOR_EXAMPLE,
   DISTRIBUTOR_FAQS,
   DISTRIBUTOR_GUARANTEE,
   DISTRIBUTOR_HERO,
   DISTRIBUTOR_ORDER_LINES,
+  DISTRIBUTOR_PLAN,
   DISTRIBUTOR_PRICE_NOTES,
   DISTRIBUTOR_PRICES,
   DISTRIBUTOR_RATINGS,
@@ -116,6 +118,65 @@ function TrustRow({
         </span>
       </li>
     </ul>
+  );
+}
+
+/**
+ * A picture of the example order. Phones get a tight crop of the order lines, because the whole
+ * document would be too small to read there.
+ */
+function ExamplePicture({ alt, wide, phone }: (typeof DISTRIBUTOR_EXAMPLE.steps)[number]) {
+  const wideSizes = '(min-width: 1440px) 41rem, 50vw';
+  const {
+    props: { srcSet: wideSrcSet, width, height },
+  } = getImageProps({ alt, sizes: wideSizes, ...wide });
+  const {
+    props: { srcSet: phoneSrcSet, ...img },
+  } = getImageProps({ alt, sizes: 'calc(100vw - 3rem)', ...phone });
+  return (
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        srcSet={wideSrcSet}
+        sizes={wideSizes}
+        width={width}
+        height={height}
+      />
+      <img {...img} srcSet={phoneSrcSet} alt={alt} className="h-auto w-full" />
+    </picture>
+  );
+}
+
+/** One order before and after: the emailed PO and the draft it became in QuickBooks. */
+function ExampleOrder() {
+  const { title, cost, after, note, steps } = DISTRIBUTOR_EXAMPLE;
+  return (
+    <section aria-labelledby="example-heading" className="site-section py-2xl md:py-[5rem]">
+      <div className="site-container">
+        <h2 id="example-heading" className={`${sectionTitle} max-w-[40rem] text-neutral-900`}>
+          {title}
+        </h2>
+        <p className="mt-md max-w-[40rem] text-pretty text-base leading-relaxed text-neutral-700 md:text-lg">
+          <span className="font-semibold text-neutral-900">{cost}</span> {after}
+        </p>
+        <ol className="mt-xl grid grid-cols-1 gap-xl md:grid-cols-2 md:gap-lg">
+          {steps.map((step) => (
+            <li key={step.label}>
+              <figure>
+                <div className="overflow-hidden rounded-md border border-neutral-300 bg-white shadow-md">
+                  <ExamplePicture {...step} />
+                </div>
+                <figcaption className="mt-md text-pretty text-sm leading-relaxed text-neutral-700">
+                  <span className="block text-base font-bold text-neutral-900">{step.label}</span>
+                  {step.text}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-lg text-xs text-neutral-600">{note}</p>
+      </div>
+    </section>
   );
 }
 
@@ -263,10 +324,11 @@ function SalesOrder() {
 
 /**
  * /lp/distributors (distributors.stack360.co): the Meta landing page for US wholesale
- * distributors. Video first, then the calendar, then proof, the offer and the questions, with as
- * few words as the decision needs (Waris, 23 Dec 2026, after the HiddenGem Media page). No form:
- * a Calendly booking is the lead, and CalendlyInline sends it to the enquiry pipeline. Design pass
- * after the impeccable design review on 24 Dec 2026.
+ * distributors. Video first, then the calendar, one order before and after, client videos, the offer
+ * and the questions, with as few words as the decision needs (Waris, 23 Dec 2026, after the
+ * HiddenGem Media page). No form: a Calendly booking is the lead, and CalendlyInline sends it to the
+ * enquiry pipeline. Design pass after the impeccable design review on 24 Dec 2026; the example order
+ * and the plan beside the price came from the offer review on 29 Dec.
  */
 export default function DistributorsPage() {
   const [videoFeature, ...videoRest] = DISTRIBUTOR_CLIENT_VIDEOS;
@@ -403,6 +465,8 @@ export default function DistributorsPage() {
           </div>
         </section>
 
+        <ExampleOrder />
+
         {/* Proof on the dark field: what we build, then clients on camera. */}
         <section
           aria-labelledby="proof-heading"
@@ -449,6 +513,16 @@ export default function DistributorsPage() {
               <p className="mt-md text-pretty text-sm leading-relaxed text-neutral-700">
                 {DISTRIBUTOR_PRICE_NOTES.anchor}
               </p>
+              <dl className="mt-lg grid grid-cols-1 gap-md border-y border-neutral-200 py-md sm:grid-cols-3 sm:gap-lg">
+                {DISTRIBUTOR_PLAN.map(({ when, what }) => (
+                  <div key={when}>
+                    <dt className="text-sm font-bold text-neutral-900">{when}</dt>
+                    <dd className="mt-0.5 text-pretty text-sm leading-relaxed text-neutral-700">
+                      {what}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <div className="mt-xl">
                 <SalesOrder />
               </div>
