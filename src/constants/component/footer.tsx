@@ -74,6 +74,8 @@ export const SERVICE_LINKS: FooterLink[] = [
 export const COMPANY_LINKS: FooterLink[] = [
   { label: 'Who We Are', href: '/who-we-are' },
   { label: 'Our Work', href: '/our-work' },
+  { label: 'Products', href: '/products' },
+  { label: 'TimeLinks time tracking', href: '/products/timelinks' },
   { label: 'Hire Developers', href: '/work-with-us/hire' },
   { label: 'Case Studies', href: '/our-work/case-studies' },
   { label: 'Contact Us', href: '/contact' },

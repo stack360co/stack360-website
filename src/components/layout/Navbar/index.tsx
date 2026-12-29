@@ -124,7 +124,7 @@ export default function PremiumNavbar() {
       transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
       className="js-only sticky top-0 z-50 w-full border-b border-neutral-200 bg-neutral-50/90 backdrop-blur-md shadow-xs"
     >
-      <div className="site-container flex h-18 items-center justify-between gap-xl lg:gap-2xl">
+      <div className="site-container flex h-18 items-center justify-between gap-md lg:gap-2xl">
         <Stack360Logo animateWordmark={false} />
 
         <nav

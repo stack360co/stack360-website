@@ -9,6 +9,11 @@ type PageMetaInput = {
   /** Path for canonical + OG url, e.g. `/contact` or `/`. */
   path: string;
   keywords?: string | string[];
+  /**
+   * The page has its own opengraph-image and twitter-image files. Next uses those only when the
+   * metadata names no image, so the site-wide image is left out.
+   */
+  ownShareImage?: boolean;
 };
 
 /**
@@ -33,6 +38,7 @@ export function pageMeta({
   description,
   path,
   keywords,
+  ownShareImage = false,
 }: PageMetaInput): Metadata {
   const canonical = path === '/' ? '/' : path;
   const shareTitle = absoluteTitle ?? (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
@@ -49,13 +55,13 @@ export function pageMeta({
       url: canonical,
       title: shareTitle,
       description,
-      images: [OG_IMAGE],
+      ...(ownShareImage ? {} : { images: [OG_IMAGE] }),
     },
     twitter: {
       card: 'summary_large_image',
       title: shareTitle,
       description,
-      images: [TWITTER_IMAGE],
+      ...(ownShareImage ? {} : { images: [TWITTER_IMAGE] }),
     },
   };
 }
@@ -551,6 +557,24 @@ export const seo = {
     description:
       'Answers to common questions about our web and mobile development, interface design, marketing, site performance and how we ensure quality.',
     path: '/our-work/faqs',
+  }),
+
+  products: pageMeta({
+    title: 'Our Products',
+    description:
+      'Software Stack360 builds, runs and sells under its own name, including TimeLinks, time tracking software for teams that bill clients.',
+    path: '/products',
+    ownShareImage: true,
+  }),
+
+  productsTimelinks: pageMeta({
+    title: 'TimeLinks: Time Tracking Software for Teams',
+    description:
+      'TimeLinks is time tracking software from Stack360 for teams that bill clients: hours by client and project, on macOS, Windows and Linux.',
+    path: '/products/timelinks',
+    ownShareImage: true,
+    keywords:
+      'TimeLinks, time tracking software, time tracker for teams, client billing time tracking, project time tracking, Stack360 products',
   }),
 
   whoWeAre: pageMeta({
